@@ -1,0 +1,8 @@
+{
+  "title": "my-rustfmt-toml",
+  "link": "https://chadnauseam.com/coding/tips/my-rustfmt-toml",
+  "source": "chadnauseam.com",
+  "pubDate": "2026-02-25T03:19:48.471Z",
+  "fetchedAt": "2026-02-25T03:19:48.471Z",
+  "fullContent": "(function(){let t=localStorage.getItem('site-theme'),cl=document.body.classList;if(t&&t!=='light') {cl.remove('theme-light');cl.add('theme-'+t)}})();"
+}

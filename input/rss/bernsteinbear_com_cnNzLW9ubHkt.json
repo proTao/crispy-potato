@@ -1,0 +1,8 @@
+{
+  "title": "Sorry for marking all the posts as unread",
+  "link": "",
+  "source": "bernsteinbear.com",
+  "pubDate": "Wed, 31 Jan 2024 00:00:00 +0000",
+  "fetchedAt": "2026-02-25T03:19:48.550Z",
+  "content": "I noticed that the URLs were all a little off (had two slashes\n              instead of one) and went in and fixed it. I did not think\n              everyone's RSS software was going to freak out the way it did.\n\n              PS: this is a special RSS-only post that is not visible on the\n              site. Enjoy."
+}

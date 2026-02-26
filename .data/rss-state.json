@@ -1,0 +1,617 @@
+{
+  "lastFetch": "2026-02-25T04:20:22.009Z",
+  "processedGuids": {
+    "https://simonwillison.net/atom/everything/": [
+      "https://simonwillison.net/guides/agentic-engineering-patterns/linear-walkthroughs/#atom-everything",
+      "https://simonwillison.net/2026/Feb/24/go-size-analyzer/#atom-everything",
+      "https://simonwillison.net/guides/agentic-engineering-patterns/first-run-the-tests/#atom-everything",
+      "https://simonwillison.net/2026/Feb/23/ladybird-adopts-rust/#atom-everything",
+      "https://simonwillison.net/2026/Feb/23/agentic-engineering-patterns/#atom-everything",
+      "https://simonwillison.net/2026/Feb/25/kellan-elliott-mccrea/#atom-everything"
+    ],
+    "https://www.jeffgeerling.com/blog.xml": [
+      "https://www.jeffgeerling.com/blog/2026/frigate-with-hailo-for-object-detection-on-a-raspberry-pi/",
+      "https://www.jeffgeerling.com/blog/2026/ai-is-destroying-open-source/",
+      "https://www.jeffgeerling.com/blog/2026/testing-reachy-mini-hugging-face-robot/",
+      "https://www.jeffgeerling.com/blog/2026/exploring-a-modern-smpte-2110-broadcast-truck-with-my-dad/",
+      "https://www.jeffgeerling.com/blog/2026/the-first-good-raspberry-pi-laptop/"
+    ],
+    "https://www.seangoedecke.com/rss.xml": [
+      "https://seangoedecke.com/insider-amnesia/",
+      "https://seangoedecke.com/continuous-learning/",
+      "https://seangoedecke.com/generate-skills-afterwards/",
+      "https://seangoedecke.com/fast-llm-inference/",
+      "https://seangoedecke.com/screwing-up/"
+    ],
+    "https://krebsonsecurity.com/feed/": [
+      "https://krebsonsecurity.com/?p=73214",
+      "https://krebsonsecurity.com/?p=73186",
+      "https://krebsonsecurity.com/?p=73188",
+      "https://krebsonsecurity.com/?p=73145",
+      "https://krebsonsecurity.com/?p=73071"
+    ],
+    "https://daringfireball.net/feeds/main": [
+      "https://sentry.io/resources/ios-workshop-jan-2026/?utm_source=daringfireball&utm_medium=paid-display&utm_campaign=general-fy27q1-evergreen&utm_content=static-ad-mobilerss-trysentry",
+      "https://www.relay.fm/upgrade/604",
+      "https://sixcolors.com/post/2026/02/2025reportcard/",
+      "https://www.apple.com/newsroom/2026/02/apple-accelerates-us-manufacturing-with-mac-mini-production/",
+      "https://www.geekwire.com/2026/pagemaker-pioneer-paul-brainerd-1947-2026-aldus-founder-devoted-his-second-chapter-to-the-planet/"
+    ],
+    "https://ericmigi.com/rss.xml": [
+      "https://repebble.com/blog/cloudpebble-returns-plus-pure-javascript-and-round-2-sdk",
+      "https://repebble.com/blog/february-pebble-production-and-software-updates",
+      "https://ericmigi.com/blog/on-being-a-canadian-in-america-in-2026",
+      "https://repebble.com/blog/pebble-round-2-the-most-stylish-pebble-ever",
+      "https://ericmigi.com/blog/pebble-relaunch-year-one-done"
+    ],
+    "http://antirez.com/rss": [
+      "http://antirez.com/news/160",
+      "http://antirez.com/news/159",
+      "http://antirez.com/news/158",
+      "http://antirez.com/news/157",
+      "http://antirez.com/news/156"
+    ],
+    "https://idiallo.com/feed.rss": [
+      "https://idiallo.com/blog/little-red-dot?src=feed",
+      "https://idiallo.com/byte-size/nvidia-was-only-invited-to-invest?src=feed",
+      "https://idiallo.com/blog/teleoperation-is-the-butt-of-the-joke?src=feed",
+      "https://idiallo.com/blog/taking-our-mind-for-granted?src=feed",
+      "https://idiallo.com/blog/programming-tools-are-free?src=feed"
+    ],
+    "https://maurycyz.com/index.xml": [
+      "http://maurycyz.com/misc/sandbox_llms/",
+      "http://maurycyz.com/misc/ah_teardown/",
+      "http://maurycyz.com/misc/futureproofing/",
+      "http://maurycyz.com/misc/new_ssg/",
+      "http://maurycyz.com/tutorials/website/"
+    ],
+    "https://pluralistic.net/feed/": [
+      "https://pluralistic.net/?p=12462",
+      "https://pluralistic.net/?p=12458",
+      "https://pluralistic.net/?p=12454",
+      "https://pluralistic.net/?p=12446",
+      "https://pluralistic.net/?p=12441"
+    ],
+    "https://shkspr.mobi/blog/feed/": [
+      "https://shkspr.mobi/blog/?p=67593",
+      "https://shkspr.mobi/blog/?p=66434",
+      "https://shkspr.mobi/blog/?p=59762",
+      "https://shkspr.mobi/blog/?p=67898",
+      "https://shkspr.mobi/blog/?p=66926"
+    ],
+    "https://lcamtuf.substack.com/feed": [
+      "https://lcamtuf.substack.com/p/unreal-numbers",
+      "https://lcamtuf.substack.com/p/its-all-a-blur",
+      "https://lcamtuf.substack.com/p/you-gotta-think-outside-the-hypercube",
+      "https://lcamtuf.substack.com/p/the-toil-of-blog-art",
+      "https://lcamtuf.substack.com/p/see-it-with-your-lying-ears"
+    ],
+    "https://mitchellh.com/feed.xml": [
+      "https://mitchellh.com/writing/my-ai-adoption-journey",
+      "https://mitchellh.com/writing/tripwire",
+      "https://mitchellh.com/writing/ghostty-memory-leak-fix",
+      "https://mitchellh.com/writing/ghostty-non-profit",
+      "https://mitchellh.com/writing/non-trivial-vibing"
+    ],
+    "https://dynomight.net/feed.xml": [
+      "https://dynomight.net/lifespan/",
+      "https://dynomight.net/novels/",
+      "https://dynomight.net/prior/",
+      "https://dynomight.net/chicken/",
+      "https://dynomight.net/thanks-5/"
+    ],
+    "https://utcc.utoronto.ca/~cks/space/blog/?atom": [
+      "https://utcc.utoronto.ca/~cks/cspace-generic-ua.html"
+    ],
+    "https://xeiaso.net/blog.rss": [
+      "https://xeiaso.net/blog/2026/portable-monitors-are-good/",
+      "https://xeiaso.net/notes/2026/life-update-medical-leave/",
+      "https://github.com/TecharoHQ/anubis/releases/tag/v1.25.0",
+      "https://xeiaso.net/notes/2026/the-discourse-has-been-automated/",
+      "https://xeiaso.net/notes/2026/dont-use-matrix/"
+    ],
+    "https://devblogs.microsoft.com/oldnewthing/feed": [
+      "https://devblogs.microsoft.com/oldnewthing/?p=112082",
+      "https://devblogs.microsoft.com/oldnewthing/?p=112080",
+      "https://devblogs.microsoft.com/oldnewthing/?p=112076",
+      "https://devblogs.microsoft.com/oldnewthing/?p=112074",
+      "https://devblogs.microsoft.com/oldnewthing/?p=112072"
+    ],
+    "https://www.righto.com/feeds/posts/default": [
+      "http://www.righto.com/2026/02/8087-instruction-decoding.html",
+      "http://www.righto.com/2026/01/notes-on-intel-8086-processors.html",
+      "http://www.righto.com/2025/12/8087-microcode-conditions.html",
+      "http://www.righto.com/2025/12/8087-stack-circuitry.html",
+      "http://www.righto.com/2025/11/unusual-386-standard-cell-circuits.html"
+    ],
+    "https://lucumr.pocoo.org/feed.atom": [
+      "https://lucumr.pocoo.org/2026/2/13/the-final-bottleneck/",
+      "https://lucumr.pocoo.org/2026/2/9/a-language-for-agents/",
+      "https://lucumr.pocoo.org/2026/1/31/pi/",
+      "https://lucumr.pocoo.org/2026/1/27/earendil/",
+      "https://lucumr.pocoo.org/2026/1/18/agent-psychosis/"
+    ],
+    "https://skyfall.dev/rss.xml": [
+      "https://mahadk.com/posts/4o/",
+      "https://mahadk.com/posts/ai-skills-hub/",
+      "https://mahadk.com/posts/m1-mba/",
+      "https://mahadk.com/posts/activestorage-file-id/",
+      "https://mahadk.com/posts/ai-browsers/"
+    ],
+    "https://garymarcus.substack.com/feed": [
+      "https://garymarcus.substack.com/p/marilyn-molly-marcus-1942-2026",
+      "https://garymarcus.substack.com/p/turns-out-generative-ai-was-a-scam",
+      "https://garymarcus.substack.com/p/rumors-of-agis-arrival-have-been",
+      "https://garymarcus.substack.com/p/we-urgently-need-a-federal-law-forbidding",
+      "https://garymarcus.substack.com/p/irony-irony-laced-with-karma-and"
+    ],
+    "https://overreacted.io/rss.xml": [
+      "https://overreacted.io/a-social-filesystem/",
+      "https://overreacted.io/introducing-rsc-explorer/",
+      "https://overreacted.io/hire-me-in-japan/",
+      "https://overreacted.io/how-to-fix-any-bug/",
+      "https://overreacted.io/where-its-at/"
+    ],
+    "https://timsh.org/rss/": [
+      "6914f4f09baf4a0001df5dad",
+      "68dd9a38a0c97c0001ff556b",
+      "687046eee02a77000108bf03",
+      "67fbf5fd9aee4700017c5291",
+      "67b7a9179aee4700017c4d01"
+    ],
+    "https://www.johndcook.com/blog/feed/": [
+      "https://www.johndcook.com/blog/?p=246874",
+      "https://www.johndcook.com/blog/?p=246871",
+      "https://www.johndcook.com/blog/?p=246866",
+      "https://www.johndcook.com/blog/?p=246863",
+      "https://www.johndcook.com/blog/?p=246861"
+    ],
+    "https://gilesthomas.com/feed/rss.xml": [
+      "/2025/11/smart-instruction-following-and-prompt-injection",
+      "/2025/12/llm-from-scratch-28-training-a-base-model-from-scratch",
+      "/2026/01/llm-from-scratch-29-ddp-training-a-base-model-in-the-cloud",
+      "/2026/01/llm-from-scratch-30-digging-into-llm-as-a-judge",
+      "/2026/01/llm-from-scratch-31-models-on-hugging-face"
+    ],
+    "https://matklad.github.io/feed.xml": [
+      "https://matklad.github.io/2026/02/21/wrapping-code-comments.html",
+      "https://matklad.github.io/2026/02/16/diagnostics-factory.html",
+      "https://matklad.github.io/2026/02/14/justifying-text-wrap-pretty.html",
+      "https://matklad.github.io/2026/02/11/programming-aphorisms.html",
+      "https://matklad.github.io/2026/02/06/ci-in-a-box.html"
+    ],
+    "https://www.theatlantic.com/feed/author/derek-thompson/": [
+      "tag:theatlantic.com,2026:50-686076",
+      "tag:theatlantic.com,2025:50-684847",
+      "tag:theatlantic.com,2025:50-684166",
+      "tag:theatlantic.com,2025:50-683013",
+      "tag:theatlantic.com,2025:50-682732"
+    ],
+    "https://evanhahn.com/feed.xml": [
+      "https://evanhahn.com/zelda-anniversary-calendar/",
+      "https://evanhahn.com/notes-from-january-2026/",
+      "https://evanhahn.com/an-llm-thats-7500x-stupider/",
+      "https://evanhahn.com/fahrenheit-celsius-heuristic/",
+      "https://evanhahn.com/i-set-all-376-vim-options-and-im-still-a-fool/"
+    ],
+    "https://terriblesoftware.org/feed/": [
+      "http://terriblesoftware.org/?p=518",
+      "http://terriblesoftware.org/?p=507",
+      "http://terriblesoftware.org/?p=500",
+      "http://terriblesoftware.org/?p=472",
+      "http://terriblesoftware.org/?p=449"
+    ],
+    "https://rakhim.exotext.com/rss.xml": [
+      "https://rakhim.exotext.com/modern-ui-is-not-invisible",
+      "https://rakhim.exotext.com/alarm-is-sacred-but-ios-26-is-wicked",
+      "https://rakhim.exotext.com/examples-are-the-best-documentation",
+      "https://rakhim.exotext.com/benjamin-button-reviews-macos",
+      "https://rakhim.exotext.com/ai_is_not_another_abstraction_because_god_plays_dice"
+    ],
+    "https://joanwestenberg.com/rss": [
+      "699e45e472729900014f842d",
+      "699cf78f72729900014f8261",
+      "699ccba472729900014f81a0",
+      "699c329d72729900014f49e5",
+      "6998e51872729900014f4341"
+    ],
+    "https://xania.org/feed": [
+      "http://xania.org/202512/2025-in-review?utm_source=feed&utm_medium=rss",
+      "http://xania.org/202512/25-thank-you?utm_source=feed&utm_medium=rss",
+      "http://xania.org/202512/24-cunning-clang?utm_source=feed&utm_medium=rss",
+      "http://xania.org/202512/23-switching-it-up?utm_source=feed&utm_medium=rss",
+      "http://xania.org/202512/22-memory-cunningness?utm_source=feed&utm_medium=rss"
+    ],
+    "https://micahflee.com/feed/": [
+      "697d1b4b7f0eb10001902475",
+      "692b226367943d0001d90258",
+      "691792f646b5b40001ae7923",
+      "6900ff20f1f32d000150454f",
+      "68fd602b384c6a00010f89f9"
+    ],
+    "https://nesbitt.io/feed.xml": [
+      "https://nesbitt.io/2026/02/24/reproducible-builds-in-language-package-managers.html",
+      "https://nesbitt.io/2026/02/23/where-do-specifications-fit-in-the-dependency-tree.html",
+      "https://nesbitt.io/2026/02/22/forge-specific-repository-folders.html",
+      "https://nesbitt.io/2026/02/21/whale-fall.html",
+      "https://nesbitt.io/2026/02/20/activitypub.html"
+    ],
+    "https://www.construction-physics.com/feed": [
+      "https://www.construction-physics.com/p/reading-list-022126",
+      "https://www.construction-physics.com/p/is-the-future-aws-for-everything",
+      "https://www.construction-physics.com/p/reading-list-021426",
+      "https://www.construction-physics.com/p/trends-in-us-construction-productivity",
+      "https://www.construction-physics.com/p/reading-list-02062026"
+    ],
+    "https://feed.tedium.co/": [
+      "https://feed.tedium.co/link/15204/17278321/markdown-growing-influence-cloudflare-ai",
+      "https://feed.tedium.co/link/15204/17277502/corporate-turnaround-code-names-history",
+      "https://feed.tedium.co/link/15204/17276365/text-based-design-mindset",
+      "https://feed.tedium.co/link/15204/17272194/washington-post-layoffs-perspective",
+      "https://feed.tedium.co/link/15204/17271801/new-york-plaques-historic-moments"
+    ],
+    "https://susam.net/feed.xml": [
+      "nqfou",
+      "dblue",
+      "sudhs",
+      "fztsj",
+      "tfyoc"
+    ],
+    "https://entropicthoughts.com/feed.xml": [
+      "https://entropicthoughts.com/flake-checks-in-shell",
+      "https://entropicthoughts.com/learning-keybee",
+      "https://entropicthoughts.com/wilks-tolerance-intervals",
+      "https://entropicthoughts.com/laws-of-succession",
+      "https://entropicthoughts.com/solving-systems-of-equations-faster"
+    ],
+    "https://buttondown.com/hillelwayne/rss": [
+      "https://buttondown.com/hillelwayne/archive/new-blog-post-some-silly-z3-scripts-i-wrote/",
+      "https://buttondown.com/hillelwayne/archive/stream-of-consciousness-driven-development/",
+      "https://buttondown.com/hillelwayne/archive/proving-whats-possible/",
+      "https://buttondown.com/hillelwayne/archive/logic-for-programmers-new-release-and-next-steps/",
+      "https://buttondown.com/hillelwayne/archive/refinement-without-specification/"
+    ],
+    "https://borretti.me/feed.xml": [
+      "\n          https://borretti.me/article/some-data-should-be-code\n        ",
+      "\n          https://borretti.me/article/letting-claude-play-text-adventures\n        ",
+      "\n          https://borretti.me/article/there-is-no-new-aesthetics\n        ",
+      "\n          https://borretti.me/article/1password-dependency-breaks-syntax-highlighting\n        ",
+      "\n          https://borretti.me/article/using-the-brother-ds-640-scanner-on-nixos\n        "
+    ],
+    "https://www.wheresyoured.at/rss/": [
+      "699890c517f24800016a9a32",
+      "698f545330cad50001023efc",
+      "6986026c5ee6600001ea993e",
+      "697cd0a5ff4e160001ac0f92",
+      "69737ab2c4a5af0001c36c63"
+    ],
+    "https://jayd.ml/feed.xml": [
+      "https://jayd.ml/2026/02/14/microsoft-game-pass-fraud.html",
+      "https://jayd.ml/2026/02/14/letterboxd2jellyfin.html",
+      "https://jayd.ml/2026/02/14/godot-minesweeper.html",
+      "https://jayd.ml/2026/01/05/the-hypnoverse.html",
+      "https://jayd.ml/2025/11/10/someone-at-youtube-needs-glasses-prophecy-fulfilled.html"
+    ],
+    "https://minimaxir.com/index.xml": [
+      "https://minimaxir.com/2025/12/nano-banana-pro/",
+      "https://minimaxir.com/2025/11/nano-banana-prompts/",
+      "https://minimaxir.com/2025/10/claude-haiku-jailbreak/",
+      "https://minimaxir.com/2025/08/llm-blueberry/",
+      "https://minimaxir.com/2025/07/llms-identify-people/"
+    ],
+    "https://geohot.github.io/blog/feed.xml": [
+      "https://geohot.github.io//blog/jekyll/update/2026/02/19/ai-art.html",
+      "https://geohot.github.io//blog/jekyll/update/2026/02/16/cost-of-housing.html",
+      "https://geohot.github.io//blog/jekyll/update/2026/02/15/tiny-corp-product.html",
+      "https://geohot.github.io//blog/jekyll/update/2026/02/13/i-told-you-so.html",
+      "https://geohot.github.io//blog/jekyll/update/2026/01/27/the-importance-of-diversity.html"
+    ],
+    "http://www.aaronsw.com/2002/feeds/pgessays.rss": [
+      "http://www.paulgraham.com/superlinear.html",
+      "http://www.paulgraham.com/greatwork.html",
+      "http://www.paulgraham.com/getideas.html",
+      "http://www.paulgraham.com/read.html",
+      "http://www.paulgraham.com/want.html"
+    ],
+    "https://www.filfre.net/feed/": [
+      "https://www.filfre.net/?p=6658",
+      "https://www.filfre.net/?p=6675",
+      "https://www.filfre.net/?p=6674",
+      "https://www.filfre.net/?p=6636",
+      "https://www.filfre.net/?p=6616"
+    ],
+    "https://blog.jim-nielsen.com/feed.xml": [
+      "https://blog.jim-nielsen.com/2026/origami-icons/",
+      "https://blog.jim-nielsen.com/2026/how-ai-labs-proliferate/",
+      "https://blog.jim-nielsen.com/2026/observations-on-care/",
+      "https://blog.jim-nielsen.com/2026/unresponsive-buttons/",
+      "https://blog.jim-nielsen.com/2026/history-of-creator-studio-icons/"
+    ],
+    "https://jyn.dev/atom.xml": [
+      "https://jyn.dev/remotely-unlocking-an-encrypted-hard-disk/",
+      "https://jyn.dev/pre-commit-hooks-are-fundamentally-broken/",
+      "https://jyn.dev/i-m-just-having-fun/",
+      "https://jyn.dev/what-is-a-build-system-anyway/",
+      "https://jyn.dev/i-want-a-better-build-executor/"
+    ],
+    "https://www.geoffreylitt.com/feed.xml": [
+      "https://geoffreylitt.com/2025/10/24/code-like-a-surgeon.html",
+      "https://geoffreylitt.com/2025/09/10/ai-as-teleportation.html",
+      "https://geoffreylitt.com/2025/07/27/enough-ai-copilots-we-need-ai-huds.html",
+      "https://geoffreylitt.com/2025/06/29/chat-ai-dialogue.html",
+      "https://geoffreylitt.com/2025/04/12/how-i-made-a-useful-ai-assistant-with-one-sqlite-table-and-a-handful-of-cron-jobs.html"
+    ],
+    "https://www.downtowndougbrown.com/feed/": [
+      "https://www.downtowndougbrown.com/?p=12855",
+      "https://www.downtowndougbrown.com/?p=11220",
+      "https://www.downtowndougbrown.com/?p=12264",
+      "https://www.downtowndougbrown.com/?p=11983",
+      "https://www.downtowndougbrown.com/?p=6654"
+    ],
+    "https://brutecat.com/rss.xml": [
+      "leaking-google-phones",
+      "youtube-creator-emails",
+      "leaking-youtube-emails",
+      "decoding-google"
+    ],
+    "https://eli.thegreenplace.net/feeds/all.atom.xml": [
+      "https://eli.thegreenplace.net/2026/rewriting-pycparser-with-the-help-of-an-llm/",
+      "https://eli.thegreenplace.net/2026/compiling-scheme-to-webassembly/",
+      "https://eli.thegreenplace.net/2025/summary-of-reading-october-december-2025/",
+      "https://eli.thegreenplace.net/2025/plugins-case-study-mdbook-preprocessors/",
+      "https://eli.thegreenplace.net/2025/revisiting-lets-build-a-compiler/"
+    ],
+    "https://www.abortretry.fail/feed": [
+      "https://www.abortretry.fail/p/a-brief-history-of-sega-enterprises",
+      "https://www.abortretry.fail/p/the-olivetti-company",
+      "https://www.abortretry.fail/p/the-osborne-computer-corporation",
+      "https://www.abortretry.fail/p/the-history-of-xerox",
+      "https://www.abortretry.fail/p/sri-and-arc"
+    ],
+    "https://fabiensanglard.net/rss.xml": [
+      "https://fabiensanglard.net/quake_asm_optimizations/index.html",
+      "https://fabiensanglard.net/compile_like_1997/index.html",
+      "https://fabiensanglard.net/quakeworld/index.html",
+      "https://fabiensanglard.net/quake_pc/glquake/index.html",
+      "https://fabiensanglard.net/quake_pc/vquake/index.html"
+    ],
+    "https://oldvcr.blogspot.com/feeds/posts/default": [
+      "https://oldvcr.blogspot.com/2026/02/hideki-sato-has-died.html",
+      "https://oldvcr.blogspot.com/2026/02/the-scriptovision-super-micro-script.html",
+      "https://oldvcr.blogspot.com/2026/01/hands-on-with-two-apple-network-server.html",
+      "https://oldvcr.blogspot.com/2025/12/stewart-cheifet-has-died.html",
+      "https://oldvcr.blogspot.com/2025/12/a-christmas-2007-video-present-from-old.html"
+    ],
+    "https://bogdanthegeek.github.io/blog/index.xml": [
+      "https://bogdanthegeek.github.io/blog/projects/v003-dap/",
+      "https://bogdanthegeek.github.io/blog/projects/microalloc/",
+      "https://bogdanthegeek.github.io/blog/projects/vapeserver/",
+      "https://bogdanthegeek.github.io/blog/insights/making-pcbs/",
+      "https://bogdanthegeek.github.io/blog/insights/jlink-rtt-for-the-masses/"
+    ],
+    "https://hugotunius.se/feed.xml": [
+      "https://hugotunius.se/2025/10/26/claude-teach-me-something.html",
+      "https://hugotunius.se/2025/08/31/what-every-argument-about-sideloading-gets-wrong.html",
+      "https://hugotunius.se/2024/03/08/on-async-rust.html",
+      "https://hugotunius.se/2024/01/20/stop-using-github-releases.html",
+      "https://hugotunius.se/2023/07/09/the-great-pendulum.html"
+    ],
+    "https://gwern.substack.com/feed": [
+      "https://gwern.substack.com/p/may-2021-gwernnet-newsletter",
+      "https://gwern.substack.com/p/april-2021-newsletter",
+      "https://gwern.substack.com/p/march-2021-gwernnet-newsletter",
+      "https://gwern.substack.com/p/february-2021-gwernnet-newsletter",
+      "https://gwern.substack.com/p/jan-2021-gwernnet-newsletter"
+    ],
+    "https://berthub.eu/articles/index.xml": [
+      "https://berthub.eu/articles/posts/digitale-coalitieplannen/",
+      "https://berthub.eu/articles/posts/betere-kamerdocumenten-en-innovatie/",
+      "https://berthub.eu/articles/posts/update-7-februari/",
+      "https://berthub.eu/articles/posts/digitaal-zoet-zuur-coalitie-akkoord/",
+      "https://berthub.eu/articles/posts/overheid-operationele-afhankelijkheden/"
+    ],
+    "https://chadnauseam.com/rss.xml": [
+      "https://chadnauseam.com/random/semaglutide-has-changed-the-world",
+      "https://chadnauseam.com/random/chewier-foods-for-children",
+      "https://chadnauseam.com/economics/solving-macro",
+      "https://chadnauseam.com/coding/tips/whats-wrong-with-a-for-loop",
+      "https://chadnauseam.com/coding/tips/my-rustfmt-toml"
+    ],
+    "https://simone.org/feed/": [
+      "6900dcae79e139000129fce2",
+      "68c45edcdec4cc00015c36a3",
+      "6806fc968d640a0001055060",
+      "67eb0c8f5ccd8d0001fe9c84",
+      "67a3bf68589b5d0001830d0e"
+    ],
+    "https://it-notes.dragas.net/feed/": [
+      "https://it-notes.dragas.net/2026/01/28/time-machine-freebsd-jail/",
+      "https://it-notes.dragas.net/2025/12/22/void-linux-zfs-hibernation-guide/",
+      "https://it-notes.dragas.net/2025/11/24/why-i-still-love-linux/",
+      "https://it-notes.dragas.net/2025/11/19/static-web-hosting-intel-n150-freebsd-smartos-netbsd-openbsd-linux/",
+      "https://it-notes.dragas.net/2025/11/06/self-hosting-your-mastodon-media-with-seaweedfs/"
+    ],
+    "https://beej.us/blog/rss.xml": [
+      "http://beej.us/blog/data/rust-rpn-calc/",
+      "http://beej.us/blog/data/rust-trait-impl/",
+      "http://beej.us/blog/data/python-venv/",
+      "http://beej.us/blog/data/on-drm/",
+      "http://beej.us/blog/data/mastodon-comments/"
+    ],
+    "https://hey.paris/index.xml": [
+      "https://hey.paris/about/",
+      "https://hey.paris/fiction/bolted-down/",
+      "https://hey.paris/fiction/signal-to-noise/",
+      "https://hey.paris/fiction/the-chair/",
+      "https://hey.paris/projects/auc/"
+    ],
+    "https://danielwirtz.com/rss.xml": [
+      "https://danielwirtz.com/blog/airtable-tool-library",
+      "https://danielwirtz.com/blog/logseq-web-highlighter",
+      "https://danielwirtz.com/blog/linkedin-profile-analytics",
+      "https://danielwirtz.com/blog/roamflow",
+      "https://danielwirtz.com/blog/roam-research-task-management"
+    ],
+    "https://matduggan.com/rss/": [
+      "6843fada0e200f00019c73e8",
+      "69787bade80a7d0001da526d",
+      "6989a96a6c754f000103b19b",
+      "694a6ab9ba49e2000181271b",
+      "693aba45ba49e200018126b1"
+    ],
+    "https://refactoringenglish.com/index.xml": [
+      "https://refactoringenglish.com/blog/2025-hn-top-5/",
+      "https://refactoringenglish.com/blog/crafting-interpreters-intro/",
+      "https://refactoringenglish.com/chapters/useful-feedback-on-design-docs/",
+      "https://refactoringenglish.com/blog/software-essays-that-shaped-me/",
+      "https://refactoringenglish.com/blog/interview-adam-gordon-bell/"
+    ],
+    "https://worksonmymachine.substack.com/feed": [
+      "https://worksonmymachine.ai/p/the-great-zipper-of-capitalism",
+      "https://worksonmymachine.ai/p/as-complexity-grows-architecture",
+      "https://worksonmymachine.ai/p/the-discovery-phase-is-all-there",
+      "https://worksonmymachine.ai/p/the-different-shapes-of-think-before",
+      "https://worksonmymachine.ai/p/what-if-we-took-message-passing-seriously"
+    ],
+    "https://philiplaine.com/index.xml": [
+      "https://philiplaine.com/posts/getting-forked-by-microsoft/",
+      "https://philiplaine.com/portfolio/kubernetes-generated-secret/",
+      "https://philiplaine.com/posts/cross-compiling-docker-images/",
+      "https://philiplaine.com/portfolio/laine-cloud/",
+      "https://philiplaine.com/portfolio/alfrodull/"
+    ],
+    "https://steveblank.com/feed/": [
+      "https://steveblank.com/?p=33578",
+      "https://steveblank.com/?p=33512",
+      "https://steveblank.com/?p=33501",
+      "https://steveblank.com/?p=33464",
+      "https://steveblank.com/?p=33381"
+    ],
+    "https://bernsteinbear.com/feed.xml": [
+      "rss-only-post-1",
+      "https://bernsteinbear.com/blog/toy-tbaa/",
+      "https://bernsteinbear.com/blog/multiple-entry/",
+      "https://bernsteinbear.com/blog/gdb-jit/",
+      "https://bernsteinbear.com/blog/toy-load-store/"
+    ],
+    "https://danieldelaney.net/feed": [
+      "http://danieldelaney.net/timer/",
+      "http://danieldelaney.net/normal/",
+      "http://danieldelaney.net/objectivity/",
+      "http://danieldelaney.net/chat/",
+      "http://danieldelaney.net/rf/"
+    ],
+    "https://www.troyhunt.com/rss/": [
+      "699cef03269dd60001c9c10d",
+      "6993ef7f269dd60001c9c09a",
+      "698920857f56b8000156f880",
+      "6982a9dd15b4070001e9e166",
+      "69788725fb29df00015981e8"
+    ],
+    "https://herman.bearblog.dev/feed/": [
+      "https://herman.bearblog.dev/vulnerability-as-a-service/",
+      "https://herman.bearblog.dev/pockets-of-humanity/",
+      "https://herman.bearblog.dev/things-that-work/",
+      "https://herman.bearblog.dev/discovery-and-ai/",
+      "https://herman.bearblog.dev/grow-slowly-stay-small/"
+    ],
+    "https://tomrenner.com/index.xml": [
+      "https://tomrenner.com/posts/400-year-confidence-trick/",
+      "https://tomrenner.com/posts/ttmmt-3/",
+      "https://tomrenner.com/posts/does-my-toaster-love-me/",
+      "https://tomrenner.com/posts/ttmmt-2/",
+      "https://tomrenner.com/posts/optimising-for-trust/"
+    ],
+    "https://blog.pixelmelt.dev/rss/": [
+      "68e8612c20d2f00001352dbb",
+      "68a9276db72b43000188c694",
+      "687ebb4543ea03000156210b",
+      "6862fb02f76f4e000171d64c",
+      "68643226f76f4e000171d6dd"
+    ],
+    "https://martinalderson.com/feed.xml": [
+      "https://martinalderson.com/posts/which-web-frameworks-are-most-token-efficient-for-ai-agents/",
+      "https://martinalderson.com/posts/anthropic-found-500-zero-days/",
+      "https://martinalderson.com/posts/attack-of-the-clones/",
+      "https://martinalderson.com/posts/how-to-make-great-looking-consistent-reports-with-claude-code-cowork-codex/",
+      "https://martinalderson.com/posts/self-improving-claude-md-files/"
+    ],
+    "https://danielchasehooper.com/feed.xml": [
+      "https://danielchasehooper.com/posts/code-agents/",
+      "https://danielchasehooper.com/posts/hot-reloading-swiftui/",
+      "https://danielchasehooper.com/posts/syscall-build-snooping/",
+      "https://danielchasehooper.com/posts/segment_array/",
+      "https://danielchasehooper.com/posts/typechecked-generic-c-data-structures/"
+    ],
+    "https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/feed.xml": [
+      "https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/aperiodic-refine/",
+      "https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/adventitious/",
+      "https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/parsing/",
+      "https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/transience/",
+      "https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/putty-icons/"
+    ],
+    "https://grantslatton.com/rss.xml": [
+      "https://grantslatton.com/every-man-a-microservice",
+      "https://grantslatton.com/manufacturing-as-maintenance",
+      "https://grantslatton.com/llm-memory",
+      "https://grantslatton.com/claude-code",
+      "https://grantslatton.com/solution-space-taste"
+    ],
+    "https://www.experimental-history.com/feed": [
+      "https://www.experimental-history.com/p/i-swear-the-ufo-is-coming-any-minute",
+      "https://www.experimental-history.com/p/underrated-ways-to-change-the-world-b64",
+      "https://www.experimental-history.com/p/i-know-your-secret",
+      "https://www.experimental-history.com/p/text-is-king",
+      "https://www.experimental-history.com/p/how-to-be-less-awkward"
+    ],
+    "https://anildash.com/feed.xml": [
+      "https://anildash.com/2026/01/09/how-markdown-took-over-the-world/",
+      "https://anildash.com/2026/01/12/will-that-job-crush-your-soul/",
+      "https://anildash.com/2026/01/15/wikipedia-at-25/",
+      "https://anildash.com/2026/01/22/codeless/",
+      "https://anildash.com/2026/01/26/why-we-speak/"
+    ],
+    "https://aresluna.org/main.rss": [
+      "https://aresluna.org/fav-tech-museums",
+      "https://aresluna.org/the-clock",
+      "https://aresluna.org/the-primitive-tortureboard",
+      "https://aresluna.org/",
+      "https://aresluna.org/the-day-return-became-enter"
+    ],
+    "https://michael.stapelberg.ch/feed.xml": [
+      "https://michael.stapelberg.ch/posts/2026-02-01-coding-agent-microvm-nix/",
+      "https://michael.stapelberg.ch/posts/2026-01-04-wayland-sway-in-2026/",
+      "https://michael.stapelberg.ch/posts/2025-11-29-self-hosting-photos-with-immich/",
+      "https://michael.stapelberg.ch/posts/2025-10-31-macbook-pro-m4-impressions/",
+      "https://michael.stapelberg.ch/posts/2025-09-21-nixcon-2025-trip-report/"
+    ],
+    "https://blog.miguelgrinberg.com/feed": [
+      "https://blog.miguelgrinberg.com/post/my-courses-site-is-moving-to-a-new-home",
+      "https://blog.miguelgrinberg.com/post/date-arithmetic-in-bash",
+      "https://blog.miguelgrinberg.com/post/how-to-add-a-quick-interactive-map-to-your-website",
+      "https://blog.miguelgrinberg.com/post/a-year-in-review-flask-in-2025",
+      "https://blog.miguelgrinberg.com/post/csrf-protection-without-tokens-or-hidden-form-fields"
+    ],
+    "https://keygen.sh/blog/feed.xml": [
+      "https://keygen.sh/blog/how-i-replaced-baremetrics-and-chartmogul-with-rake/",
+      "https://keygen.sh/blog/how-to-implement-api-key-authentication-in-rails-without-devise/",
+      "https://keygen.sh/blog/how-to-generate-license-keys/",
+      "https://keygen.sh/blog/how-to-build-a-webhook-system-in-rails-using-sidekiq/",
+      "https://keygen.sh/blog/how-to-license-and-distribute-commercial-node-modules/"
+    ],
+    "https://mjg59.dreamwidth.org/data/rss": [
+      "https://mjg59.dreamwidth.org/74084.html",
+      "https://mjg59.dreamwidth.org/73777.html",
+      "https://mjg59.dreamwidth.org/73625.html",
+      "https://mjg59.dreamwidth.org/73317.html",
+      "https://mjg59.dreamwidth.org/73001.html"
+    ],
+    "https://computer.rip/rss.xml": [
+      "https://computer.rip/2026-02-08-forecourt-networking.html",
+      "https://computer.rip/2026-01-25-the-essence-of-frigidity.html",
+      "https://computer.rip/2026-01-17-air-traffic-control-9020.html",
+      "https://computer.rip/2025-12-26-Flock-and-Urban-Surveillance.html",
+      "https://computer.rip/2025-12-08-speed-reading.html"
+    ]
+  }
+}

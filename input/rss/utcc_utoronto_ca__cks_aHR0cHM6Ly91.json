@@ -1,0 +1,9 @@
+{
+  "title": "Your feed reader User-Agent is generic",
+  "link": "https://utcc.utoronto.ca/~cks/cspace-generic-ua.html",
+  "source": "utcc.utoronto.ca/~cks",
+  "pubDate": "2026-02-15T03:54:10.000Z",
+  "fetchedAt": "2026-02-25T03:19:48.234Z",
+  "content": "Your software is blocked from fetching my syndication feeds\n  because it is using a generic User-Agent header in its HTTP requests.\n  Your software has been redirected to this special single-entry feed\n  so that you can hopefully find out about this and ideally remedy it.\n  Please see\n  my\n  general web page on generic user agents.",
+  "fullContent": "You're using a tool with a too-generic User-Agent\n=================================================\n\nYou're probably reading this page because you've attempted to access some part of [my blog (Wandering Thoughts)](space/blog/) or [CSpace](space/), the wiki thing it's part of. Unfortunately whatever you're using to do so has a HTTP User-Agent header value that is too generic or otherwise excessively suspicious. Unfortunately, as of early 2025 there's a plague of high volume crawlers (apparently in part to gather data for LLM training) that behave like this. To reduce the load on [Wandering Thoughts](space/blog/) I'm experimenting with (attempting to) block all of them, and you've run into this.\n\nAll HTTP User-Agent headers should clearly identify what they are, and for non-browser user agents, they should identify not just the software involved but also who specifically is using that software. An extremely generic value such as \"`Go-http-client/1.1`\" is not something that I consider acceptable any more.\n\nChris Siebenmann, 2025-02-17"
+}

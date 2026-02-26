@@ -1,0 +1,15 @@
+{
+  "tags": {
+    "AI": ["toy-models-2026"],
+    "方法论": ["toy-models-2026"],
+    "Toy Models": ["toy-models-2026"],
+    "Physics of AI": ["toy-models-2026"]
+  },
+  "articles": {
+    "toy-models-2026": {
+      "title": "When I say 'toy models', what do I mean?",
+      "tags": ["AI", "方法论", "Toy Models", "Physics of AI"],
+      "path": "analysis/toy-models-2026/"
+    }
+  }
+}
