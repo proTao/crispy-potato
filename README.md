@@ -8,7 +8,7 @@
 2. **获取文章**：告诉我 "获取这个 URL: [URL]"
 3. **分析内容**：我会提取关键见解并创建分析
 4. **创建内容**：生成短帖子或长图文
-5. **发布到社交媒体**：发布到 X、微信或小红书
+5. **发布到社交媒体**：按你的方式发布到 X、微信或小红书
 
 ## RSS 订阅自动拉取
 
@@ -51,57 +51,11 @@ launchctl load ~/Library/LaunchAgents/com.baoyu.rss-fetcher.plist
 
 ## 详细工作流
 
-请参阅 [AGENTS.md](./AGENTS.md) 了解完整的工作流和可用技能。
-
-## 已安装技能
-
-- `baoyu-url-to-markdown` - URL 转 Markdown
-- `baoyu-xhs-images` - 小红书图文生成
-- `baoyu-post-to-x` - 发布到 X
-- `baoyu-post-to-wechat` - 发布到微信
-- `baoyu-infographic` - 信息图生成
-- `baoyu-cover-image` - 封面图生成
-- `baoyu-image-gen` - AI 图片生成
-- `baoyu-article-illustrator` - 文章配图
-- `baoyu-markdown-to-html` - Markdown 转 HTML
-- `baoyu-tag-manager` - 标签管理与索引
+请参阅 [AGENTS.md](./AGENTS.md) 了解完整的工作流说明。
 
 ## 标签管理
 
-通过标签快速组织和查找相关文章。
-
-### 常用命令
-
-```bash
-# 添加标签
-/baoyu-tag-manager add --article "文章标题" --tag "AI,机器学习"
-
-# 查看所有标签
-/baoyu-tag-manager list
-
-# 按标签查找文章
-/baoyu-tag-manager find --tag "AI"
-
-# 智能推荐标签
-/baoyu-tag-manager suggest --article "文章标题"
-
-# 查看文章标签
-/baoyu-tag-manager view --article "文章标题"
-```
-
-### 工作流建议
-
-分析完文章后，推荐并添加标签：
-```
-/baoyu-tag-manager suggest --article "GPT-4 发布"
-/baoyu-tag-manager add --article "GPT-4 发布" --tag "AI,大模型,重要"
-```
-
-需要查找相关主题时：
-```
-/baoyu-tag-manager find --tag "AI"           # 找所有 AI 文章
-/baoyu-tag-manager find --tag "重要,热门"     # 找同时有这两个标签的文章
-```
+标签索引位于 `.data/tags.yaml`，可与各篇文章分析目录或 frontmatter 中的标签字段配合使用，便于按主题整理与查找。
 
 ## 目录结构
 

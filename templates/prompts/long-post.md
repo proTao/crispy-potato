@@ -13,13 +13,13 @@
 ## 内容结构
 
 ### 第一部分：封面图
-使用 `baoyu-cover-image` 生成：
+生成或准备封面图，建议包含：
 - 标题 + 副标题
 - 吸引眼球的视觉
 - 竖版格式 (9:16)
 
 ### 第二部分：图文系列
-使用 `baoyu-xhs-images` 生成：
+准备多页要点图，建议：
 - 4-10 张图片覆盖关键要点
 - 统一的风格和布局
 - 信息密度：中等到密集
@@ -52,21 +52,13 @@
 - `TARGET_AUDIENCE`: 目标受众
 - `STYLE`: 视觉风格偏好
 
-## 图片生成命令
+## 图片产出说明
 
 ### 封面图
-```
-使用 baoyu-cover-image 技能：
-"为 [文章标题] 生成封面图，风格 [tech/warm/minimal]"
-```
+在对话中说明文章标题、风格（如 tech / warm / minimal）与竖版比例需求，由助手按你的工具链生成或给出可手动实现的规格说明。
 
 ### 图文系列
-```
-使用 baoyu-xhs-images 技能：
-"根据 [关键要点] 创建小红书系列，6 张图片"
-风格：cute/fresh/warm/bold/minimal/retro/pop/notion
-布局：sparse/balanced/dense/list/comparison/flow
-```
+根据关键要点拆成多页；可指定张数、风格关键词（如 cute / minimal / bold）与信息密度，输出到 `output/long/[文章slug]/images/`。
 
 ## 输出位置
 
@@ -120,6 +112,4 @@ output/long/[文章slug]/
 
 ## 发布
 
-使用 `baoyu-post-to-wechat` 技能发布到微信公众号（也支持小红书风格的图文帖子）。
-
-或者手动将生成的图片上传到小红书 App。
+使用你已配置的渠道发布到微信公众号或小红书（含图文）；也可手动将图片与文案上传到对应 App。

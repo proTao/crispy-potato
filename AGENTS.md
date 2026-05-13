@@ -8,54 +8,27 @@
 输入(URL/文件) → 解析 → 分析 → 输出 → 发布
 ```
 
-所有中间内容以中文呈现
+所有中间内容以中文呈现。
 
-### 可用 Skills
+## 项目级 Agent Skills（arXiv）
 
-本工作区集成以下来自 baoyu-skills 的技能：
+本仓库在 [`.cursor/skills/`](./.cursor/skills/) 下包含来自 [ultimatile/arxiv-skills](https://github.com/ultimatile/arxiv-skills) 的技能：
 
-- **baoyu-url-to-markdown** - 将网页 URL 转换为 Markdown
-- **baoyu-xhs-images** - 生成小红书图文系列
-- **baoyu-post-to-x** - 发布到 X (Twitter)
-- **baoyu-post-to-wechat** - 发布到微信公众号
-- **baoyu-infographic** - 生成信息图
-- **baoyu-cover-image** - 生成文章封面图
-- **baoyu-image-gen** - AI 图片生成
-- **baoyu-article-illustrator** - 为文章生成配图
-- **baoyu-markdown-to-html** - 将 Markdown 转换为 HTML
-- **baoyu-tag-manager** - 标签管理与索引
+- **`arxiv-doc-builder`**：拉取 arXiv 论文（LaTeX / PDF），转换为结构化 Markdown（依赖 `uv`、`pandoc` 等，详见该目录 `SKILL.md`）。
+- **`arxiv-lookup`**：通过 arXiv API 查 DOI、按标题/关键词检索 arXiv ID（依赖 `uv` 与 `arxiv` 包，详见该目录 `SKILL.md`）。
 
 ## 标签系统
 
-使用 `baoyu-tag-manager` 技能管理文章标签，支持通过标签快速查找相关内容。
-
-### 常用命令
-
-```bash
-# 添加标签
-/baoyu-tag-manager add --article "文章标题" --tag "AI,机器学习"
-
-# 查看所有标签
-/baoyu-tag-manager list
-
-# 按标签查找文章
-/baoyu-tag-manager find --tag "AI"
-
-# 智能推荐标签
-/baoyu-tag-manager suggest --article "文章标题"
-
-# 查看文章标签
-/baoyu-tag-manager view --article "文章标题"
-```
-
-### 标签数据存储
-
-标签索引存储在 `.data/tags.yaml`，会自动从分析文章的 metadata 中读取已有标签。
+标签索引文件为 `.data/tags.yaml`。可在分析文章的 frontmatter 中维护标签字段，并与该索引保持一致，便于按主题检索。
 
 ## 目录结构
 
 ```
 .
+├── .cursor/
+│   └── skills/               # 项目级 Agent Skills（arXiv 等）
+│       ├── arxiv-doc-builder/
+│       └── arxiv-lookup/
 ├── input/                    # 原始输入文章/论文
 │   ├── urls/                 # 待处理的 URL 列表
 │   └── rss/                  # RSS 拉取的文章
@@ -100,14 +73,10 @@ npx tsx scripts/rss-fetcher/src/index.ts --refetch
 
 **方式二：单个 URL**
 
-使用 `baoyu-url-to-markdown` skill 将网页转换为 Markdown。
-
-```bash
-# 在对话中使用 skill：
-# "请将此 URL 转换为 markdown: https://example.com/article"
-```
+在对话中请助手将目标网页整理为 Markdown，并保存到 `input/`；在文件 frontmatter 中记录来源 URL。
 
 **存储：**
+
 - 原始内容 → `input/[文章名].md`
 - 来源 URL → 存储在文件 frontmatter 中
 
@@ -122,6 +91,7 @@ npx tsx scripts/rss-fetcher/src/index.ts --refetch
 5. **quotes.md** - 重要引用片段
 
 **分析框架：**
+
 - 文章的主要论点/论据是什么？
 - 有哪些证据支持？
 - 有什么影响？
@@ -130,39 +100,31 @@ npx tsx scripts/rss-fetcher/src/index.ts --refetch
 ### 第三步：输出 - 创建内容
 
 #### 短内容 (X/微信)
+
 位置：`output/short/`
 
 X (Twitter) 规范：
+
 - 最多 280 字符
 - 可创建主题帖容纳更长内容
 - 适量使用话题标签 (1-3 个)
 - 末尾添加原文链接
 
 微信规范：
+
 - 建议最多 2000 字符
 - 支持多图
 - 可添加文章链接
 
 #### 长内容 (小红书)
+
 位置：`output/long/[文章名]/`
 
-使用以下工具生成图片：
-- `baoyu-xhs-images` - 生成图文系列
-- `baoyu-cover-image` - 生成封面图
-- `baoyu-infographic` - 生成数据可视化
-- `baoyu-article-illustrator` - 生成文章配图
+按需准备封面图、多页要点图与正文；图片可用任意设计与生成流程产出，建议竖版 9:16 以适配小红书。
 
 ### 第四步：发布
 
-**发布到 X：**
-使用 `baoyu-post-to-x` skill。
-
-**发布到微信：**
-使用 `baoyu-post-to-wechat` skill。
-
-**发布到小红书：**
-1. 使用 baoyu-skills 生成图片
-2. 使用 `baoyu-post-to-wechat` (支持图文发布)
+按目标平台（X、微信公众号、小红书等）使用各自官方客户端或你已配置的发布方式完成上传与发布。
 
 ## 使用示例
 
@@ -171,7 +133,7 @@ X (Twitter) 规范：
 1. "获取这篇文章：https://example.com/tech-article"
 2. "分析要点并创建摘要"
 3. "写一条短动态 (280 字符以内)，包含一个关键见解"
-4. "发布到 X"
+4. "发布到 X"（按你的发布方式执行）
 
 ### 示例 2：创建小红书内容
 
@@ -184,7 +146,7 @@ X (Twitter) 规范：
 ### 示例 3：快速分享
 
 1. "快速分享这个 URL 到 X，加上我的看法： https://..."
-2. AI 会获取内容、总结并带上你的观点发布
+2. AI 会获取内容、总结并带上你的观点，你再完成发布步骤
 
 ## 提示
 
