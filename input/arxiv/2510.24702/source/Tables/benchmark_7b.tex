@@ -1,0 +1,65 @@
+\begin{table}[!h]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\caption{Comparison of SOTA and our Best 7--8B ADP-trained agents' results across benchmarks. Shaded rows are our ADP-tuned models. Other rows are collected from previous works.}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{l|l|c|c}
+\toprule
+\textbf{Agent} & \textbf{Model} & \textbf{Training Data} & \textbf{Accuracy} \\
+\midrule
+\rowcolor[RGB]{234, 234, 234} \multicolumn{4}{l}{\textit{SWE-Bench (Verified) \citep{jimenez2024swebench,chowdhury2024swebench}}} \\
+\midrule
+\multirow[t]{8}{*}{%
+  \begin{tabular}[t]{@{}l@{}}SWE-Agent \\ \citep{yang2024swe}\end{tabular}} 
+& \texttt{Qwen-2.5-7B-Coder-Instruct} & -- & 0.4\% \\
+& \texttt{Qwen-2.5-7B-Coder-Instruct} & SWE-smith \citep{yang2025swe} & 15.2\% (+14.8\%) \\
+& \texttt{Claude 3 Opus} \citep{TheC3} & -- & 15.8\% \\
+& \cellcolor{red!15}\texttt{Qwen-2.5-7B-Coder-Instruct} & \cellcolor{red!15}ADP Data & \cellcolor{red!15}20.2\% (+19.8\%) \\
+\midrule
+\multirow[t]{8}{*}{%
+  \begin{tabular}[t]{@{}l@{}}OpenHands CodeActAgent\\ \citep{wang2025openhands}\end{tabular}}
+& \texttt{Qwen-2.5-7B-Coder-Instruct} & -- & 2.8\% \\
+& \texttt{Qwen-2.5-7B-Coder-Instruct} & SWE-Gym \citep{pan2025training} & 10.6\% (+7.8\%)\\
+& \cellcolor{red!15}\texttt{Qwen-2.5-7B-Coder-Instruct} & \cellcolor{red!15}ADP Data & \cellcolor{red!15}{20.4\% (+17.6\%)}\\
+\midrule
+\rowcolor[RGB]{234, 234, 234} \multicolumn{4}{l}{\textit{WebArena \citep{zhou2024webarena}}} \\
+\midrule
+\multirow[t]{3}{*}{%
+  \begin{tabular}[t]{@{}l@{}}BrowserGym \\ \citep{chezelles2025browsergym}\end{tabular}}
+& \texttt{Llama-3.1-8B} & -- & 1.0\% \\
+& \texttt{Qwen-2.5-7B-Instruct} & -- & 8.3\% \\
+& \texttt{Llama-3.1-8B} & NNetNav \citep{murty2024nnetnav} & 16.3\% (+15.3\%) \\
+& \texttt{Qwen-2.5-7B-Instruct} & Go-Browse \citep{gandhi2025go} & 21.7\% (+13.4\%) \\
+\midrule
+\multirow[t]{2}{*}{%
+  \begin{tabular}[t]{@{}l@{}}AgentLab  \citep{workarena2024}\\ \citep{chezelles2025browsergym}\end{tabular}}
+& \texttt{Qwen-2.5-7B-Coder-Instruct}& -- & 4.5\% \\
+& \cellcolor{red!15}\texttt{Qwen-2.5-7B-Coder-Instruct} & \cellcolor{red!15}ADP Data & \cellcolor{red!15}21.0\% (+16.5\%) \\
+\midrule
+\rowcolor[RGB]{234, 234, 234} \multicolumn{4}{l}{\textit{AgentBench OS \citep{liu2024agentbench}}} \\
+\midrule
+\multirow[t]{8}{*}{%
+  \begin{tabular}[t]{@{}l@{}}AgentLM\\ \citep{liu2024agentbench}\end{tabular}}
+& \texttt{Llama-2-chat-7B} & -- & 8.3\% \\
+& \texttt{Llama-2-chat-7B} & AgentInstruct \citep{zeng2023agenttuning} & 17.4\% (+9.1\%) \\
+\midrule
+\multirow[t]{8}{*}{%
+  \begin{tabular}[t]{@{}l@{}}OpenHands CodeActAgent\\ \citep{wang2025openhands}\end{tabular}}
+& \texttt{Qwen-2.5-7B-Coder-Instruct}& -- & 3.5\% \\
+& \cellcolor{red!15}\texttt{Qwen-2.5-7B-Coder-Instruct} & \cellcolor{red!15}ADP Data & \cellcolor{red!15}27.1\% (+23.6\%) \\
+\midrule
+\rowcolor[RGB]{234, 234, 234} \multicolumn{4}{l}{\textit{GAIA \citep{mialon2023gaia}}} \\
+\midrule
+OWL Agent \citep{hu2025owl} & \texttt{Qwen-2.5-7B-Instruct} & -- & 4.8\% \\
+\midrule
+\multirow[t]{8}{*}{%
+  \begin{tabular}[t]{@{}l@{}}OpenHands CodeActAgent\\ \citep{wang2025openhands}\end{tabular}}
+& \texttt{Qwen-2.5-7B-Instruct} & -- & 7.3\%\\
+& \cellcolor{red!15}\texttt{Qwen-2.5-7B-Instruct} 
+& \cellcolor{red!15}{ADP Data} 
+& \cellcolor{red!15}{9.1\% (+1.8\%)} \\
+\bottomrule
+\end{tabular}}
+\label{tab:best_results_7b}
+\end{table}

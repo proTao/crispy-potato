@@ -1,0 +1,58 @@
+\begin{table}[!h]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\caption{Cross-task transfer with diverse vs.\ task-specific data. For each benchmark, we compare the same harness+model under task-specific ``only'' tuning and training on ADP corpus.}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{l|l|c|c}
+\toprule
+\textbf{Agent} & \textbf{Model} & \textbf{Training Data} & \textbf{Accuracy} \\
+\midrule
+\rowcolor[RGB]{234, 234, 234} \multicolumn{4}{l}{\textit{SWE-Bench (Verified) \citep{jimenez2024swebench,chowdhury2024swebench}}} \\
+\midrule
+\multirow[t]{8}{*}{%
+  \begin{tabular}[t]{@{}l@{}}OpenHands CodeActAgent\\ \citep{wang2025openhands}\end{tabular}}
+& \cellcolor{red!15}\texttt{Qwen-2.5-7B-Instruct} 
+& \cellcolor{red!15}{SWE-smith Only} 
+& \cellcolor{red!15}{1.0\%} \\
+& \cellcolor{red!15}\texttt{Qwen-2.5-7B-Instruct} 
+& \cellcolor{red!15}{ADP Data}  % Training Data cell (fill as needed)
+& \cellcolor{red!15}{10.4\%} \\
+& \cellcolor{red!15}\texttt{Qwen-3-8B} & \cellcolor{red!15}CodeActInstruct + Code-Feedback & \cellcolor{red!15}0.2\%\\
+
+& \cellcolor{red!15}\texttt{Qwen-3-8B} & \cellcolor{red!15}SWE-smith Only & 
+\cellcolor{red!15}11.0\%\\
+& \cellcolor{red!15}\texttt{Qwen-3-8B} & \cellcolor{red!15}ADP Data & \cellcolor{red!15}{\textbf{16.6\%}}\\
+\midrule
+\rowcolor[RGB]{234, 234, 234} \multicolumn{4}{l}{\textit{WebArena \citep{zhou2024webarena}}} \\
+\midrule
+\multirow[t]{2}{*}{%
+  \begin{tabular}[t]{@{}l@{}}AgentLab \citep{workarena2024}\\ \citep{chezelles2025browsergym}\end{tabular}}
+& \cellcolor{red!15}\texttt{Qwen-2.5-7B-Instruct} & \cellcolor{red!15}Go-Browse Only & \cellcolor{red!15}16.0\% \\
+& \cellcolor{red!15}\texttt{Qwen-2.5-7B-Instruct} & \cellcolor{red!15}ADP Data & \cellcolor{red!15}\textbf{20.1\%} \\
+\midrule
+\rowcolor[RGB]{234, 234, 234} \multicolumn{4}{l}{\textit{AgentBench OS \citep{liu2024agentbench}}} \\
+\midrule
+\multirow[t]{8}{*}{%
+  \begin{tabular}[t]{@{}l@{}}OpenHands CodeActAgent\\ \citep{wang2025openhands}\end{tabular}}
+& \cellcolor{red!15}\texttt{Qwen-3-8B} 
+& \cellcolor{red!15}{AgentInstruct Only} 
+& \cellcolor{red!15}{21.5\%} \\
+& \cellcolor{red!15}\texttt{Qwen-3-8B} 
+& \cellcolor{red!15}{ADP Data} 
+& \cellcolor{red!15}{\textbf{25.7\%}} \\
+\midrule
+\rowcolor[RGB]{234, 234, 234} \multicolumn{4}{l}{\textit{GAIA \citep{mialon2023gaia}}} \\
+\midrule
+\multirow[t]{8}{*}{%
+  \begin{tabular}[t]{@{}l@{}}OpenHands CodeActAgent\\ \citep{wang2025openhands}\end{tabular}}
+& \cellcolor{red!15}\texttt{Qwen-2.5-7B-Instruct} 
+& \cellcolor{red!15}{AgentInstruct Only} 
+& \cellcolor{red!15}{0.6\%} \\
+& \cellcolor{red!15}\texttt{Qwen-2.5-7B-Instruct} 
+& \cellcolor{red!15}{ADP Data} 
+& \cellcolor{red!15}{\textbf{9.1\%}} \\
+\bottomrule
+\end{tabular}}
+\label{tab:transfer}
+\end{table}

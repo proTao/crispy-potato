@@ -1,0 +1,42 @@
+\begin{figure*}[h]
+  \centering
+  \includegraphics[width=\linewidth]{Fig/Auto-tts.pdf}
+   \caption{
+\textbf{Overview of our Auto-TTS framework.}
+Unlike the traditional workflow of manually designing TTS strategies, Auto-TTS shifts the human role from directly hand-crafting branching, pruning, and stopping heuristics to constructing environments by defining states, actions, feedback, and objectives. Given the constructed environment, an explorer LLM iteratively proposes candidate controllers, evaluates them in the offline replay environment, receives feedback from scaling curves and execution traces, and uses the accumulated history to refine future proposals. The right panel shows an example evaluation on Qwen-1.7B and AIME25, where the discovered controller improves the accuracy--cost Pareto frontier over hand-crafted baselines with an affordable one-time search cost.
+}
+  \label{fig:overview}
+\end{figure*}
+\section{Introduction}
+
+\begin{wrapfigure}[25]{r}{0.5\textwidth}
+  \vspace{-2em}
+  \centering
+  \includegraphics[width=0.5\textwidth]{Fig/tts_2d_space_edited.pdf}
+  \caption{Existing TTS algorithms as special cases of the width--depth control space. Each algorithm traces a distinct path: \textsc{SC@64}~\cite{wang2022self} occupies a fixed full-budget corner; \textsc{ASC}~\cite{aggarwal2023let} and \textsc{ESC}~\cite{li2024escape} adapt only along the width axis at max depth; \textsc{Answer Consistency}~\cite{liu2025answer} adapts only along the depth axis on a single chain; \textsc{ST-BoN}~\cite{wang2025sampling} expands wide, prunes to one branch, then deepens; \textsc{Parallel-Probe}~\cite{zheng2026parallel} starts wide and progressively prunes while deepening.}
+  \label{fig:tts_2d_space}
+  \vspace{-1em}
+\end{wrapfigure}
+
+Test-time scaling (TTS)~\cite{snell2024scaling,brown2024large, muennighoff2025s1} has emerged as a powerful paradigm for improving large language model performance by allocating additional computation during inference. However, performance depends not just on the amount of computation used, but on how it is allocated~\cite{snell2024scaling} and existing strategies for doing so are largely hand-crafted: researchers manually hypothesize heuristics for when to branch, deepen, probe, prune, or stop reasoning trajectories~\cite{zhao2025majority,wen2025parathinker,wang2026not,zheng2026parallel,tu2025deepprune,zhang2025alphaone}, implement them, and tune thresholds by intuition.  
+ 
+
+Looking back at the development of TTS strategies reveals a valuable perspective. Although existing methods differ substantially in form, many of them can be interpreted as manually specified policies within some underlying computation-allocation space. A simple example is the width--depth space, where width denotes how many reasoning branches are explored and depth denotes how far each branch is developed, as illustrated in Figure~\ref{fig:tts_2d_space}. Under this view, several representative methods correspond to different trajectories through the space: some expand width by sampling more reasoning branches~\cite{wang2022self,aggarwal2023let,li2024escape}; some increase depth by extending reasoning trajectories~\cite{muennighoff2025s1,zhang2025alphaone}; and others introduce adaptive stopping, pruning, or selection rules to move through the space more selectively~\cite{fu2025deep,tu2025deepprune,liu2025answer,zheng2026parallel}. Notably, this perspective is not intended to reduce all TTS algorithms to a two-dimensional abstraction, as many methods involve richer structures such as tree search~\cite{yao2023tree,inoue2025wider} or verifier-guided refinement~\cite{snell2024scaling,wang2024math,luo2024improve}. 
+Rather, the case of width--depth space reveals that many TTS strategies can be seen as hand-designed special cases within a structured control space. 
+
+
+\textbf{This perspective suggests a fundamental reframing of the problem.}  In this work, we propose \textsc{AutoTTS}, an environment-driven paradigm for automatic TTS strategy discovery (Figure \ref{fig:overview}). Instead of hand-crafting individual branching, pruning, and stopping heuristics, AutoTTS shifts the human role to constructing discovery environments, where humans define the control space through states, actions, feedback, and objectives, and agents search within this space for effective allocation policies. 
+
+
+As a proof-of-concept instantiation, we formulate width--depth test-time scaling (Figure \ref{fig:tts_2d_space}) as controller synthesis in an offline replay environment. 
+For each problem, we pre-collect reasoning trajectories and intermediate probe signals, allowing a controller to replay decisions over when to branch, continue, probe, prune, or stop. 
+The controller observes active branches, their depths, revealed probe outputs, and the remaining budget, and is evaluated by the resulting accuracy--cost tradeoff. Since evaluation reuses pre-collected trajectories, candidate controllers can be assessed cheaply and deterministically without repeatedly invoking the base LLM. However, effective discovery faces two additional challenges: automatically discovered controllers tend to introduce excessive hyperparameters that makes the search space large and difficult to navigate within a limited number of rounds, and scalar accuracy--cost feedback alone is not sufficient to tell the explorer why a controller fails. 
+
+To make controller search tractable,
+we introduce beta parameterization, where each controller exposes only one scalar trade-off parameter $\beta$ and derives all internal hyperparameters deterministically from it, reducing overfitting to the search set. 
+Additionally, we address the feedback issue by logging execution traces that expose how each controller allocates computation over time, enabling the explorer to diagnose failure modes and propose targeted improvements.
+
+
+Experiments on mathematical reasoning benchmarks show that AutoTTS discovers controllers that improve the accuracy–cost Pareto frontier over strong hand-crafted baselines. The discovered controllers generalize from the search benchmark to held-out benchmarks and across model scales, while the entire discovery process remains affordable due to fixed replay. \textbf{These results suggest that environment-driven discovery offers a scalable and reusable alternative to manually designing TTS strategies, and that the right place to invest human effort is in environment design, not strategy design.}
+
+

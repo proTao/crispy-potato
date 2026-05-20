@@ -1,0 +1,64 @@
+\section{Results and Analysis}
+\label{sec:results_and_analysis}
+\subsection{Main Results}
+\label{sec:main_results}
+\input{Raw_Results/main}
+Table~\ref{tab:main_results} shows the performance of both handcrafted baselines and the discovered controllers on AIME24 (search), AIME25 (held-out), and HMMT25 (held-out) across four models. We can see that the discovered controllers achieve a better accuracy--cost tradeoff in most settings. Generally, the discovered controller, optimized solely on AIME24, generalizes to held-out benchmarks AIME25 and HMMT25, outperforming all handcrafted baselines in three out of four models on average, and remaining competitive on Qwen3-8B (62.7 vs.\ 62.8 for SC@64). Furthermore, the controller discovered by AutoTTS achieves better accuracy--token tradeoffs. For example, when $\beta=0.5$, it reduces token consumption by approximately 69.5\% compared to SC@64 while maintaining on-par accuracy on average across all four models (45.3 vs.\ 45.2); when $\beta=1.0$, it pushes peak accuracy beyond all handcrafted baselines in 5 out of 8 cases.
+
+\subsection{Accuracy--Cost Scaling Curves}
+\label{sec:budget_scaling}
+
+\input{Fig/scaling_curves}
+Figure~\ref{fig:scaling_main} compares the accuracy--token scaling curves of discovered and handcrafted controllers on held-out benchmarks. For handcrafted baselines, we control the reasoning budget by varying the (maximum) number of sampled trajectories. For the discovered controller, we vary the parameter $\beta$ to control the budget. 
+Overall, the discovered controller consistently achieves a stronger accuracy--efficiency frontier, as indicated by its corresponding curves being positioned above the other curves across all four settings. Additionally, another key observation is that our discovered controller does not simply reduce inference cost at a fixed accuracy level. 
+\input{Raw_Results/generalization}
+By contrast, it can also push the attainable peak performance on the four settings, respectively. This indicates that the discovered controller can better identify noisy or unproductive branches and redirect computation toward branches that contribute useful reasoning signals.
+
+
+\subsection{Generalization Beyond Qwen Models and Math Tasks}
+\label{sec:generalization}
+Table~\ref{tab:generalization_beyond_main} evaluates whether the discovered controller transfers beyond the main experimental setting.
+We consider two targeted generalization scenarios: DeepSeek-R1-Distill-Llama-8B, a Llama-based model distilled from DeepSeek-R1~\cite{guo2025deepseek} on HMMT25, and a non-math benchmark (GPQA-Diamond~\cite{rein2023gpqa}) with Qwen3-1.7B. On DeepSeek-R1-Distill-Llama-8B with HMMT25, our discovered controller with $\beta=1$ achieves the best accuracy among all methods while also reducing total tokens from 985.7K under SC@64 to 533.9K. The lower-budget variant with $\beta=0.5$ further reduces the token cost to 279.0K, at the cost of a small accuracy drop. On GPQA-Diamond, the discovered controllers also remain competitive. Both $\beta=1$ and $\beta=0.5$ achieve comparable or slightly better accuracy than SC@64, while using substantially fewer tokens. In particular, the $\beta=0.5$ variant reduces the token cost from 510.0K to 151.0K, and also improves over ASC in both accuracy and token usage.
+These results suggest that the discovered strategies are not tightly overfitted to the main Qwen-based math setting, and can transfer to both a different model family and a non-math reasoning benchmark.
+
+
+\subsection{Ablation Study}
+\label{sec:ablation}
+We further conduct an ablation study to examine the key design choices including beta-controlled search space and history design, in our discovery framework. Table~\ref{tab:ablation} reports the results on AIME24, AIME25, and HMMT25. For each dataset, we report the average score across all four models.
+
+\input{Raw_Results/ablation_studies}
+
+Removing \textit{Beta Parameterization} leads to controllers with excessive free hyperparameters, creating a large search space that makes it easy to overfit to $\mathcal{E}_{\text{search}}$. This overfitting manifests as overly aggressive pruning and stopping thresholds that happen to work well on the search set but fail to generalize, resulting in a drastic token reduction (575.5K to 93.3K) accompanied by an accuracy drop from 53.1 to 49.0 on held-out benchmarks. By contrast, beta parameterization collapses all hyperparameters into functions of a single scalar $\beta$, and the discovery prompt further constrains this mapping to be monotone in $\beta$, 
+which drastically reduces the effective search space and mitigates overfitting to the search set. In addition, we find detailed \textit{Execution Traces} are essential for controller discovery. Without this, the discovered controller achieves worse performance while allocating much more tokens.  This indicates that final acc/token numbers alone are insufficient to guide effective search. Execution traces expose intermediate decisions, such as which branches are expanded, pruned, or stopped, allowing the search agent to diagnose failure modes of previous controllers and reuse successful computation-allocation patterns. This is consistent with the finding in Meta-Harness~\cite{lee2026meta}.
+
+
+
+
+
+
+
+
+\subsection{Efficiency Analysis}
+\label{sec:efficiency}
+\input{Raw_Results/cost_efficiency}
+Figure~\ref{fig:overview} reports the overhead of the discovery stage. We summarize two key metrics: discovery cost and wall-clock time. Overall, the five-round discovery process costs only \$39.9 and takes 160 minutes, suggesting that our replay-based discovery framework is practical to run. Notably, the feasible search wall clock is largely attributed to our formulation of TTS search on fixed replay environment, which avoids repeated evaluation via LLM calls.
+
+% \input{Fig/plot_tesear}
+\subsection{Evolution of Discovery Process}
+\label{sec:discovered_algorithm_analysis}
+
+\input{Fig/self_evolving}
+
+Figure \ref{fig:self_evolving} visualizes the discovery trajectory over multiple search rounds. Each point corresponds to the controller proposed at one discovery round, evaluated with $\beta=1$. The left panel reports the accuracy--cost trajectory on the AIME24 search set, while the right panel reports the corresponding performance on the held-out AIME25 and HMMT25 benchmarks.
+
+The trajectory shows that the discovery process progressively corrects the accuracy--cost allocation. The initial controller is overly aggressive in reducing token usage, leading to relatively low accuracy. After observing this failure mode, the explorer increases the computation budget in later rounds, which substantially recovers accuracy. Subsequent rounds then make more fine-grained adjustments: some steps push efficiency by reducing cost with little accuracy loss, while others push accuracy by allocating more computation. Overall, the trajectory moves toward a better accuracy--cost frontier rather than monotonically optimizing a single metric. The final discovered controller also achieves strong performance on held-out benchmarks, suggesting the improvements generalize beyond the search set.
+
+
+\subsection{Analysis of Discovered Controller}
+We also analyze the discovered controller (Appendix~\ref{app:controller}). 
+The discovered controller reveals four non-obvious mechanisms: trend-based 
+stopping via EMA momentum, coupled width--depth control through a shared 
+evidence signal, alignment-aware depth allocation, and conservative branch 
+abandonment. Together, their joint design represents a level of coordinated 
+complexity that would be difficult to arrive at through manual intuition 
+alone. Full details are provided in Appendix~\ref{app:controller}.

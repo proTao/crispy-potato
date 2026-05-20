@@ -1,0 +1,43 @@
+\begin{figure*}[t]
+    \centering
+
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % \input{Fig/scaling_curves_latex/autotts_scaling_Qwen3-0.6B_aime25.tex}
+        \includegraphics[width=\linewidth]{Fig/scaling_curves/scaling_Qwen3-0.6B_aime25.pdf}
+        \caption{Qwen3-0.6B on AIME25 (held-out)}
+        \label{fig:scale_qwen17b_aime25}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Fig/scaling_curves/scaling_Qwen3-4B_hmmt25.pdf}
+        % \includegraphics[width=\linewidth]{Fig/scaling_curves/scaling_Qwen3-0.6B_aime25.pdf}
+        \caption{Qwen3-4B on HMMT25 (held-out)}
+        \label{fig:scale_qwen4b_hmmt25}
+    \end{subfigure}
+
+    \vspace{0.5em}
+
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Fig/scaling_curves/scaling_Qwen3-1.7B_aime25.pdf}
+        \caption{Qwen3-1.7B on AIME25 (held-out)}
+        \label{fig:scale_qwen1.7b_aime25}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Fig/scaling_curves/scaling_Qwen3-8B_hmmt25.pdf}
+        \caption{Qwen3-8B on HMMT25 (held-out)}
+        \label{fig:scale_qwen8b_hmmt25}
+    \end{subfigure}
+
+    \caption{
+Accuracy--token scaling curves for discovered and handcrafted controllers.
+For handcrafted baselines, scaling is obtained by varying the number of sampled trajectories.
+For the discovered controller, scaling is obtained by varying the tradeoff parameter $\beta$.
+Across medium-to-large models, the discovered controller traces competitive and often stronger accuracy-efficiency frontiers.
+}
+    \label{fig:scaling_main}
+\end{figure*}

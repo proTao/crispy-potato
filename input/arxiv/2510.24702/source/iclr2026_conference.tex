@@ -1,0 +1,163 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2026_conference,times}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{multirow} 
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xspace}
+\usepackage{wrapfig}
+\usepackage{makecell}
+\usepackage{verbatim}
+\usepackage{tcolorbox}
+\usepackage{color-edits}
+\addauthor{gn}{magenta}
+\addauthor{ys}{blue}
+\addauthor{ysu}{clay}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+% \usepackage[many]{tcolorbox}
+
+\usepackage{xcolor}
+% \usepackage[most]{tcolorbox}      % "most" includes listings support
+\usepackage{listings}
+
+% Configure listings for JSON
+\lstdefinelanguage{json}{
+    basicstyle=\normalfont\ttfamily,
+    numbers=left,
+    numberstyle=\scriptsize,
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    frame=lines,
+    backgroundcolor=\color{gray!10},
+    literate=
+     *{0}{{{\color{blue}0}}}{1}
+      {1}{{{\color{blue}1}}}{1}
+      {2}{{{\color{blue}2}}}{1}
+      {3}{{{\color{blue}3}}}{1}
+      {4}{{{\color{blue}4}}}{1}
+      {5}{{{\color{blue}5}}}{1}
+      {6}{{{\color{blue}6}}}{1}
+      {7}{{{\color{blue}7}}}{1}
+      {8}{{{\color{blue}8}}}{1}
+      {9}{{{\color{blue}9}}}{1}
+      {:}{{{\color{red}{:}}}}{1}
+      {,}{{{\color{red}{,}}}}{1}
+      {\{}{{{\color{red}{\{}}}}{1}
+      {\}}{{{\color{red}{\}}}}}{1}
+      {[}{{{\color{red}{[}}}}{1}
+      {]}{{{\color{red}{]}}}}{1},
+}
+
+
+\newcommand{\blk}[1]{\rowcolor[HTML]{F2F2F2}\multicolumn{4}{l}{\textbf{#1}}\\}
+
+\newcommand{\numdatasets}{13\xspace}
+\newcommand{\numagents}{3\xspace}
+\newcommand{\numtrajectories}{1.3M\xspace}
+
+\renewcommand{\sectionautorefname}{\S}
+\renewcommand{\subsectionautorefname}{\S}
+\renewcommand{\subsubsectionautorefname}{\S}
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\newcommand{\xy}[1]{\textcolor{blue}{[Xiang: #1]}}
+\newcommand{\hs}[1]{\textcolor{cyan}{[Huan: #1]}}
+\iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+\begin{document}
+\title{Agent Data Protocol: Unifying Datasets for Diverse, Effective Fine-tuning of LLM Agents}
+
+% Authors must not appear in the submitted version. They should be hidden
+% as long as the \iclrfinalcopy macro remains commented out below.
+% Non-anonymous submissions will be rejected without review.
+
+\author{Yueqi Song$^{1}$, 
+Ketan Ramaneti$^{1}$, 
+Zaid Sheikh$^{1}$, 
+Ziru Chen$^{2}$, 
+Boyu Gou$^{2}$, 
+Tianbao Xie$^{3}$, \\
+\textbf{
+Yiheng Xu$^{3}$, 
+Danyang Zhang$^{3}$, 
+Apurva Gandhi$^{1}$, 
+Fan Yang$^{5}$,
+Joseph Liu$^{1}$,
+Tianyue Ou$^{1}$,
+} \\
+\textbf{
+Zhihao Yuan$^{1}$,
+Frank Xu$^{1}$, 
+Shuyan Zhou$^{4}$, 
+Xingyao Wang$^{6}$, 
+Xiang Yue$^{1}$, 
+Tao Yu$^{3}$, 
+} \\
+\textbf{
+Huan Sun$^{2}$, 
+Yu Su$^{2}$, 
+Graham Neubig$^{1,6}$} \\
+\\
+$^{1}$Carnegie Mellon University, 
+$^{2}$The Ohio State University, 
+$^{3}$University of Hong Kong, 
+\\
+$^{4}$Duke University, 
+$^{5}$Fujitsu Research,
+$^{6}$All Hands AI \\
+\texttt{\{yueqis,gneubig\}@cs.cmu.edu} \\\\
+\makebox[\linewidth][c]{%
+  {%
+    \includegraphics[height=0.35cm]{Figures/logo/adp_logo.png}}%
+  \quad \url{https://agentdataprotocol.com}%
+}
+}
+
+\maketitle
+
+\begin{abstract}
+% \gncomment{Add a link beneath the title.}
+Public research results on large-scale supervised finetuning of AI agents remain relatively rare, since the collection of agent training data presents unique challenges. In this work, we argue that the bottleneck is not a lack of underlying data sources, but that a large variety of data is fragmented across heterogeneous formats, tools, and interfaces. To this end, we introduce the Agent Data Protocol (ADP), a light-weight representation language that serves as an ``interlingua'' between agent datasets in diverse formats and unified agent training pipelines downstream. The design of ADP is expressive enough to capture a large variety of tasks, including API/tool use, browsing, coding, software engineering, and general agentic workflows, while remaining simple to parse and train on without engineering at a per-dataset level. In experiments, we unified a broad collection of \numdatasets existing agent training datasets into ADP format, and converted the standardized ADP data into training-ready formats for multiple agent frameworks. We performed supervised finetuning on the unified data, and demonstrated an average performance gain of $\sim$20\% over
+corresponding base models, and delivers state-of-the-art or near-SOTA performance on standard coding, browsing, tool use, and research benchmarks, without domain-specific tuning. All code and data are released publicly, in the hope that ADP could help lower the barrier to standardized, scalable, and reproducible agent training.
+
+
+\end{abstract}
+
+\input{Sections/1_Intro}
+\input{Sections/2_Related_Work}
+\input{Sections/3_ADP}
+\input{Sections/4_Dataset_Analysis}
+\input{Sections/5_Experiments}
+\input{Sections/6_Results}
+\input{Sections/7_Conclusion}
+
+
+\section*{Reproducibility Statement.}
+We provide clear pointers to enable independent reproduction of all results. We describe the ADP schema and conversion pipeline (\autoref{sec:adp}), allowing others to regenerate the training corpus from raw sources. We list the datasets and their characteristics in \autoref{sec:existing-datasets}. The exact training and evaluation setup-including base models, agent harnesses, our SFT pipeline, the evaluation benchmarks and protocol-is specified in \autoref{sec:experiments}. Finally, we release all code and data open source, including the ADP schemas, converters, and scripts referenced above.
+
+\section*{Acknowledgement}
+This work was supported in part by a grant from Fujitsu. The training is supported by the CMU FLAME Center. The authors thank Professor Daniel Fried for his insightful feedback. The authors thank NeuLab members and participants of the LTI ICLR Paper Clinic for helpful suggestions. 
+
+\bibliography{iclr2026_conference}
+\bibliographystyle{iclr2026_conference}
+
+\appendix
+\input{Appendix/LLM}
+\input{Appendix/Example}
+\input{Appendix/Sampling}
+\input{Appendix/Scaling}
+\input{Appendix/Additional_Experiments}
+\input{Appendix/License}
+
+\end{document}

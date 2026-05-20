@@ -1,0 +1,22 @@
+\section{Experimental Setup}
+\label{sec:experimental_setup}
+\paragraph{Experimental Protocol.}
+All experiments use offline replay environments, each built from a 
+specific (model, benchmark) pair across four Qwen3 models (0.6B, 
+1.7B, 4B, 8B)~\cite{yang2025qwen3}. Following Parallel-Probe~\cite{zheng2026parallel}, we pre-sample 128 reasoning trajectories per (model, problem) pair at temperature 0.7 with a probing interval of 500 tokens to construct the replay matrix. To reduce variance, each controller is evaluated 64 times independently by randomly sampling a subset of trajectories from the pre-sampled pool of 128, and the results are averaged. For discovery, we use 
+AIME24 as $\mathcal{Q}_{\text{search}}$ and construct 
+$\mathcal{E}_{\text{search}}$ as the union of AIME24 environments 
+across all four models. The discovery loop runs for five rounds with 
+Claude Code as the agent, and the final controller is selected as the one achieving the highest accuracy on $\mathcal{E}_{\text{search}}$. 
+The discovered controller (Appendix \ref{app:controller}) is fixed and evaluated on held-out 
+environments from AIME25 and HMMT25, which are never used during 
+discovery or selection.
+
+\paragraph{Baselines.}
+To demonstrate the effectiveness of our proposed discovery framework, we compare the discovered algorithm with several representative handcrafted test time scaling methods. 1) \textbf{Self-Consistency (SC@64)~\cite{wang2022self}:} A vanilla parallel reasoning approach that first samples 64 reasoning trajectories and performs majority voting to obtain the final answer; 2) \textbf{ASC~\cite{aggarwal2023let}:} A parallel sampling approach that samples  trajectories one by one and stop until reaching a pre-defined threshold. We follow the original
+setting with threshold 0.95; 3) \textbf{ESC~\cite{li2024escape}:} A chunk-based hybrid approach that generates trajectories in parallel and terminates early when answer stability is detected within a sliding window. We use a chunk size of 8 and 4) \textbf{Parallel-Probe~\cite{zheng2026parallel}:} A recent efficient parallel reasoning approach that leverages cross-branch information to dynamically decide when to stop reasoning, prune unpromising branches, or continue computation.
+
+\paragraph{Metrics.}
+We report both task accuracy and tokens that measure the total number of tokens consumed across all used branches.
+
+

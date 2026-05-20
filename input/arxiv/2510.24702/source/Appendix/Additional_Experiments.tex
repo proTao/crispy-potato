@@ -1,0 +1,20 @@
+\section{Additional Experiments}
+
+\subsection{ADP's Advantage Persist Under Equal Data Scale}
+
+To address the question of fair data scaling, we additionally compare ADP against a single-domain fine-tuning baseline under matched dataset size. Specifically, we train \texttt{Qwen-3-8B} on SWE-smith with up-sampling to match the number of training examples used in the ADP mixture, and evaluate both models on SWE-Bench with the OpenHands harness. As shown in Table~\ref{tab:equal_scale_ablation}, SWE-smith training yields 11.0\% accuracy, whereas ADP training achieves 16.6\% under a comparable number of samples. This demonstrates that ADP's benefit does not stem from data volume alone, but from the greater diversity and unified structure of the ADP corpus.
+
+\begin{table}[!h]
+\centering
+\small
+\caption{Equal-scale comparison of \texttt{Qwen-3-8B} trained on SWE-smith vs. ADP, evaluated on SWE-Bench with the OpenHands harness.}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Training Data} & \textbf{Data Scale} & \textbf{Accuracy} \\
+\midrule
+\texttt{Qwen3-8B} & SWE-smith (up-sampled) & $\approx$ 30K & 11.0\% \\
+\texttt{Qwen-3-8B} & ADP & $\approx$ 30K & \textbf{16.6\%} \\
+\bottomrule
+\end{tabular}
+\label{tab:equal_scale_ablation}
+\end{table}

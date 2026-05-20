@@ -1,0 +1,120 @@
+\section{ADP Example Conversion}
+
+The conversion pipeline: Raw $\rightarrow$ ADP $\rightarrow$ SFT enables scalable training across diverse agent architectures while maintaining data provenance and semantic structure.
+
+This section demonstrates an example conversion from raw agent interaction data of the Code Feedback dataset \citep{zheng-etal-2024-opencodeinterpreter} to the standardized ADP format. The transformation process extracts structured observations and actions from a raw conversation between the user and the agent.
+
+
+
+\subsection{Raw Format Example}
+
+The raw format typically contains conversational messages with roles and content:
+
+\begin{lstlisting}[language=json, caption=Raw Format Example from Code Feedback, label=lst:raw-format]
+[
+  {
+    "id": 13461,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python script to calculate statistical measures..."
+      },
+      {
+        "role": "assistant", 
+        "content": "You're correct. Let me optimize the code...\n\n```python\nimport math\n\ndef calculate_statistics(x, y):\n    # Implementation details...\n    return r_squared, correlation_coefficient, adjusted_r_squared\n```"
+      },
+      {
+        "role": "user",
+        "content": "Execution result: \nR-squared: 0.6\nCorrelation: 3.87\nAdjusted R-squared: 0.47"
+      }
+    ]
+  }
+]
+\end{lstlisting}
+
+\subsection{Standardized ADP Format Example}
+
+The standardized format structures the same interaction into typed observations and actions:
+
+\begin{lstlisting}[language=json, caption=Standardized ADP Format Example, label=lst:std-format]
+[
+  {
+    "id": "13461",
+    "content": [
+      {
+        "class_": "text_observation",
+        "content": "Write a Python script to calculate statistical measures...",
+        "name": null,
+        "source": "user"
+      },
+      {
+        "class_": "code_action", 
+        "language": "python",
+        "content": "import math\n\ndef calculate_statistics(x, y):\n    # Implementation details...\n    return r_squared, correlation_coefficient, adjusted_r_squared",
+        "description": "You're correct. Let me optimize the code by calculating values once and reusing them..."
+      },
+      {
+        "class_": "text_observation",
+        "content": "R-squared: 0.6\nCorrelation: 3.87\nAdjusted R-squared: 0.47",
+        "name": null,
+        "source": "environment"
+      },
+      {
+        "class_": "message_action",
+        "content": "<finish> The code executed successfully with statistical results...",
+        "description": null
+      }
+    ],
+    "details": {}
+  }
+]
+\end{lstlisting}
+
+The conversion process applies several key transformations:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Message Classification}: Raw messages are classified into observations and actions based on content analysis.
+    \item \textbf{Code Extraction}: Code blocks within assistant messages are extracted as \texttt{code\_action} entries.
+    \item \textbf{Source Attribution}: User inputs become \texttt{text\_observation} with \texttt{source: "user"}, execution results with \texttt{source: "environment"}.
+    \item \textbf{Thought Preservation}: Original function thoughts are preserved in \texttt{description} fields while structured contents are extracted.
+    \item \textbf{Action Classes}: Different classes of agent actions (code execution, messaging, tool usage) are explicitly categorized
+\end{itemize}
+
+This standardization enables systematic analysis of agent behaviors, tool usage patterns, and interaction dynamics across different agent implementations and domains.
+
+\subsection{SFT Format Example}
+
+The standardized ADP format can be further converted to training-ready formats for specific agent frameworks. Here's the example in OpenHands \citep{wang2025openhands} SFT format:
+
+\begin{lstlisting}[language=json, caption=OpenHands SFT Format Example, label=lst:sft-format]
+[
+  {
+    "id": "13461",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Write a Python script to calculate statistical measures..."
+      },
+      {
+        "from": "gpt", 
+        "value": "You're correct. Let me optimize the code...\n\n<function=execute_ipython_cell>\n<parameter=code>\nimport math\n\ndef calculate_statistics(x, y):\n    # Implementation details...\n    return r_squared, correlation_coefficient, adjusted_r_squared\n</parameter>\n</function>"
+      },
+      {
+        "from": "human",
+        "value": "EXECUTION RESULT of [execute_ipython_cell]:\nR-squared: 0.6\nCorrelation: 3.87\nAdjusted R-squared: 0.47"
+      },
+      {
+        "from": "gpt",
+        "value": "<function=finish>\n<parameter=message>\nThe code executed successfully with statistical results...\n</parameter>\n</function>"
+      }
+    ],
+    "system": "You are OpenHands agent, a helpful AI assistant..."
+  }
+]
+\end{lstlisting}
+
+
+
+
+
+

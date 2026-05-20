@@ -1,0 +1,141 @@
+\section{Experimental Results}
+\label{sec:results}
+
+% \input{Tables/benchmarks}
+
+% \yscomment{An alternative format of presenting the results is reporting models of all sizes for each benchmark in one table. Uncomment the line above to compare this version. I personally like the current tables more.}
+
+\input{Tables/benchmark_7b}
+\input{Tables/benchmark_14b}
+\input{Tables/benchmark_32b}
+
+
+% \begin{wrapfigure}{r}{0.55\linewidth}
+%   % \vspace{-1mm}
+%   \centering
+%   \includegraphics[width=\linewidth]{Figures/scaling.pdf}
+%   % \vspace{-4mm}
+%   \caption{Agent Performance Scaling Across Frameworks and Benchmarks (Base vs ADP-Trained)}
+%   \label{fig:scaling}
+%   % \vspace{-1mm}
+% \end{wrapfigure}
+\subsection{ADP Data Results in Highly Effective Agents Across Diverse Tasks}
+
+\textbf{ADP fine-tuning consistently improves performance across models, benchmarks, and agent harnesses.} As shown in 
+\autoref{tab:best_results_7b}, \autoref{tab:best_results_14b}, and \autoref{tab:best_results_32b}, training on standardized ADP data yields substantial gains across 7B, 14B, and 32B models on several popular evaluation benchmarks. 
+On \textit{SWE-Bench (Verified)}, ADP training delivers remarkable improvements: \texttt{Qwen-2.5-7B-Coder-Instruct} improves from 0.4\% to 20.2\% (+19.8\%) with SWE-Agent and from 2.8\% to 20.4\% (+17.6\%) with OpenHands. At 14B scale, \texttt{Qwen-2.5-14B-Coder-Instruct} achieves 34.4\% (+32.4\%) with SWE-Agent and 30.6\% (+24.8\%) with OpenHands. The 32B model reaches 40.3\% (+38.1\%) with SWE-Agent and 36.8\% (+26.2\%) with OpenHands, matching or exceeding Claude 3.5 Sonnet with SWE-Agent's 33.6\% performance.
+On \textit{WebArena}, ADP training shows consistent gains across model sizes: 7B achieves 21.0\% (+16.5\%), 14B reaches 22.2\% (+16.7\%), and 32B attains 22.9\% (+12.0\%). On \textit{AgentBench OS}, the improvements are substantial: the 7B model improves from 3.5\% to 27.1\% (+23.6\%), the 14B model improves from 2.8\% to 20.8\% (+18.0\%), and 32B models from 27.8\% to 34.7\% (+6.9\%). Finally, on \textit{GAIA}, the 7B model improves from 7.3\% to 9.1\% (+1.8\%).
+
+These gains, spanning both coding and browsing settings, show that a unified, cross-domain ADP training corpus can deliver SOTA or near-SOTA performance without domain-specific tuning and is effective across models, action spaces, and agent harnesses.
+\autoref{fig:scaling} and \autoref{fig:delta} also show clear monotonic gains with model size and consistent boosts from ADP training across agents and tasks, with ADP-trained models outperforming their base counterparts at every scale. 
+
+
+% \textbf{Fine-tuning on ADP Data consistently improves accuracy using the same agent framework and 7–8B base models.} In \autoref{tab:best_results}, we report our best model performance trained with ADP standardized data on four popular agent evaluation benchmarks: on \textit{SWE-Bench (Verified)} we improve from 12.4\% (base) to \textbf{16.6\%} (+4.2), on \textit{WebArena} from 8.9\% to \textbf{20.1\%} (+11.2), on \textit{AgentBench OS} from 2.5\% to \textbf{25.7\%} (+23.2), and on \textit{GAIA} from 7.3\% to \textbf{9.1\%} (+1.8). For context, we also include 7-8B results reported by prior work (often trained on single domain-specific datasets). Taken together, these results show that \textbf{a unified, cross-domain training corpus derived using ADP can deliver SOTA or near-SOTA performance without domain-specific tuning.}
+
+% \gncomment{Table with our best harness+LM combination result for each dataset, comparison with the same harness and untuned model, and other SOTA results in the 7-8B range cited from previous papers. For previous papers emphasize that they all use different datasets.}
+
+
+\subsection{Diverse Data Results in Cross-task Transfer}
+\input{Tables/benchmark_transfer}
+
+We study whether \emph{data diversity} helps agents generalize across tasks. Holding the agent setup and evaluation fixed, we compare training with different data mixtures: (i) \textit{Base} (no tuning), (ii) \textit{Task-specific only} fine-tuning (e.g., \emph{SWE-smith Only}, etc.), and (iii) \textit{ADP Data} (as detailed in \autoref{sec:experiments}), a mixed, cross-domain corpus. As shown in \autoref{tab:transfer}, \textbf{ADP consistently outperforms task-specific tuning on the \emph{target} task and, critically, avoids the negative transfer that single-domain tuning often induces on \emph{other} tasks} \citep{mueller-etal-2024-multi,kotha2024understanding,li-etal-2024-revisiting}.
+
+Concretely, on \textit{SWE-Bench}, ADP trained \texttt{Qwen-2.5-7B-Instruct} achieves 10.4\%, versus 1.0\% with \emph{SWE-smith Only}; for \texttt{Qwen-3-8B} \citep{yang2025qwen3}, ADP reaches \textbf{16.6\%} versus 0.2\% with \emph{CodeActInstruct} + \emph{Code-Feedback} and 11.0\% with \emph{SWE-smith Only}. On \textit{WebArena}, ADP trained \texttt{Qwen-2.5-7B-Instruct} attains \textbf{20.1\%} versus 16.0\% with \emph{Go-Browse Only}. On \textit{AgentBench OS}, ADP lifts \texttt{Qwen-3-8B} to \textbf{25.7\%} versus 21.5\% with \emph{AgentInstruct Only}. On \textit{GAIA}, \emph{AgentInstruct Only} results in 0.6\% accuracy, while ADP improves it to \textbf{9.1\%}. Overall, mixed ADP tuning yields stronger in-domain accuracy and cross-task generalization than single-domain tuning. 
+
+
+% \gncomment{Comparison results when not tuning, tuning on only task-specific data, and tuning on all data.}
+
+% \subsection{ADP Data is Effective Across LLMs and Agent Harnesses}
+
+% \textbf{ADP fine-tuning yields consistent gains across both models and agent harnesses.} As shown in \autoref{tab:across}, on SWE-Bench (Verified), OpenHands + \texttt{Qwen-2.5-7B-Instruct} rises from 0.0\% to 10.4\% (+10.4), and \texttt{Qwen-3-8B} from 12.4\% to 16.6\% (+4.2). With the \textit{SWE-Agent} harness, \texttt{Qwen-2.5-7B-Instruct} improves from 0.2\% to 13.7\% (+13.5). On WebArena (AgentLab), \texttt{Qwen-2.5-7B-Instruct} increases from 8.9\% to 20.1\% (+11.2). On AgentBench OS (OpenHands), \texttt{Qwen-2.5-7B-Instruct} goes from 0.7\% to 13.2\% (+12.5) and \texttt{Qwen-3-8B} from 2.5\% to 25.7\% (+23.2). ON GAIA, \texttt{Qwen-2.5-7B-Instruct} goes from 7.3\% to 9.1\% (+1.8). These improvements appear in both coding- and browsing-centric settings and for both 7B and 8B LMs, indicating that ADP's benefits are not tied to a particular model, action space, or agent harness.
+
+\subsection{ADP Eases Adaptation to New Agent Harnesses}
+
+\label{subsec:adaptation}
+
+\begin{wraptable}{r}{0.5\linewidth}
+\vspace{-10mm}
+\centering
+\small
+\caption{LOC for converting datasets to ADP.}
+\label{tab:dataset_loc}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Dataset & Total LOC \\
+\midrule
+AgentInstruct & $\sim$1500 \\
+Code-Feedback & 134 \\
+CodeActInstruct & 269 \\
+Go-Browse & 335 \\
+Mind2Web & 476 \\
+Nebius SWE-Agent Trajectories & 260 \\
+NNetNav (live+wa) & 290 \\
+openhands-feedback & 879 \\
+Orca AgentInstruct & 155 \\
+SWE-Gym & 221 \\
+SWE-smith & 228 \\
+Synatra & 145 \\
+\midrule
+\textbf{Total} & \textbf{4892} \\
+\bottomrule
+\end{tabular}
+\vspace{-5mm}
+\end{wraptable}
+
+\autoref{tab:dataset_loc} demonstrates the lines of code (LOC)\footnote{All LOC exclude prompt text (e.g., system prompts); only converter code is counted.
+} the authors and community contributors used to convert \numdatasets datasets from distinct sources to the ADP schema.
+A single \emph{Raw$\rightarrow$ADP} converter per dataset performs the same normalization work (schema mapping, tool/action alignment, conversation formatting) that a traditional \emph{Raw$\rightarrow$SFT} converter would do for a specific agent harness. Therefore, LOC statistics in \autoref{tab:dataset_loc} are a reasonable proxy for the per-agent harness effort \emph{without} ADP.
+
+\textbf{Without ADP.} Using this proxy, the cost of converting \(D\)-many datasets to \(A\)-many harnesses \emph{without} ADP is \( \mathrm{Cost}_{\text{no-ADP}}(A,D) \approx A\cdot \sum_{i=0}^{D} \mathrm{LOC}_{i,\text{Raw}\rightarrow\text{ADP}} \). Thus the total conversion cost across the community is \textbf{\textit{quadratic}} (\(O(D \times A)\) effort), as depicted in \autoref{fig:effort}. In our data, \( \sum_{i=0}^{D} \mathrm{LOC}_{i,\text{Raw}\rightarrow\text{ADP}}={4892} \) LOC across \numdatasets datasets, so for example for \( A=100 \) harnesses the total cost is \( \mathrm{Cost}_{\text{no-ADP}} \approx 100\times 4892=\mathbf{489,200} \) LOC.
+
+\begin{wraptable}{l}{0.41\linewidth}
+\vspace{-5mm}
+\centering
+\small
+\caption{LOC for ADP$\rightarrow$SFT converters.}
+\label{tab:adp2harness_loc}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Agent Harness & Total LOC \\
+\midrule
+OpenHands CodeActAgent & $\sim$150 \\
+SWE-Agent & $\sim$50 \\
+AgentLab & $\sim$30 \\
+\midrule
+\textbf{Average} & \textbf{$\sim$77} \\
+\bottomrule
+\end{tabular}
+\vspace{-3mm}
+\end{wraptable}
+
+\textbf{With ADP.} The total cost becomes \( \mathrm{Cost}_{\text{ADP}}(A,D)\approx \sum_{i=0}^D LOC_{i,\text{Raw}\rightarrow\text{ADP}}+\sum_{j=0}^A\mathrm{LOC}_{\text{ADP}\rightarrow\text{SFT},j} \) with ADP. Thus, as shown in \autoref{fig:effort}, the total conversion cost across the community now becomes \textbf{\textit{linear}} with ADP (\(O(D + A)\) effort). \autoref{tab:adp2harness_loc} demonstrates that converting ADP standardized data to agent harness format takes an average of 77 LOC. Across the \numdatasets we used, \(\mathrm{Cost}_{\text{ADP}}(A,D)\approx 4892 + 77 \times 100 = \mathbf{12,592}\) for \(A=100\), greatly less than the no-ADP setting. Additionally, adding a new harness only require writing one script converting ADP standardized data to SFT, greatly easing adaptation to new agent harnesses. 
+Hence, \textbf{ADP substantially reduces the community's collective effort required to develop scalable, reproducible agents.}
+
+
+% Not used data: & \texttt{Qwen-2.5-7B-Instruct}& -- & 8.9\% \\
+% & \cellcolor{red!15}\texttt{Qwen-2.5-7B-Instruct} & \cellcolor{red!15}ADP Data & \cellcolor{red!15}20.1\% \\
+% & \texttt{Qwen-3-8B}& -- & 12.4\%\\
+% & \cellcolor{red!15}\texttt{Qwen-3-8B} & \cellcolor{red!15}ADP Data (1 epoch) & \cellcolor{red!15}{16.6\% (+4.2\%)}\\
+% & \texttt{Qwen-3-8B}& -- & 2.5\%\\
+% & \cellcolor{red!15}\texttt{Qwen-3-8B} 
+% & \cellcolor{red!15}{ADP Data (1 epoch)} 
+% & \cellcolor{red!15}{25.7\% (+23.2\%)} \\
+% \multirow[t]{3}{*}{%
+%   \begin{tabular}[t]{@{}l@{}}SWE-Agent\\ \citep{yang2024swe}\end{tabular}}
+% \midrule
+% & \texttt{Qwen-2.5-7B-Instruct} & -- & 0.2\% \\
+% & \cellcolor{red!15}\texttt{Qwen-2.5-7B-Instruct} & \cellcolor{red!15}ADP Data & \cellcolor{red!15}13.7\% \\
+% & \texttt{Qwen-2.5-7B-Instruct} & -- & 0.7\%\\
+% & \cellcolor{red!15}\texttt{Qwen-2.5-7B-Instruct} 
+% & \cellcolor{red!15}{ADP Data} 
+% & \cellcolor{red!15}{13.9\%} \\
+% \multirow[t]{8}{*}{%
+%   \begin{tabular}[t]{@{}l@{}}OpenHands\\ CodeActAgent\\ \citep{wang2025openhands}\end{tabular}}
+% & \texttt{Qwen-2.5-7B-Instruct} & -- & 0.0\%\\
+% & \texttt{Qwen-3-8B}& -- & 12.4\%\\
+% \multirow[t]{2}{*}{%
+%   \begin{tabular}[t]{@{}l@{}}AgentLab\\  \citep{workarena2024}\\ \citep{chezelles2025browsergym}\end{tabular}}
+% & \texttt{Qwen-2.5-7B-Instruct} & -- & 8.9\% \\
+% \multirow[t]{8}{*}{%
+%   \begin{tabular}[t]{@{}l@{}}OpenHands\\ CodeActAgent\\ \citep{wang2025openhands}\end{tabular}}
+% & \texttt{Qwen-3-8B} & -- & 2.5\%\\

@@ -1,0 +1,54 @@
+\pgfplotsset{compat=1.18}
+\definecolor{costblue}{HTML}{6BAED6}
+\definecolor{timeorange}{HTML}{FDAE6B}
+\definecolor{tracegreen}{HTML}{74C476}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=0.46\textwidth,
+    height=0.28\textwidth,
+    bar width=20pt,
+    ymin=0,
+    ymax=1.15,
+    ylabel={Normalized value},
+    symbolic x coords={Cost, Time, Trace},
+    xtick=data,
+    xticklabel style={font=\small},
+    yticklabel style={font=\small},
+    ylabel style={font=\small},
+    nodes near coords={\pgfplotspointmeta},
+    nodes near coords style={font=\footnotesize, yshift=2pt},
+    enlarge x limits=0.35,
+    ymajorgrids=true,
+    major grid style={dashed, gray!25},
+    axis line style={black!60},
+    tick style={black!60},
+]
+\addplot[
+    ybar,
+    draw=costblue!80!black,
+    fill=costblue!70,
+    point meta=explicit symbolic
+] coordinates {(Cost, 0.2485) [\$39.87]};
+
+\addplot[
+    ybar,
+    draw=timeorange!80!black,
+    fill=timeorange!75,
+    point meta=explicit symbolic
+] coordinates {(Time, 1.0000) [160.47 min]};
+
+\addplot[
+    ybar,
+    draw=tracegreen!80!black,
+    fill=tracegreen!70,
+    point meta=explicit symbolic
+] coordinates {(Trace, 0.0872) [14.0 GB]};
+\end{axis}
+\end{tikzpicture}
+\caption{Summary of discovery overhead over five discovery rounds. Values are normalized by the largest quantity for visualization, while labels report the original measurements.}
+\label{fig:discovery_overhead}
+\end{figure}

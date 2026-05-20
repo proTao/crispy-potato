@@ -1,0 +1,36 @@
+\section{Introduction}
+
+\vspace{-10pt}
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.75\linewidth]{Figures/main.pdf}
+\vspace{-13pt}
+\caption{Overview of the Agent Data Protocol (ADP). Raw data from diverse sources such as SWE-Gym are converted into a standardized ADP format. ADP unifies data into Trajectory objects, which include two core components: Actions (API action, code action, message action) and Observations (text observation, web observation), enabling seamless integration with various agent SFT formats. Example conversions show how heterogeneous raw data is normalized for training agentic models.}
+
+\label{fig:main}
+\vspace{-4pt}
+\end{figure}
+
+Pre-training large language models (LLMs) benefits from abundant, readily available Internet-scale data. In contrast, post-training presents a much harder challenge: high-quality task-specific data must be carefully curated. While creative strategies have emerged for collecting data in relatively simple settings, such as single-turn user interactions like code generation \citep{nijkamp2022codegen}, question answering \citep{rajpurkar-etal-2016-squad}, and sentiment analysis \citep{maas-EtAl:2011:ACL-HLT2011}, many real-world tasks are far more complex.
+
+A particularly difficult case is agent applications, where models must take sequential actions and interact with the world iteratively. Building datasets for such scenarios requires recording and structuring trajectories of agent behavior, much more challenging than collecting static input-output pairs.
+
+Despite these difficulties, a growing body of work has explored different approaches for creating agent datasets. These efforts vary in methodology, from manual curation \citep{rawles2023androidinthewild,xu2024tur}, to synthetic data generation \citep{ou24neurips,zheng-etal-2024-opencodeinterpreter}, to recorded agent rollouts \citep{pan2025training,yang2025swe}. The resulting datasets span a wide range of tasks, including web navigation \citep{deng2023mind2web,lu2024weblinx}, software development \citep{yang2025swe,pan2025training}, visual interface control \citep{rawles2023androidinthewild,kapoor2024omniact}, and general tool use \citep{zeng2023agenttuning,liu2024llava} (an overview of these datasets in \autoref{sec:existing-datasets}).
+
+However, despite the availability of such data, large-scale supervised fine-tuning (SFT) of agents remains rare in academic research. A few notable projects, such as \cite{zeng2023agenttuning} and \cite{mitra2024agentinstruct}, have demonstrated their potential, but remain exceptions rather than the norm. Why has this not become standard practice?
+We argue that \textit{the issue is not a lack of data, but rather a lack of standardization}. Existing datasets are fragmented, with inconsistent formats and representations, making it difficult to combine, share, and leverage them effectively, thus  they remain underutilized.
+
+To address this gap, we introduce the Agent Data Protocol (ADP), a standardized expressive representation language for agent data.
+By converting heterogeneous datasets into ADP, it makes it simple to generate large-scale and diverse data for a variety of downstream training pipelines (\autoref{fig:main}).
+Technically, ADP is implemented as Pydantic\footnote{\url{https://pydantic.dev/}} schemas that express actions and observations corresponding to common agent use cases such as communicating, browsing, coding, and miscellaneous tool calling, coupled with strict automated validation to maintain high data quality.
+
+As a first step to demonstrate the practical utility of ADP, we implement converters from \numdatasets pre-existing datasets into ADP, and converters from ADP to \numagents different agent architectures, demonstrating its generality.
+Based on this, we create and release the largest publicly available dataset for agent training, consisting of \numtrajectories training trajectories, dubbed the ADP Dataset V1.
+
+Our experiments show training agents using ADP leads to significant performance improvements across diverse domains, including coding (SWE-Bench Verified), web browsing (WebArena), research (GAIA), and agentic tool use (AgentBench), as shown in \autoref{sec:results}.
+Notably, these results improve by an average of 20\% over base models, and are competitive with or superior to other state-of-the-art results from similarly-sized models.
+We also identify significant benefits from cross-task transfer, with training on the ADP data improving significantly over training on individual datasets.
+Beyond performance, ADP enables systematic cross-dataset analysis, revealing trends and areas for improvement in publicly available data.
+
+Finally, we release all code and datasets in open source to foster community adoption and encourage contributions of new datasets.
+We believe ADP will unlock a new wave of progress in agentic model fine-tuning by providing the standardization needed to make large-scale supervised agent training practical and scalable.

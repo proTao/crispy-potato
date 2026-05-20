@@ -1,0 +1,49 @@
+{
+   "sources" : [
+      {
+         "usage" : "toplevel",
+         "filename" : "neurips_2026.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "Fig/cost_efficiency.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "Fig/overview_fig.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "Fig/tts_2d_space.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "Fig/tts_algorithms_2d_space_v6.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "Fig/tts_algorithms_2d_space_v6.svg"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "Raw_Results/controller.py"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "Raw_Results/prompt.txt"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "neurips_2026.bbl"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "neurips_2026.bib"
+      }
+   ],
+   "spec_version" : 1,
+   "texlive_version" : "2025",
+   "process" : {
+      "compiler" : "pdflatex"
+   }
+}

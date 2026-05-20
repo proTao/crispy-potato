@@ -1,0 +1,75 @@
+\section{The Agent Data Protocol}
+\label{sec:adp}
+
+To overcome these challenges and limitations, and to make good use of existing data resources, we propose the Agent Data Protocol (ADP). ADP establishes a unified schema that bridges the gap between existing heterogeneous agent training datasets and large-scale supervised agent fine-tuning. 
+
+% ADP is designed to be lightweight yet sufficiently expressive to represent complex agentic interactions while maintaining the structural consistency necessary for efficient model training, tackling each challenge outlined in \autoref{subsec:challenges}.
+
+
+
+\subsection{Design Principles}
+We design ADP around the following core principles: 
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Simplicity}: ADP maintains a simple and intuitive structure. This directly addresses the \textit{complexity of data curation} challenge by providing a straightforward framework that eliminates the need for specialized per-dataset engineering, making large-scale agent data utilization accessible to researchers without extensive adaptation effort.
+    \item \textbf{Standardization}: ADP is designed to provide a unified representation that unifies existing agent training datasets of various different formats to a standardized format, addressing the challenge of \textit{heterogeneous dataset formats}.
+    \item \textbf{Expressiveness}: ADP is designed to ensure that complex agentic trajectories could be accurately expressed with no loss of critical information. This directly addresses the \textit{difficulty of analysis and comparison} challenge because ADP is expressive enough to cover the broad variety of existing agent datasets across different domains, enabling researchers to put these diverse datasets under the same conditions and context.
+    
+
+\end{itemize}
+
+By addressing the fundamental challenges in utilization agent data, ADP aims to push the progress in agent training, making large-scale agent SFT more accessible to the broader research community.
+
+\subsection{Architecture}
+The ADP schema is implemented as Pydantic schemas, and is simple yet expressive in design. 
+Each ADP standardized agent trajectory is represented as a \texttt{Trajectory} object.
+
+\textbf{Trajectory} consists of (1) \texttt{id}: trajectory id, (2) \texttt{content}: an alternating sequence of actions and observations representing the agent's interaction with the user/environment, (3) \texttt{details}: A flexible metadata dictionary for dataset-specific information (e.g., dataset source URLs).
+
+\textbf{Action} represents agents' decisions and behaviors. We categorize actions into three types:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{API Actions}: Function calls with structured parameters and outputs capturing tool use. Each API action includes: (1) \texttt{function}: name of tool call, (2) \texttt{kwargs}: a dictionary of function arguments, and (3) \texttt{description}: optional reasoning or explanation for the action. For example, with ADP, a web navigation call \texttt{goto(url=https://www.google.com)} is represented as \texttt{APIAction(function=goto, kwargs={url:https://www.google.com})}.
+    \item \textbf{Code Actions}: 
+    Code generation and execution across programming languages. Each code action specifies: (1) \texttt{language}: the programming language (e.g., python), (2) \texttt{content}: the code to execute, and (3) \texttt{description}: optional reasoning or explanation for the action. For example, the ADP representation of a python code block \texttt{```python print("Hello World")```} is \texttt{CodeAction(language=python,content=print("Hello World")}.
+    \item \textbf{Message Actions}: Natural language communications between agents and users, each containing a \texttt{content} field, documenting agents' explanations, clarifications, and responses. For example, \texttt{MessageAction(content=How can I help you?)}.
+\end{itemize}
+
+\textbf{Observation} represents agents' perceptions from the environment, categorized into two types:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Text Observations}: Captures the text information from various sources, including user instructions and environmental feedback. Each text observation includes: (1) \texttt{source}: the origin of the observation (``user'' or ``environment''), and (2) \texttt{content}: the observed text. For example, a python execution output \texttt{Execution result: Hello World}, will be converted to ADP format \texttt{TextObservation(content=Hellow World, source=environment)}.
+    \item \textbf{Web Observations}: Represent the state and content of webpages. Each observation includes: (1) \texttt{html}: raw HTML content, (2) \texttt{axtree}: accessibility tree of the webpage, (3) \texttt{url}: current page URL, (4) \texttt{viewport\_size}: browser viewport dimensions, and (5) \texttt{image\_observation}: optional screenshot data. Web observations enable ADP to support complex browsing scenarios.
+\end{itemize}
+
+The core insight behind ADP is that despite the surface-level diversity in agent datasets, most agentic interactions can be decomposed into a sequence of \textit{actions} taken by the agent and \textit{observations} received from the environment. By standardizing these fundamental components, ADP directly addresses each challenge identified in \autoref{subsec:challenges} while preserving the rich semantics of the original data. This unified representation enables researchers to combine datasets that were previously incompatible, facilitating large-scale training across diverse domains.
+
+\subsection{Conversion Pipeline}
+As shown in \autoref{fig:main}, we implemented a three-stage conversion pipeline with ADP that transforms heterogeneous datasets into training-ready agentic formats. 
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Raw to Standardized}: This stage unifies original dataset formats into the ADP standardized schema. Each dataset is extracted in its raw format, and then converted to the ADP schema by mapping each dataset-specific actions and observations to the ADP's standardized action and observation space. For example, a web browsing task with HTML representations is converted to a pairs of \texttt{APIAction} and \texttt{WebObservation}, while a coding task with execution output is mapped to \texttt{CodeAction} and \texttt{TextObservation} pairs.
+
+    \item \textbf{Standardized to SFT}: This stage converts ADP standardized trajectories into supervised fine-tuning (SFT) format suitable for training language models. Different agent frameworks operate with distinct actions spaces, observations formats, etc. For example, OpenHands employs IPython execution with web browsing capabilities, SWE-Agent uses structured bash commands and file operations, while AgentLab focuses on DOM-based web interactions. Rather than training only one generic action model, we recognize that effective agent training requires adaptation to each framework's specific scaffolding and interactions formats. For each agent harness, the conversion process uses one agent-specific script that translates each type of action and observation into the target agent's action and observation space based on the agent's framework. This stage handles context management, specifies system prompts, and formats conversations to create SFT-ready instruction-response pairs, optimized for the particular agent architecture.
+
+    \item \textbf{Quality Assurance}: This stage ensures data correctness and consistency in alignment with agent format, tool use, and conversation structure through automated validation. Example quality checks include verifying tool call formats, ensuring most\footnote{We set this threshold to be 80\%, but it can be changed based on demand.} tool calls are paired with an English thought, and checking whether the conversation ends properly, etc.
+\end{enumerate}
+
+\subsection{Practical Impact of ADP on Agent Training Research}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Figures/effort.pdf}
+    \vspace{-10pt}
+    \caption{\textbf{ADP collapses many-to-many conversions into a hub-and-spoke pipeline.}
+    \emph{Left:} Without ADP, each of $D$-many datasets needs a custom Raw$\rightarrow$SFT converter for each of $A$-many agentic formats (quadratic $O(D\times A)$ effort), causing duplicated code and efforts.
+    \emph{Right:} With ADP, each dataset is converted once (Raw$\rightarrow$ADP) and each agent only requires one converter (ADP$\rightarrow$SFT), yielding linear $O(D{+}A)$ effort. New datasets or agents plug in immediately to the rest of ADP.}
+    \label{fig:effort}
+    \vspace{-10pt}
+\end{figure}
+
+The two-direction pipeline (Raw$\rightarrow$ADP and ADP$\rightarrow$SFT) cleanly separates responsibilities and eliminates redundant engineering (\autoref{fig:effort}). In practice:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset conversion (once per dataset).} Contributors convert each \emph{raw} dataset to the \emph{ADP} schema \emph{exactly once}. From then on, the dataset is a standardized resource usable by any agent harness.
+    \item \textbf{Agent-specific conversion (once per agent).} Each agent maintains a single script for \emph{ADP$\rightarrow$SFT}; no per-dataset engineering needed. Adding new datasets requires \emph{no} change to agent-side scripts.
+    % \item \textbf{Without ADP.} Researchers must write a \emph{Raw$\rightarrow$SFT} converter for \emph{each} dataset–agent pair, duplicating effort across groups and making large-scale data integration brittle and slow.
+\end{itemize}
+
+ADP amortizes conversion cost across the community, accelerates adoption of new datasets, and ensures that a single ADP$\rightarrow$SFT script instantly unlocks the entire pool of ADP-standardized data to an agent framework. Without ADP, researchers must write a \emph{Raw$\rightarrow$SFT} converter for \emph{each} dataset–agent pair, duplicating effort across groups and making large-scale data integration brittle and slow. More discussion could be found in \autoref{subsec:adaptation}.

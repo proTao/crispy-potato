@@ -1,0 +1,36 @@
+
+
+\begin{wraptable}[14]{r}{0.52\textwidth}
+\vspace{-2em}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{
+Generalization beyond the main model and task.
+We report accuracy and total inference tokens under each model--dataset setting.
+}
+\label{tab:generalization_beyond_main}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Method} 
+& \textbf{Type}
+& \textbf{Acc. $\uparrow$} 
+& \textbf{Tokens $\downarrow$} \\
+\midrule
+\multicolumn{4}{l}{\textit{DeepSeek-R1-Distill-Llama-8B on HMMT25}} \\
+SC@64          & Handcrafted & 26.7 & 985.7K \\
+ASC            & Handcrafted & 26.5 & 582.7K \\
+ESC            & Handcrafted & 26.7 & 952.1K \\
+AutoTTS  ($\beta=1$)         & Discovered  & \bf 27.2 & 533.9K \\
+AutoTTS  ($\beta=0.5$)         & Discovered  & 26.3 & \bf 279.0K \\
+\midrule
+\multicolumn{4}{l}{\textit{Qwen3-1.7B on GPQA-Diamond}} \\
+SC@64          & Handcrafted & 41.3 & 510.0K \\
+ASC            & Handcrafted & 41.0 & 186.3K \\
+ESC            & Handcrafted & 41.3 & 391.6K \\
+AutoTTS ($\beta=1$)          & Discovered  & \bf 41.6 & 270.1K \\
+AutoTTS ($\beta=0.5$)       & Discovered  & \bf 41.6 & \bf 151.0K \\
+\bottomrule
+\end{tabular}
+\vspace{-1.0em}
+\end{wraptable}

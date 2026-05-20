@@ -1,0 +1,84 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\appendix
+
+
+\section{Limitation}
+\label{app:limitation}
+AutoTTS demonstrates that effective TTS strategies can be automatically discovered through environment-driven search at minimal cost, with the discovered controller generalizing across model scales and benchmarks. The current instantiation constructs environments for width--depth TTS 
+control. It would be interesting to extend the action set and build richer environments that support more complex control structures. Additionally, the discovery process currently relies on a frontier coding agent; exploring whether open-source coding agents can achieve comparable discovery performance is an interesting direction for future work.
+
+\section{Broader Impact}
+\label{app:broader_impact}
+AutoTTS introduces an environment-driven framework that 
+automatically discovers effective test-time scaling strategies, shifting 
+the human role from manually designing one-off algorithms to constructing 
+reusable discovery environments. This has positive societal impact by 
+improving the efficiency of LLM inference at test time, reducing 
+computational cost and making capable reasoning more accessible. More 
+broadly, this work proposes a paradigm shift in how human expertise is 
+invested: rather than encoding domain understanding into individual 
+algorithms, researchers encode it into reusable environments that can 
+be repeatedly leveraged by AI agents, allowing human insight to compound 
+over time and significantly accelerating progress in TTS research and 
+beyond. As foundational research, we do not foresee direct negative 
+societal impacts, though more efficient reasoning systems could in 
+principle be misused to accelerate harmful applications, a risk shared 
+broadly across inference optimization research.
+
+\section{Discovery Agent Prompt}
+\label{app:prompt}
+
+The following prompt is provided to the explorer LLM (Claude Code) at the start of each discovery round. It defines the environment interface, design constraints, and search objectives for the \texttt{OptimalController}.
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    title=Discovery Agent Prompt,
+    fonttitle=\bfseries,
+    breakable
+]
+\VerbatimInput[fontsize=\scriptsize, breaklines=true]{Raw_Results/prompt.txt}
+\end{tcolorbox}
+
+
+\section{Discovered TTS Program}
+\label{app:controller}
+
+The discovered controller, which we term the \textit{Confidence Momentum 
+Controller} (CMC), reveals four non-obvious mechanisms.
+
+\textbf{Trend-based stopping.}
+Rather than gating termination on instantaneous confidence, CMC maintains 
+an EMA of pool confidence and stops only when both the EMA level is high 
+and the trend is non-negative, preventing premature stopping on transient 
+confidence spikes.
+
+\textbf{Coupled width--depth control.}
+Widening and deepening are linked through the EMA delta: strong confidence 
+gains suppress new branch spawning, while stagnation or regression triggers 
+widening, creating a closed feedback loop absent in all hand-crafted baselines.
+
+\textbf{Alignment-aware depth allocation.}
+Each round, branches whose latest answer matches the pool winner receive 
+\texttt{burst\_aligned} probe steps. This concentrates computation on 
+the emerging consensus while still advancing all active branches.
+
+\textbf{Conservative branch abandonment.}
+A branch is only abandoned after persistently deviating for 
+\texttt{abandon\_patience} consecutive rounds, with at least two active 
+branches always preserved.
+
+Together, these mechanisms represent a level of coordinated complexity 
+that would be difficult to arrive at through manual intuition alone.
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    title=Discovered Controller (OptimalController),
+    fonttitle=\bfseries,
+    breakable
+]
+\VerbatimInput[fontsize=\scriptsize, breaklines=true]{Raw_Results/controller.py}
+\end{tcolorbox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

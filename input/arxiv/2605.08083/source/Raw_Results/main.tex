@@ -1,0 +1,52 @@
+\begin{table*}[t]
+\centering\small
+\definecolor{trainColor}{rgb}{1.0,0.93,0.78}
+\caption{Accuracy and total tokens. AIME24 (\colorbox{trainColor}{\strut search}) is used for controller discovery; AIME25 and HMMT25 are held-out.}
+\vskip 0.1in
+\label{tab:main_results}
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{l l >{\columncolor{trainColor}}c >{\columncolor{trainColor}}c c c c c c c}
+\toprule
+Method & Type & \multicolumn{2}{>{\columncolor{trainColor}}c}{AIME24\,(search)} & \multicolumn{2}{c}{AIME25\,(held-out)} & \multicolumn{2}{c}{HMMT25\,(held-out)} & \multicolumn{2}{c}{Avg. (held out)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+ &  & Acc. $\uparrow$ & Tokens $\downarrow$ & Acc. $\uparrow$ & Tokens $\downarrow$ & Acc. $\uparrow$ & Tokens $\downarrow$ & Acc. $\uparrow$ & Tokens $\downarrow$ \\
+\midrule
+\rowcolor{white}\multicolumn{10}{l}{\textit{Base Model: Qwen3-0.6B}} \\
+\midrule
+SC @ 64 & Handcrafted & 21.4 & 1008.6k & 28.9 & 890.5k & 18.1 & 937.8k & 23.2 & 914.2k \\
+ASC & Handcrafted & 21.4 & 805.5k & 28.9 & 653.8k & 18.1 & 580.8k & 23.2 & 617.3k \\
+ESC & Handcrafted & 21.4 & 986.7k & 28.9 & 868.8k & 18.1 & 923.9k & 23.2 & 896.4k \\
+Parallel-Probe & Handcrafted & \bf 21.8 & 773.8k & 29.7 & 697.8k & \bf 18.5 & 734.5k & 24.1 & 716.2k \\
+AutoTTS ($\beta$=0.5) & Discovered & 19.2 & \bf 283.6k & 28.6 & \bf 250.3k & 14.9 & \bf 257.6k & 21.8 & \bf 254.0k \\
+AutoTTS ($\beta$=1.0) & Discovered & 20.9 & 542.2k & \bf 31.1 & 474.7k & 18.0 & 487.1k & \bf 24.6 & 480.9k \\
+\midrule
+\rowcolor{white}\multicolumn{10}{l}{\textit{Base Model: Qwen3-1.7B}} \\
+\midrule
+SC @ 64 & Handcrafted & 72.5 & 1025.8k & 44.4 & 1054.1k & 24.2 & 1132.9k & 34.3 & 1093.5k \\
+ASC & Handcrafted & 72.3 & 482.6k & 44.4 & 600.9k & 24.2 & 586.3k & 34.3 & 593.6k \\
+ESC & Handcrafted & \bf 72.5 & 909.2k & 44.4 & 913.8k & 24.2 & 1014.2k & 34.3 & 964.3k \\
+Parallel-Probe & Handcrafted &  68.1 &  748.5k & 44.7 &  775.8k & 22.6 & 860.2k & 33.7  & 818.0k \\
+AutoTTS ($\beta$=0.5) & Discovered & 68.5 & \bf 276.3k & 46.7 & \bf 327.9k & 30.5 & \bf 359.1k & 38.6 & \bf 343.5k \\
+AutoTTS ($\beta$=1.0) & Discovered & 70.4 & 499.1k & \bf 49.0 & 612.6k & \bf 32.1 & 679.6k & \bf 40.6 & 646.1k \\
+\midrule
+\rowcolor{white}\multicolumn{10}{l}{\textit{Base Model: Qwen3-4B}} \\
+\midrule
+SC @ 64 & Handcrafted & 80.0 & 886.8k & 76.6 & 1088.1k & 43.6 & 1168.3k & 60.1 & 1128.2k \\
+ASC & Handcrafted & 80.1 & \bf 175.7k & 76.4 & \bf 277.3k & 44.0 & 388.9k & 60.2 & \bf 333.1k \\
+ESC & Handcrafted & 80.0 & 528.9k & \bf 76.6 & 793.3k & 43.6 & 990.2k & 60.1 & 891.8k \\
+Parallel-Probe & Handcrafted & 79.7 & 688.9k & 76.1 & 806.0k & 44.7 & 872.3k & 60.4 & 839.2k \\
+AutoTTS ($\beta$=0.5) & Discovered & 82.0 & 236.7k & 73.8 & 332.3k & 45.7 & \bf 365.0k & 59.8 & 348.7k \\
+AutoTTS ($\beta$=1.0) & Discovered & \bf 83.5 & 424.9k & 74.4 & 610.4k & \bf 46.5 & 686.8k & \bf 60.5  & 648.6k \\
+\midrule
+\rowcolor{white}\multicolumn{10}{l}{\textit{Base Model: Qwen3-8B}} \\
+\midrule
+SC @ 64 & Handcrafted & 80.4 & 910.8k & 76.7 & 1124.4k & 48.9 & 1267.0k & \bf 62.8 &  1195.7k\\
+ASC & Handcrafted & 80.4 & \bf 226.0k & 76.7 & 406.2k & 48.8 & 565.1k & \bf  62.8 & 485.7k \\
+ESC & Handcrafted & 80.4 & 459.4k & 76.7 & 793.1k & 48.9 & 1062.1k & \bf  62.8 & 927.6k \\
+Parallel-Probe & Handcrafted & 81.5 & 730.8k & \bf 76.9 & 846.7k & 47.1 & 897.2k & 62.0 & 872.0k \\
+AutoTTS ($\beta$=0.5) & Discovered & 84.3 & 255.3k & 74.1 & \bf 361.2k & 48.1 & \bf 396.7k & 61.1 & \bf 379.0k  \\
+AutoTTS ($\beta$=1.0) & Discovered & \bf 85.8 & 467.4k & 75.8 & 672.4k & \bf 49.5 & 749.1k & 62.7 & 710.8k \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

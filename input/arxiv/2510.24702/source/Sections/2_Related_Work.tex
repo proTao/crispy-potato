@@ -1,0 +1,62 @@
+\section{Related Work}
+
+The development of effective LLM-based agents critically depends on high-quality training data that could capture the complexity of multi-step reasoning, tool usage, and environmental interaction \citep{yao2022react,schick2023toolformer,deng2023mind2web,masterman2024landscape}. This section reviews existing methods for agent data collection and the challenges that motivate ADP.
+
+\subsection{Agent Data Collection Methods}
+Existing approaches span manual creation (human experts creating step-by-step demonstrations of desired agent behaviors) \citep{nakano2021webgpt,yao2022webshop}, synthetic generation (leverages existing LLMs to create agent trajectories through prompting or structured generation) \citep{luo2023wizardcoder,xu2024agenttrek}, and recorded agent rollouts (captures trajectories from existing agent systems during task execution) \citep{wang2024voyager,pan2025training}, etc, resulting in abundant agent training data, a representative set of which listed in \autoref{tab:datasets}.
+
+\label{sec:existing-datasets}
+% \subsection{Representative Datasets}
+
+% \autoref{tab:datasets} lists representative agent training datasets. We categorize the data collection method (manual curation, synthetic generation, or recorded agent rollouts) of  each dataset. 
+
+\begin{table}[h]
+\vspace{-4mm}
+\caption{Overview of Existing Agent Training Datasets. \textcolor{red}{C}=\textcolor{red}{Coding}, \textcolor{orange}{S}=\textcolor{orange}{Software Engineering}, \textcolor{teal}{T}=\textcolor{teal}{API/Tool Use}, \textcolor{blue}{W}=\textcolor{blue}{Web Browsing}.}
+\label{tab:datasets}
+\centering
+
+\resizebox{0.9\columnwidth}{!}{
+\begin{tabular}{p{5.6cm}p{1cm}p{1cm}p{1cm}p{7cm}}
+\toprule
+\textbf{Dataset} & \textbf{Variety} & \textbf{Count} & \textbf{Source} & \textbf{Note} \\
+\midrule
+\textbf{AgentInstruct} \citep{zeng2023agenttuning}
+& \textcolor{red}{C} \textcolor{teal}{T} \textcolor{blue}{W} & 1.9K & synthetic & Mixture of Browsing, Database, OS, etc.\\
+\textbf{Code-Feedback} \citep{zheng-etal-2024-opencodeinterpreter} & \textcolor{red}{C} & 66.4K & manual & Code generation with runtime feedback loops\\
+\textbf{CodeActInstruct}  \citep{wang2024executable} & \textcolor{red}{C} & 7.1K & synthetic & Code generation and tool use with execution \\
+\textbf{Go-Browse}\citep{gandhi2025go} & \textcolor{blue}{W} & 9.5K & rollout & Structured exploration web rollouts \\
+\textbf{Mind2Web}  \citep{deng2023mind2web} & \textcolor{blue}{W} & 1.0K & manual & Human web demos on real websites \\
+\textbf{Nebius SWE Trajectories} \newline \citep{golubev2024search}& \textcolor{orange}{S} & 13.4K & rollout & SWE-agent trajectories from Nebius relying solely on open-weight models \\
+\textbf{NNetNav-live} \citep{murty2024nnetnav} & \textcolor{blue}{W} & 5.0K & rollout & Retroactively labeled live web exploration \\
+\textbf{NNetNav-wa}  \citep{murty2024nnetnav} & \textcolor{blue}{W} & 4.2K & rollout & Retroactively labeled WebArena exploration \\
+\textbf{openhands-feedback} \newline \citep{openhands-feedback} & \textcolor{red}{C} \textcolor{teal}{T} \textcolor{blue}{W} & 0.2K & rollout & Recorded OpenHands agent trajectories with human feedback \\
+\textbf{Orca Agentinstruct}   \citep{mitra2024agentinstruct} & \textcolor{teal}{T} & 1046.1K & synthetic & Large-scale synthetic tool-use instructions data \\
+\textbf{SWE-Gym}  \citep{pan2025training} & \textcolor{orange}{S} & 0.5K & rollout & Agent trajectories solving real GitHub repo tasks\\
+\textbf{SWE-smith}  \citep{yang2025swe} & \textcolor{orange}{S} & 5.0K & synthetic & Trajectories of agents on synthesized bug-fix tasks \\
+\textbf{Synatra} \citep{ou24neurips} & \textcolor{blue}{W} & 99.9K & synthetic & Synthetically created web demos of tutorials \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+We also group each dataset into a coarse task category.
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{\textcolor{red}{Coding}}: generally includes fundamental programming tasks, such as command line code generation, algorithm implementation, code completion, code translation, and code repair, etc. 
+    % These tasks usually require agents to understand programming language syntax, reason about algorithmic logic, interpret error messages, and iteratively refine code based on execution feedback.
+    \item \textbf{\textcolor{orange}{Software Engineering}}: often consists of repository-level software engineering tasks, such as bug fixing, feature implementation, code refactoring, and dependency management, etc. 
+    % These tasks usually require agents to navigate large codebases, understand dependencies, run tests, and implement fixes across multiple files. 
+    \item \textbf{\textcolor{teal}{API/Tool Use}}: usually requires agents to use external APIs/tools effectively to solve tasks. Common tools include file manipulation, database queries, and customized APIs, etc.
+    \item \textbf{\textcolor{blue}{Web Browsing}}: commonly encompasses tasks including web navigation, online shopping, and social media interactions, etc, requiring agents to understand GUIs.
+    % maintain contexts when navigating through webpages, and adapt to various website designs.
+\end{itemize}
+
+\subsection{Challenges and Limitations}
+\label{subsec:challenges}
+Despite abundant existing agent training datasets, several fundamental challenges prevent effective large-scale utilization of these resources:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Complexity of Data Curation}: Creation of high-quality agent training data requires significant resources and expertise \citep{paullada2021data,Bhardwaj-2024-Machine,zha2025data}. Manual curation is expensive and requires domain knowledge; synthetic generation faces challenges in verifying data quality; recorded agent rollouts are fundamentally constrained by the capabilities of existing baseline agents, limiting the diversity and complexity of trajectories. While recent efforts have scaled trajectory collection \citep{song-etal-2024-agentbank,mitra2024agentinstruct}, the fundamental challenge of balancing quality, diversity, and scale across different curation approaches remains.
+    \item \textbf{Heterogeneity of Dataset Format}: Existing agent training datasets each employ its own representation format, action spaces, and observation structures \citep{ning2025survey,luo2025large}. For example, some web datasets use HTML while some use accessibility tree structures \citep{chezelles2025browsergym}. Existing efforts have noted and begun addressing data standardization \citep{zhang2024agentohana,chen-etal-2024-agent,mohammadi2025evaluation,xi-etal-2025-agentgym,zhang-etal-2025-xlam}, but they mostly focused on proposing task-specific or agent-specific unification rather than community-wide standardization of data representation, limiting plug-and-play with other datasets or agents, where significant engineering effort is still required to utilize multiple datasets together, hindering integration across different data sources.
+    \item \textbf{Difficulty of Analysis and Comparison}: The diverse structures of existing datasets also makes it difficult to perform systematic comparisons or quantitative analysis across different data sources \citep{PUTRAMA2024110853}, limiting researchers' ability to understand the relative usefulness, coverage, and quality of different datasets, hindering data-driven selection or improvements.
+\end{itemize}

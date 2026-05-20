@@ -1,0 +1,22 @@
+\section{Performance Scaling}
+\begin{figure}[!h]
+\centering
+\vspace{-4mm}
+\begin{minipage}[!h]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/scaling.pdf}
+    \vspace{-8mm}
+    \caption{Performance Scaling Across Agents and Benchmarks (Base vs ADP Trained)}
+    \label{fig:scaling}
+\end{minipage}\hfill
+\begin{minipage}[!h]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/delta.pdf}
+    \vspace{-8mm}
+    \caption{Performance Gains Across Agents and Benchmarks.}
+    \label{fig:delta}
+\end{minipage}
+\vspace{-3mm}
+\end{figure}
+
+\autoref{fig:scaling} and \autoref{fig:delta} shows the scaling curve of performance and performance gains across agents and benchmarks. Both plots show clear monotonic gains regardless of model size and consistent boosts from ADP training across agents and tasks, with ADP-trained models outperforming their base counterparts at every scale. 

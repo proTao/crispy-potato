@@ -1,0 +1,45 @@
+\section{Data Sampling for Balanced Training}
+\label{app:data-sampling}
+
+To balance domains and reduce over-represented sources, we resample each dataset with a per-dataset multiplier \(w_d\). For dataset \(d\) with \(n_d\) raw trajectories, we draw \(m_d=\lceil w_d\,n_d\rceil\) examples per epoch; if \(w_d<1\) we sample without replacement (downsample), and if \(w_d>1\) we sample with replacement (upsample). This yields an effective mixture proportional to \(w_d\) across datasets (and therefore across domains), while keeping the overall epoch size stable.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Per-dataset sampling multipliers \(w_d\). \(w_d<1\) indicates downsampling; \(w_d>1\) indicates upsampling.}
+\label{tab:sampling-weights}
+\begin{tabular}{lcc}
+\toprule
+Dataset & \(w_d\) & Direction \\
+\midrule
+\texttt{agenttuning\_alfworld} & 2 & up \\
+\texttt{agenttuning\_db} & 2 & up \\
+\texttt{agenttuning\_kg} & 2 & up \\
+\texttt{agenttuning\_mind2web} & 2 & up \\
+\texttt{agenttuning\_os} & 2 & up \\
+\texttt{agenttuning\_webshop} & 2 & up \\
+\texttt{code\_feedback} & 0.1 & down \\
+\texttt{codeactinstruct} & 1 & neutral \\
+\texttt{go-browse-wa} & 1 & neutral \\
+\texttt{mind2web} & 1 & neutral \\
+\texttt{nebius\_SWE-agent-trajectories} & 0.2 & down \\
+\texttt{nnetnav-live} & 1 & neutral \\
+\texttt{nnetnav-wa} & 1 & neutral \\
+\texttt{openhands} & 1 & neutral \\
+\texttt{orca\_agentinstruct} & 0.001 & down \\
+\texttt{swe-gym\_openhands\_sampled\_trajectories} & 3 & up \\
+\texttt{swe-smith} & 1 & neutral \\
+\texttt{synatra} & 0.01 & down \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In practice, we fix a random seed for reproducibility and shuffle the union of sampled examples across datasets each epoch. This scheme targets a more balanced distribution across coding, SWE, tool-use, and web-browsing sources by attenuating very large corpora (e.g., \(\texttt{orca\_agentinstruct}\) at \(w_d{=}0.001\)) and amplifying under-represented ones (e.g., \(\texttt{swe-gym\_openhands\_sampled\_trajectories}\) at \(w_d{=}3\)).
+
+\subsection{Domain-Specific Data Filtering}
+
+Beyond balanced sampling, we apply domain-specific filtering to optimize training effectiveness for each agent framework based on their evaluation focus and capabilities.
+
+\textbf{OpenHands and SWE-Agent Training Data.} For OpenHands CodeActAgent and SWE-Agent, which are primarily evaluated on coding and software engineering tasks (SWE-Bench, AgentBench OS, and GAIA), we use only the \textit{non-web} portion of the ADP training corpus. This includes datasets focused on code generation, software engineering, general agent instruction following, and API/tool usage. Specifically, we exclude web browsing datasets Mind2Web, Go-Browse, NNetNav, and Synatra to avoid potential interference from web-specific interaction patterns that are not applicable to command-line and coding environments. Thus, using the sampling multipliers in \autoref{tab:sampling-weights}, the total number of training samples used is around 30K. Future experiments could explore different sampling multipliers and examine the effect of each dataset on coding and software engineering tasks.
+
+\textbf{AgentLab Training Data.} For AgentLab, which is designed for web browsing tasks and we evaluated exclusively it on WebArena, we use only the \textit{web} portion of the ADP training corpus. This includes datasets focused on web navigation, browser-based task completion, and web-specific agent instruction following (Mind2Web, Go-Browse, NNetNav, and Synatra). We exclude coding and software engineering datasets to ensure the model is optimized for web browsing patterns and UI element interaction without dilution from less compatible domains. Thus, using the sampling multipliers in \autoref{tab:sampling-weights}, the total number of training samples used is around 20K. Future experiments could explore different sampling multipliers and examine the effect of each dataset on web tasks.

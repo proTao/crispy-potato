@@ -1,0 +1,41 @@
+\section{Cross Dataset Analysis}
+% Add in preamble: \usepackage{makecell}
+
+\begin{wraptable}{r}{0.55\linewidth}
+\vspace{-16mm}
+\centering
+\small
+\caption{Dataset Stats and Trajectory Analysis. A=APIAction, C=CodeAction, M=MessageAction.}
+\label{tab:dataset-trajectory-stats}
+\resizebox{0.54\columnwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Dataset} & \makecell{\textbf{AVG.}\\\textbf{Rounds}} & \makecell{\textbf{\% Actions}\\\textbf{(A/C/M)}} & \makecell{\textbf{\% Func}\\\textbf{Thought}} \\
+\midrule
+\textbf{AgentInstruct} & 8.2 & 64/10/26 & 100.0 \\
+\textbf{Code-Feedback} & 4.0 & 0/58/42 & 82.8 \\
+\textbf{CodeActInstruct} & 4.0 & 0/65/35 & 98.6 \\
+\textbf{Go-Browse} & 3.9 & 70/0/30 & 100.0 \\
+\textbf{Mind2Web} & 9.7 & 90/0/10 & 0.0 \\
+\textbf{Nebius SWE-Agent} & 16.2 & 67/27/6 & 100.0 \\
+\textbf{NNetNav-live} & 8.2 & 80/0/20 & 99.9 \\
+\textbf{NNetNav-wa} & 10.1 & 89/0/11 & 99.9 \\
+\textbf{OpenHands} & 18.3 & 11/73/16 & 91.7 \\
+\textbf{Orca AgentInstruct} & 1.3 & 0/15/85 & 84.0 \\
+\textbf{SWE-Gym} & 19.7 & 61/25/14 & 42.0 \\
+\textbf{SWE-smith} & 26.8 & 56/40/4 & 90.1 \\
+\textbf{Synatra} & 1.0 & 100/0/0 & 99.9 \\
+\midrule
+\textbf{Overall} & \textbf{10.1} & \textbf{53/24/23} & \textbf{83.8} \\
+\bottomrule
+\end{tabular}}
+\vspace{-7mm}
+\end{wraptable}
+
+\autoref{tab:dataset-trajectory-stats} shows analysis on 13 ADP standardized datasets, revealing significant diversity across datasets. 
+
+\textbf{Trajectory Length.} Trajectory rounds vary dramatically across datasets, from 1 to 26.8 turns, with an average of 10.1 turns. SWE datasets consistently exhibit longer length, reflecting the inherent complexity of repo-level programming tasks. 
+
+\textbf{Action Distribution.} Clear domain-specific preferences emerge from the action distributions after standardization with ADP. Web datasets (e.g. Mind2Web) heavily favor API actions with minimal code execution, reflecting their focus on interface interaction. Conversely, coding datasets (e.g., CodeActInstruct) show high code usage with no API usage, emphasizing direct programming activities. SWE datasets (e.g., SWE-smith) demonstrate mixed patterns, which relies on API actions like file writes while using code actions for code generation. 
+
+\textbf{Function Reasoning Analysis.} A striking finding is the high function thought coverage ($\geq 90\%$\ for most datasets), indicating that these training datasets consistently provide explanations for actions. This is particularly valuable for interpretability and training agents with reasoning abilities. Importantly, high reasoning coverage appears across all task varieties, suggesting that function thoughts represent a general characteristic of well-documented datasets rather than domain-specific behavior.

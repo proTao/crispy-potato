@@ -1,0 +1,576 @@
+% \section{Test-Time Scaling as Algorithmic Search}
+% \label{sec:problem_setup}
+% We consider adaptive test-time algorithms that allocate a finite inference
+% budget across multiple reasoning branches. For each question \(q\), a controller
+% may create branches, extend them, probe intermediate signals, prune branches, and
+% finally aggregate the explored prefixes into an answer. This captures common
+% strategies such as best-of-\(N\), self-consistency, early
+% stopping, and adaptive branching. Each branch \(i\) produces prefixes \(z_{i,1},z_{i,2},\ldots\), where
+% \(z_{i,k}\) is obtained after \(k\) fixed-length generation intervals. At each
+% interval, the branch induces an intermediate answer \(\omega_{i,k}\), i.e., the
+% answer that would be produced from the current prefix. This answer is observed
+% only when the controller explicitly takes a probing action.
+
+
+% Since we consider a unit generation as an interval with a fixed token length, we measure computation in units of
+% intervals. Let \(B\) be the total computation budget. At decision step \(t\),
+% let \(m_t\in\mathbb Z_{\ge 0}\) denote the number of branches instantiated so far,
+% and use the convention \([m_t]=\{1,\ldots,m_t\}\), with \([0]=\emptyset\). The state is
+% \(
+% s_t=(q,m_t,I_t,\ell_t,\Omega_t)
+% \), 
+% where \(q\in\mathcal Q\) is the question, \(I_t\subseteq [m_t]\) is the set of
+% currently active branches, \(\ell_t=(\ell_{t,i})_{i\in [m_t]}\) records the current
+% depth (measured by the number of intervals) of every instantiated branch, and \(\Omega_t\) is the set of probe feedback
+% revealed so far. For every instantiated branch \(i\in[m_t]\), \(\ell_{t,i}\ge 1\)
+% denotes how many fixed-length probe intervals have been generated on that branch.
+% For a pruned branch \(i\in[m_t]\setminus I_t\), \(\ell_{t,i}\) records the depth at
+% which it was pruned. The revealed feedback set satisfies $\Omega_t
+% \subseteq
+% \{(i,k,\omega_{i,k}): i\in[m_t],\ 1\le k\le \ell_{t,i}\}$. Unrevealed probe outputs are not part of the controller state. The computation cost of a state is $\mathrm{Cost}(s_t)
+% =
+% \sum_{i=1}^{m_t}\ell_{t,i}
+% +
+% \kappa_{\mathrm{probe}}|\Omega_t|$, 
+% where \(\kappa_{\mathrm{probe}}\ge 0\) is the cost of reading one probe signal. In
+% settings where probing is treated as free relative to generation, we set
+% \(\kappa_{\mathrm{probe}}=0\). The remaining budget is therefore $B-\mathrm{Cost}(s_t)$. 
+
+
+
+% Given \(s_t=(q,m_t,I_t,\ell_t,\Omega_t)\), the admissible action set is
+% \[
+% \begin{aligned}
+% \mathcal A(s_t)
+% =
+% &\{\texttt{BRANCH}: \mathrm{Cost}(s_t)+1\le B\}\cup \{\texttt{CONTINUE}(i): i\in I_t,\ \mathrm{Cost}(s_t)+1\le B\}\\
+% &\cup \{\texttt{PROBE}(i): i\in I_t,\ 
+% \mathrm{Cost}(s_t)+\kappa_{\mathrm{probe}}\le B,\ 
+% \nexists \omega\ \mathrm{s.t.}\ (i,\ell_{t,i},\omega)\in\Omega_t\}\\
+% &\cup \{\texttt{PRUNE}(i): i\in I_t\}
+% \cup \{\texttt{ANSWER}\}.
+% \end{aligned}
+% \]
+% Here \(\texttt{BRANCH}\) creates a new branch \(m_t+1\) and advances it from the
+% question to the end of the first interval. \(\texttt{CONTINUE}(i)\) advances branch \(i\) by
+% one fixed-length probe interval. \(\texttt{PROBE}(i)\) reveals the current probe
+% signal \(\omega_{i,\ell_{t,i}}\) without advancing the branch. \(\texttt{PRUNE}(i)\)
+% removes branch \(i\) from the active set, while keeping its depth and previously
+% revealed feedback recorded in the state. \(\texttt{ANSWER}\) terminates inference and
+% invokes the aggregation rule. An aggregation rule \(\operatorname{Agg}\) takes a state as the input and outputs the final answer. Formally, the initial state is \(s_0=(q,0,\emptyset,\emptyset,\emptyset)\).
+% If \(a_t=\texttt{BRANCH}\), a new branch \(m_t+1\) is instantiated and advanced to
+% the first probe point: \(m_{t+1}=m_t+1\), \(I_{t+1}=I_t\cup\{m_t+1\}\),
+% \(\ell_{t+1}=(\ell_t,1)\), and \(\Omega_{t+1}=\Omega_t\). If
+% \(a_t=\texttt{CONTINUE}(i)\), then \(m_{t+1}=m_t\), \(I_{t+1}=I_t\),
+% \(\Omega_{t+1}=\Omega_t\), and \(\ell_{t+1,j}=\ell_{t,j}+\mathbf 1\{j=i\}\) for
+% all \(j\in[m_t]\). If \(a_t=\texttt{PROBE}(i)\), then \(m_{t+1}=m_t\),
+% \(I_{t+1}=I_t\), \(\ell_{t+1}=\ell_t\), and
+% \(\Omega_{t+1}=\Omega_t\cup\{(i,\ell_{t,i},\omega_{i,\ell_{t,i}})\}\). If
+% \(a_t=\texttt{PRUNE}(i)\), then \(m_{t+1}=m_t\),
+% \(I_{t+1}=I_t\setminus\{i\}\), \(\ell_{t+1}=\ell_t\), and
+% \(\Omega_{t+1}=\Omega_t\). If \(a_T=\texttt{ANSWER}\) at time $T$, the episode terminates and the
+% final answer is produced by  \(\hat y=\operatorname{Agg}(s_T)\) through an aggregation rule.
+
+
+% Our goal is to find a code-defined policy $\pi$ that maps a state and a
+% parameter \(\beta\) to a distribution over admissible atomic actions: \(\pi(\cdot\mid s,\beta)\in\Delta(\mathcal A(s))\). Here, $\beta$ is a meta-hyper-parameter that is used to control all hyper-parameter used in the algorithm. 
+% We allow the controller to include its own terminal aggregation rule \(\operatorname{Agg}_{\pi,\beta}\). Thus, when
+% \(\texttt{ANSWER}\) is selected at terminal state \(s_T\), the final answer is $\hat y_{\pi,\beta}(q)=\operatorname{Agg}_{\pi,\beta}(s_T)$ and the computation cost is \(C_{\pi,\beta}(q)=\operatorname{Cost}(s_T)\).
+% For a task distribution $\mathcal D$ over question-answer pairs $(q,y)$, our
+% objective is to choose a policy $\pi$ and hyperparameter $\beta$ that maximize
+% accuracy while controlling computation cost. With trade-off parameter $\gamma$, we aim to solve
+% \begin{align*}
+%     \max_{(\pi,\beta)}\ 
+%     \mathbb{E}_{(q,y)\sim\mathcal D}
+%     \left[
+%         \mathbf 1\{\hat y_{\pi,\beta}(q)=y\}
+%         - \gamma C_{\pi,\beta}(q)
+%     \right].
+% \end{align*}
+% The discovery loop searches over the space of code-defined controllers. Each
+% candidate controller is evaluated on every
+% question $q$ by comparing its final answer against the ground-truth answer and
+% recording the computation cost. The resulting execution history is
+% stored in the memory and used to guide subsequent rounds of policy
+% search. Finally, we output the code-defined policy that achieves the best
+% accuracy--cost trade-off. The detailed implementations are illustrated in the following sections.
+
+
+\section{Test-Time Scaling as Algorithmic Search}
+\label{sec:problem_setup}
+% We consider test-time algorithm as follows. For each question \(q\in\mathcal Q\), the algorithm The \(i\)-th branch consists of
+% a sequence of prefixes $z_{i,1},z_{i,2},\ldots$
+% where \(z_{i,k}\) denotes the prefix obtained after generating \(k\) fixed-length
+% intervals from the question. At the end of each interval \(k\), the controller can decide to investigate an intermediate answer $\omega_{i,k}$, which measures whether the current prefix contain sufficient knowledge to answer the question . The controller does not observe \(\omega_{i,k}\) unless it
+% explicitly takes a probing action.
+
+
+% We consider adaptive test-time algorithms that allocate inference
+% budget across multiple reasoning branches. For each question \(q\), a controller
+% may create branches, extend them, probe intermediate signals, prune branches, and
+% finally aggregate the explored prefixes into an answer. This captures common
+% strategies such as best-of-\(N\), self-consistency, early
+% stopping, and adaptive branching. Each branch \(i\) produces prefixes \(z_{i,1},z_{i,2},\ldots\), where
+% \(z_{i,k}\) is obtained after \(k\) fixed-length generation intervals. At each
+% interval, the branch induces an intermediate answer \(\omega_{i,k}\), i.e., the
+% answer that would be produced from the current prefix. This answer is observed
+% only when the controller explicitly takes a probing action.
+
+We consider adaptive test-time algorithms that allocate inference budget across
+multiple reasoning branches. For each question \(q\), a controller may create,
+extend, probe, and prune branches before aggregating the explored prefixes into a
+final answer, covering strategies such as best-of-\(N\), self-consistency, early
+stopping, and adaptive branching. Each branch \(i\) produces prefixes
+\(z_{i,1},z_{i,2},\ldots\), where \(z_{i,k}\) is obtained after \(k\) fixed-length
+generation intervals. Each prefix induces an intermediate answer \(\omega_{i,k}\) (i.e., the
+answer that would be produced from the current prefix),
+which is observed only if the controller explicitly takes a probing action at that branch.
+
+ % Let \(B\) be the total computation budget.
+% Since we consider a unit generation as an interval with a fixed token length, we measure computation in units of
+% intervals. At decision step \(t\),
+% let \(m_t\in\mathbb Z_{\ge 0}\) denote the number of branches instantiated so far,
+% and use the convention \([m_t]=\{1,\ldots,m_t\}\), with \([0]=\emptyset\). The state is
+% \(
+% s_t=(q,m_t,I_t,\ell_t,\Omega_t)
+% \), 
+% where \(q\in\mathcal Q\) is the question, \(I_t\subseteq [m_t]\) is the set of
+% currently active branches, \(\ell_t=(\ell_{t,i})_{i\in [m_t]}\) records the current
+% depth (measured by the number of intervals) of every instantiated branch, and \(\Omega_t\) is the set of probe feedback
+% revealed so far. For every instantiated branch \(i\in[m_t]\), \(\ell_{t,i}\ge 1\)
+% denotes how many fixed-length probe intervals have been generated on that branch.
+% For a pruned branch \(i\in[m_t]\setminus I_t\), \(\ell_{t,i}\) records the depth at
+% which it was pruned. The revealed feedback set satisfies $\Omega_t
+% \subseteq
+% \{(i,k,\omega_{i,k}): i\in[m_t],\ 1\le k\le \ell_{t,i}\}$. Unrevealed probe outputs are not part of the controller state. The computation cost of a state is $\mathrm{Cost}(s_t)
+% =
+% \sum_{i=1}^{m_t}\ell_{t,i}
+% +
+% \kappa_{\mathrm{probe}}|\Omega_t|$, 
+% where \(\kappa_{\mathrm{probe}}\ge 0\) is the cost of reading one probe signal. In
+% settings where probing is treated as free relative to generation, we set
+% \(\kappa_{\mathrm{probe}}=0\). Given \(s_t=(q,m_t,I_t,\ell_t,\Omega_t)\), the admissible action set is
+
+% % The remaining budget is therefore $B-\mathrm{Cost}(s_t)$. 
+
+% % Formally, the state space is
+% % \[
+% % \mathcal S
+% % =
+% % \bigcup_{m\ge 0}
+% % \left\{
+% % (q,m,I,\ell,\Omega):
+% % q\in\mathcal Q,\;
+% % I\subseteq [m],\;
+% % \ell\in\mathbb Z_{\ge 1}^{[m]},\;
+% % \Omega\subseteq
+% % \{(i,k,\omega_{i,k}): i\in[m],\ 1\le k\le \ell_i\},\;
+% % \mathrm{Cost}(q,m,I,\ell,\Omega)\le B
+% % \right\},
+% % \]
+% % where \(\mathbb Z_{\ge 1}^{[0]}\) is interpreted as the singleton empty vector.
+% %%%%%%%% OLD ACTION SET
+% % \[
+% % \begin{aligned}
+% % \mathcal A(s_t)
+% % =
+% % &\{\texttt{BRANCH}: \mathrm{Cost}(s_t)+1\le B\}\cup \{\texttt{CONTINUE}(i): i\in I_t,\ \mathrm{Cost}(s_t)+1\le B\}\\
+% % &\cup \{\texttt{PROBE}(i): i\in I_t,\ 
+% % \mathrm{Cost}(s_t)+\kappa_{\mathrm{probe}}\le B,\ 
+% % \nexists \omega\ \mathrm{s.t.}\ (i,\ell_{t,i},\omega)\in\Omega_t\}\\
+% % &\cup \{\texttt{PRUNE}(i): i\in I_t\}
+% % \cup \{\texttt{ANSWER}\}.
+% % \end{aligned}
+% % \]
+
+% %%%%%%%% NEW ACTION SET
+% \[
+% \begin{aligned}
+% \mathcal A(s_t)
+% =
+% &\{\texttt{BRANCH}\}\cup \{\texttt{CONTINUE}(i): i\in I_t\}\cup \{\texttt{PROBE}(i): i\in I_t, 
+% \nexists \omega\ \mathrm{s.t.}\ (i,\ell_{t,i},\omega)\in\Omega_t\}\\
+% &\cup \{\texttt{PRUNE}(i): i\in I_t\}
+% \cup \{\texttt{ANSWER}\}.
+% \end{aligned}
+% \]
+% Here \(\texttt{BRANCH}\) creates a new branch \(m_t+1\) and advances it from the
+% question to the end of the first interval. \(\texttt{CONTINUE}(i)\) advances branch \(i\) by
+% one fixed-length probe interval. \(\texttt{PROBE}(i)\) reveals the current probe
+% signal \(\omega_{i,\ell_{t,i}}\) without advancing the branch. \(\texttt{PRUNE}(i)\)
+% removes branch \(i\) from the active set, while keeping its depth and previously
+% revealed feedback recorded in the state. \(\texttt{ANSWER}\) terminates inference and
+% invokes the aggregation rule. An aggregation rule \(\operatorname{Agg}\) takes a state as the input and outputs the final answer. Formally, the initial state is \(s_0=(q,0,\emptyset,\emptyset,\emptyset)\).
+% If \(a_t=\texttt{BRANCH}\), a new branch \(m_t+1\) is instantiated and advanced to
+% the first probe point: \(m_{t+1}=m_t+1\), \(I_{t+1}=I_t\cup\{m_t+1\}\),
+% \(\ell_{t+1}=(\ell_t,1)\), and \(\Omega_{t+1}=\Omega_t\). If
+% \(a_t=\texttt{CONTINUE}(i)\), then \(m_{t+1}=m_t\), \(I_{t+1}=I_t\),
+% \(\Omega_{t+1}=\Omega_t\), and \(\ell_{t+1,j}=\ell_{t,j}+\mathbf 1\{j=i\}\) for
+% all \(j\in[m_t]\). If \(a_t=\texttt{PROBE}(i)\), then \(m_{t+1}=m_t\),
+% \(I_{t+1}=I_t\), \(\ell_{t+1}=\ell_t\), and
+% \(\Omega_{t+1}=\Omega_t\cup\{(i,\ell_{t,i},\omega_{i,\ell_{t,i}})\}\). If
+% \(a_t=\texttt{PRUNE}(i)\), then \(m_{t+1}=m_t\),
+% \(I_{t+1}=I_t\setminus\{i\}\), \(\ell_{t+1}=\ell_t\), and
+% \(\Omega_{t+1}=\Omega_t\). If \(a_T=\texttt{ANSWER}\) at time $T$, the episode terminates and the
+% final answer is produced by  \(\hat y=\operatorname{Agg}(s_T)\) through an aggregation rule.
+
+Since we consider a unit generation as an interval with a fixed token length, we
+measure computation in units of intervals. At decision step \(t\), let
+\(m_t\in\mathbb Z_{\ge 0}\) denote the number of branches instantiated so far,
+and use the convention \([m_t]=\{1,\ldots,m_t\}\), with \([0]=\emptyset\). The
+state is \(s_t=(q,m_t,I_t,\ell_t,Z_t,\Omega_t)\), where \(q\in\mathcal Q\) is
+the question, \(I_t\subseteq [m_t]\) is the set of currently active branches,
+\(\ell_t=(\ell_{t,i})_{i\in[m_t]}\) records the current depth of every
+instantiated branch, \(Z_t=(Z_{t,i})_{i\in[m_t]}\) records the generated
+prefixes, and \(\Omega_t\) is the set of probe feedback revealed so far. For
+every instantiated branch \(i\in[m_t]\), \(\ell_{t,i}\ge 1\) denotes how many
+fixed-length generation intervals have been generated on that branch, and
+\(Z_{t,i}=(z_{i,1},\ldots,z_{i,\ell_{t,i}})\) contains the prefixes generated on
+branch \(i\) up to its current depth. For a pruned branch
+\(i\in[m_t]\setminus I_t\), \(\ell_{t,i}\) and \(Z_{t,i}\) record the depth and
+generated prefixes at which it was pruned. The revealed feedback set satisfies
+\(\Omega_t\subseteq\{(i,k,\omega_{i,k}): i\in[m_t],\ 1\le k\le \ell_{t,i}\}\).
+Unrevealed probe outputs are not part of the controller state. The computation
+cost of a state is \(\mathrm{Cost}(s_t)=\sum_{i=1}^{m_t}\ell_{t,i}
++\kappa_{\mathrm{probe}}|\Omega_t|\), where \(\kappa_{\mathrm{probe}}\ge 0\) is
+the cost of reading one probe signal. In settings where probing is treated as
+free relative to generation, we set \(\kappa_{\mathrm{probe}}=0\).
+
+Given \(s_t=(q,m_t,I_t,\ell_t,Z_t,\Omega_t)\), the admissible action set is
+\(\mathcal A(s_t)=\{\texttt{BRANCH}\}\cup\{\texttt{CONTINUE}(i):i\in I_t\}\cup
+\{\texttt{PROBE}(i):i\in I_t,\ \nexists \omega\ \mathrm{s.t.}\
+(i,\ell_{t,i},\omega)\in\Omega_t\}\cup\{\texttt{PRUNE}(i):i\in I_t\}\cup
+\{\texttt{ANSWER}\}\). Here \(\texttt{BRANCH}\) creates a new branch \(m_t+1\)
+and advances it from the question to the end of the first interval.
+\(\texttt{CONTINUE}(i)\) advances branch \(i\) by one fixed-length generation
+interval. \(\texttt{PROBE}(i)\) reveals the current probe signal
+\(\omega_{i,\ell_{t,i}}\) without advancing the branch. \(\texttt{PRUNE}(i)\)
+removes branch \(i\) from the active set, while keeping its current information.
+\(\texttt{ANSWER}\) terminates inference and invokes the aggregation rule. An
+aggregation rule \(\operatorname{Agg}\) takes a state as input and outputs the
+final answer.
+
+Formally, the initial state is
+\(s_0=(q,0,\emptyset,\emptyset,\emptyset,\emptyset)\). If
+\(a_t=\texttt{BRANCH}\), a new branch \(m_t+1\) is instantiated and advanced to
+the first probe point, producing prefix \(z_{m_t+1,1}\). Then
+\(m_{t+1}=m_t+1\), \(I_{t+1}=I_t\cup\{m_t+1\}\),
+\(\ell_{t+1}=(\ell_t,1)\), \(Z_{t+1}=(Z_t,(z_{m_t+1,1}))\), and
+\(\Omega_{t+1}=\Omega_t\). If \(a_t=\texttt{CONTINUE}(i)\), branch \(i\) is
+advanced by one interval, producing prefix \(z_{i,\ell_{t,i}+1}\). Then
+\(m_{t+1}=m_t\), \(I_{t+1}=I_t\), \(\Omega_{t+1}=\Omega_t\),
+\(\ell_{t+1,j}=\ell_{t,j}+\mathbf 1\{j=i\}\) for all \(j\in[m_t]\),
+\(Z_{t+1,i}=(Z_{t,i},z_{i,\ell_{t,i}+1})\), and \(Z_{t+1,j}=Z_{t,j}\) for all
+\(j\neq i\). If \(a_t=\texttt{PROBE}(i)\), then \(m_{t+1}=m_t\),
+\(I_{t+1}=I_t\), \(\ell_{t+1}=\ell_t\), \(Z_{t+1}=Z_t\), and
+\(\Omega_{t+1}=\Omega_t\cup\{(i,\ell_{t,i},\omega_{i,\ell_{t,i}})\}\). If
+\(a_t=\texttt{PRUNE}(i)\), then \(m_{t+1}=m_t\),
+\(I_{t+1}=I_t\setminus\{i\}\), \(\ell_{t+1}=\ell_t\),
+\(Z_{t+1}=Z_t\), and \(\Omega_{t+1}=\Omega_t\). If
+\(a_T=\texttt{ANSWER}\) at time \(T\), the episode terminates and the final answer
+is produced by \(\hat y=\operatorname{Agg}(s_T)\).
+
+Our goal is to find a code-defined policy \(\pi\) that maps a state and a
+hyperparameter \(\beta\) to a distribution over admissible atomic actions  $\pi(\cdot\mid s,\beta)\in\Delta(\mathcal A(s))$.
+Here, \(\beta\) specifies the tunable hyperparameters of the algorithm. We also
+allow each controller to include its own terminal aggregation rule
+\(\operatorname{Agg}_{\pi,\beta}\). For a question \(q\), let
+\(\tau=(s_0,a_0,s_1,a_1,\ldots,s_T)
+    \sim P_{\pi,\beta}(\cdot\mid q)
+\)
+denote the execution trajectory induced by running \((\pi,\beta)\) from the
+initial state \(s_0=(q,0,\emptyset,\emptyset,\emptyset)\) until
+\(\texttt{ANSWER}\) is selected at time \(T\). The trajectory distribution
+\(P_{\pi,\beta}(\cdot\mid q)\) includes the randomness from the policy, the
+generation process, and any stochastic probe signals. At the terminal state
+\(s_T\), the final answer and computation cost are
+\(\hat y_{\pi,\beta}(\tau)
+    =
+    \operatorname{Agg}_{\pi,\beta}(s_T),
+    C(\tau)=\operatorname{Cost}(s_T).
+\)
+For a task distribution \(\mathcal D\) over question-answer pairs \((q,y)\), we
+choose \((\pi,\beta)\) to maximize accuracy while controlling computation cost.
+With trade-off parameter \(\gamma\), the objective is
+\begin{align*}
+    \max_{(\pi,\beta)}
+    \mathbb E_{(q,y)\sim\mathcal D,\ \tau\sim P_{\pi,\beta}(\cdot\mid q)}
+    \left[
+        \mathbf 1\{\hat y_{\pi,\beta}(\tau)=y\}
+        - \gamma C(\tau)
+    \right].
+\end{align*}
+
+The discovery loop searches over code-defined controllers. Each candidate is run
+on every question to obtain an execution trajectory \(\tau\); we compare its final
+answer with the ground truth and record its computation cost. The resulting
+execution histories are stored in memory and used to guide subsequent rounds of
+policy search. Finally, we output the code-defined policy with the best
+accuracy--cost trade-off.
+
+% Our goal is to find a code-defined policy $\pi$ that maps a state and a
+% parameter \(\beta\) to a distribution over admissible atomic actions: \(\pi(\cdot\mid s,\beta)\in\Delta(\mathcal A(s))\). Here, $\beta$ is a meta-hyper-parameter that is used to control all hyper-parameter used in the algorithm. 
+% We allow the controller to include its own terminal aggregation rule \(\operatorname{Agg}_{\pi,\beta}\). Thus, when
+% \(\texttt{ANSWER}\) is selected at terminal state \(s_T\), the final answer is $\hat y_{\pi,\beta}(q)=\operatorname{Agg}_{\pi,\beta}(s_T)$ and the computation cost is \(C_{\pi,\beta}(q)=\operatorname{Cost}(s_T)\).
+% For a task distribution $\mathcal D$ over question-answer pairs $(q,y)$, our
+% objective is to choose a policy $\pi$ and hyperparameter $\beta$ that maximize
+% accuracy while controlling computation cost. With trade-off parameter $\gamma$, we aim to solve
+% \begin{align*}
+%     \max_{(\pi,\beta)}\ 
+%     \mathbb{E}_{(q,y)\sim\mathcal D}
+%     \left[
+%         \mathbf 1\{\hat y_{\pi,\beta}(q)=y\}
+%         - \gamma C_{\pi,\beta}(q)
+%     \right].
+% \end{align*}
+% The discovery loop searches over the space of code-defined controllers. Each
+% candidate controller is evaluated on every
+% question $q$ by comparing its final answer against the ground-truth answer and
+% recording the computation cost. The resulting execution history is
+% stored in the memory and used to guide subsequent rounds of policy
+% search. Finally, we output the code-defined policy that achieves the best
+% accuracy--cost trade-off. The detailed implementations are illustrated in the following sections.
+
+
+% define
+% \[
+% A(\theta,\beta)
+% =
+% \mathbb E_{(q,y)\sim\mathcal D}
+% \left[\mathbf 1\{\hat y_{\theta,\beta}(q)=y\}\right],
+% \qquad
+% C(\theta,\beta)
+% =
+% \mathbb E_{q\sim\mathcal D}
+% \left[C_{\theta,\beta}(q)\right].
+% \]
+
+% Let \(\mathcal G\) be a grid of tradeoff values. A controller family is a policy
+% \[
+% \pi_\theta(\cdot\mid s,\beta)\in\Delta(\mathcal A(s)),
+% \qquad \theta\in\Theta,\ \beta\in\mathcal G,
+% \]
+% which takes the current state \(s\) and tradeoff parameter \(\beta\) as input and
+% outputs a distribution over admissible atomic actions. We denote the induced policy
+% at tradeoff value \(\beta\) by \(\pi_{\theta,\beta}(\cdot\mid s)
+% :=\pi_\theta(\cdot\mid s,\beta)\). Equivalently, the search space is
+% \(\Pi=\{\pi_\theta:\theta\in\Theta\}\), where \(\theta\) represents the controller
+% code or rule to be discovered.
+
+% Running \(\pi_{\theta,\beta}\) on question \(q\) produces a terminal state \(s_T\),
+% a final answer \(\hat y_{\theta,\beta}(q)=\operatorname{Agg}(s_T)\), and computation
+% cost \(C_{\theta,\beta}(q)=\mathrm{Cost}(s_T)\). For a task distribution
+% \(\mathcal D\) over question-answer pairs \((q,y)\), define
+% \[
+% A(\theta,\beta)
+% =
+% \mathbb E_{(q,y)\sim\mathcal D}
+% \left[\mathbf 1\{\hat y_{\theta,\beta}(q)=y\}\right],
+% \qquad
+% C(\theta,\beta)
+% =
+% \mathbb E_{q\sim\mathcal D}
+% \left[C_{\theta,\beta}(q)\right].
+% \]
+
+% The discovery objective is to find controller families whose \(\beta\)-sweep improves
+% the accuracy--cost Pareto frontier. Each \(\theta\) induces the set of operating
+% points
+% \[
+% \mathcal F(\theta)
+% =
+% \{(A(\theta,\beta),C(\theta,\beta)):\beta\in\mathcal G\}.
+% \]
+% We compare controller families by their induced non-dominated points, where
+% \((A,C)\) dominates \((A',C')\) if \(A\ge A'\), \(C\le C'\), and at least one
+% inequality is strict. Equivalently, for any target cost budget \(\bar C\), the
+% corresponding budget-constrained objective is
+% \[
+% \max_{\theta\in\Theta,\ \beta\in\mathcal G}
+% A(\theta,\beta)
+% \qquad
+% \mathrm{s.t.}
+% \qquad
+% C(\theta,\beta)\le \bar C.
+% \]
+
+% In practice, these quantities are estimated on a replay search set
+% \(D_{\mathrm{search}}=\{(q_j,y_j)\}_{j=1}^n\), using
+% \[
+% \widehat A(\theta,\beta)
+% =
+% \frac1n\sum_{j=1}^n
+% \mathbf 1\{\hat y_{\theta,\beta}(q_j)=y_j\},
+% \qquad
+% \widehat C(\theta,\beta)
+% =
+% \frac1n\sum_{j=1}^n C_{\theta,\beta}(q_j).
+% \]
+% The discovery loop searches over \(\theta\in\Theta\), evaluates each proposed
+% controller over \(\beta\in\mathcal G\) on \(D_{\mathrm{search}}\), and retains
+% controllers according to the empirical accuracy--cost frontier. Final performance is
+% reported on a held-out evaluation set.
+
+
+
+
+% Aggregation is also a function. $Agg(s_t)$
+
+
+% feedback (many axiom actions get feedback)
+
+
+
+
+% A controller is a possibly stochastic policy \(\pi_{\theta,\beta}(a\mid s)\), where
+% \(a\in\mathcal A(s)\), \(\theta\in\Theta\) specifies the controller family, and
+% \(\beta\) is a tradeoff parameter controlling the accuracy--cost operating point.
+% Running \(\pi_{\theta,\beta}\) on question \(q\) produces a terminal state \(s_T\),
+% a final answer \(\hat y_{\theta,\beta}(q)=\operatorname{Agg}(s_T)\), and computation
+% cost \(C_{\theta,\beta}(q)=\mathrm{Cost}(s_T)\). For a task distribution \(\mathcal D\) over question-answer pairs \((q,y)\), we
+% define the expected accuracy as
+% \(A(\theta,\beta)=\mathbb E_{(q,y)\sim\mathcal D}
+% [\mathbf 1\{\hat y_{\theta,\beta}(q)=y\}]\), and the expected cost as
+% \(C(\theta,\beta)=\mathbb E_{q\sim\mathcal D}[C_{\theta,\beta}(q)]\).
+
+
+% abstract policy space $\Pi$
+
+% find a policy: 
+
+% $\pi$
+% Input: $\beta$, $s_t$ (explain $\beta$, meta hyper-parameter controller)
+% Output: action
+
+% $\pi$ code-controlled.
+
+% two loop
+
+% Space $\Pi$, $\Pi: \pi_{\theta}(\cdot | s, X)$ $X$ arbitrary prompt
+
+% \begin{align*}
+% \pi \in \Pi 
+% \end{align*}
+
+
+% The discovery objective is to find controller families whose \(\beta\)-sweep improves
+% the accuracy--cost \textbf{Pareto frontier}. Let \(\mathcal G\) be the grid of tradeoff values.
+% Each controller family \(\theta\) induces a set of operating points $\mathcal F(\theta)
+% =
+% \{(A(\theta,\beta),C(\theta,\beta)):\beta\in\mathcal G\}$.
+% We compare controller families by their induced non-dominated points, where
+% \((A,C)\) dominates \((A',C')\) if \(A\ge A'\), \(C\le C'\), and at least one
+% inequality is strict. Equivalently, for any target cost budget \(\bar C\), the
+% corresponding budget-constrained objective is
+% \[
+% \max_{\theta\in\Theta,\ \beta\in\mathcal G}
+% A(\theta,\beta)
+% \quad
+% \text{s.t.}
+% \quad
+% C(\theta,\beta)\le \bar C.
+% \]
+
+% % Equivalently, for theoretical analysis, we use the scalarized objective
+% % \(J_\lambda(\theta,\beta)=A(\theta,\beta)-\lambda C(\theta,\beta)/B\), where
+% % \(\lambda\ge 0\) specifies the accuracy--cost preference. For a fixed \(\lambda\),
+% % the corresponding optimization problem is
+% % \((\theta^\star_\lambda,\beta^\star_\lambda)\in
+% % \arg\max_{\theta\in\Theta,\ \beta\in\mathcal G}J_\lambda(\theta,\beta)\).
+
+% In practice, the quantities above are estimated on a replay search set
+% \(D_{\mathrm{search}}=\{(q_j,y_j)\}_{j=1}^n\), using
+% \(\widehat A(\theta,\beta)=\frac1n\sum_{j=1}^n
+% \mathbf 1\{\hat y_{\theta,\beta}(q_j)=y_j\}\) and
+% \(\widehat C(\theta,\beta)=\frac1n\sum_{j=1}^n C_{\theta,\beta}(q_j)\).
+% The controller is selected by optimizing the empirical accuracy--cost frontier on
+% \(D_{\mathrm{search}}\), and final performance is reported on a held-out evaluation
+% set.
+
+
+
+
+% Let \(m_t\in\mathbb Z_{\ge 0}\) denote the number of branches that have been
+% instantiated up to decision step \(t\). We use the convention
+% \([m_t]=\{1,\ldots,m_t\}\), with \([0]=\emptyset\). The state is
+% \[
+% s_t=(q,m_t,I_t,\ell_t,\Omega_t,b_t),
+% \]
+% where \(q\in\mathcal Q\) is the question, \(I_t\subseteq [m_t]\) is the set of
+% currently active branches, \(\ell_t=(\ell_{t,i})_{i\in m_t}\) records the current
+% depth of each branch, \(\Omega_t\) contains the probe feedback revealed so
+% far, and \(b_t\) is the remaining computation budget. In particular, $\Omega_t \subseteq \{(i,k,\omega_{i,k}): 1\le i\le m_t,\; k\ge 0\}$,
+% where \(\omega_{i,k}\) denotes the intermediate answer 
+% \(i\) at probe point \(k\). Formally, the entire state space is $\mathcal S
+% =
+% \bigcup_{m\ge 0}
+% \left\{
+% (q,m,I,\ell,\Omega,b):
+% q\in\mathcal Q,\;
+% I\subseteq [m],\;
+% \ell\in\mathbb Z_{\ge 0}^{I},\;
+% b\in\{0,\ldots,B\}
+% \right\}$. The admissible action set is $\mathcal A(s_t)
+% = \{\texttt{BRANCH}\} \cup \{\texttt{CONTINUE}(J): \emptyset\neq J\subseteq I_t,\ b_t\ge |J|\} \cup \{\texttt{PROBE}(J): \emptyset\neq J\subseteq I_t\} \cup \{\texttt{PRUNE}(J): \emptyset\neq J\subseteq I_t\} \cup \{\texttt{STOP}\}$.
+
+
+
+
+% We formulate parallel-reasoning-based test-time scaling as a controller search problem. Methods in this class spend inference-time computation by generating and managing multiple reasoning trajectories. Each such method can be viewed as a controlled inference process: given the current reasoning state, a controller decides how the next unit of computation should be allocated.
+
+% \subsection{Reasoning as controlled inference process}
+
+% We summarize the deployment-side inference pipeline as an environment $E$, which absorbs components not targeted by controller search: the base language model, prompting and decoding procedure, answer extraction, feedback mechanism, and cost accounting. Given an input problem $x$, the environment exposes an observation $s_t$ at each decision step $t$, summarizing the current reasoning state and available feedback.
+
+% A controller selects an action from an action space $\mathcal{A}$:
+% \[
+% a_t \sim \pi(s_t), \qquad a_t \in \mathcal{A}.
+% \]
+% The environment executes the action, updates the reasoning state, returns the next observation, and charges the corresponding cost. An episode terminates when the controller stops or the budget is exhausted, after which the environment produces the final answer via its aggregation procedure.
+
+% \subsection{Controller search objective}
+
+% We denote a controller by $\pi_{f,\theta}$, where $f$ specifies a controller family and $\theta \in \Theta_f$ its parameters. For a fixed environment $E$, the interface induces a set of compatible controller families $\mathcal{F}_E$. Fixing $E$ and searching only over compatible controllers ensures that performance differences are attributable to the reasoning-time allocation policy rather than to confounding changes in prompts, decoders, or parsers.
+
+% The controller search problem is
+% \[
+% (f^\star,\theta^\star) \in 
+% \arg\max_{f \in \mathcal{F}_E,\ \theta \in \Theta_f}
+% \mathcal{I}(\pi_{f,\theta}; J, E),
+% \]
+% where $J$ denotes the evaluation objectives and $\mathcal{I}$ is a multi-objective optimality criterion. We evaluate each policy by
+% \[
+% J(\pi_{f,\theta};E)
+% =
+% \bigl(
+% J_{\mathrm{acc}}(\pi_{f,\theta};E),
+% J_{\mathrm{cost}}(\pi_{f,\theta};E)
+% \bigr),
+% \]
+% where $J_{\mathrm{acc}}$ measures expected task accuracy and $J_{\mathrm{cost}}$ measures expected inference cost. Since accuracy and cost trade off, we use Pareto optimality as the primary notion of improvement. Equivalently, under budget $B$:
+% \[
+% \max_{f \in \mathcal{F}_E,\ \theta \in \Theta_f}
+% \quad
+% J_{\mathrm{acc}}(\pi_{f,\theta};E)
+% \qquad
+% \mathrm{s.t.}
+% \qquad
+% J_{\mathrm{cost}}(\pi_{f,\theta};E) \le B.
+% \]
+
+% \subsection{Instantiation: a compact interface for parallel reasoning}
+% \label{sec:control_interface}
+
+% We instantiate $E$ with a compact interface for parallel-reasoning-based test-time scaling. The controller manages multiple partial reasoning trajectories under a finite budget via:
+% \[
+% \mathcal{A}
+% =
+% \{
+% \textsc{branch},
+% \textsc{continue},
+% \textsc{probe},
+% \textsc{prune},
+% \textsc{stop}
+% \}.
+% \]
+% \textsc{branch} starts a new trajectory; \textsc{continue} allocates additional computation to an existing one; \textsc{probe} queries an intermediate signal; \textsc{prune} removes a trajectory; \textsc{stop} terminates inference and triggers answer aggregation. Under this interface, self-consistency reduces to repeated branching followed by stopping; adaptive stopping monitors agreement before termination; pruning-based methods use feedback to remove low-promise trajectories. 

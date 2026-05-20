@@ -1,0 +1,47 @@
+\begin{table}[!h]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\caption{Comparison of SOTA and our Best 13--14B ADP-trained agents' results across benchmarks. Shaded rows are our ADP-tuned models. Other rows are collected from previous works.}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{l|l|c|c}
+\toprule
+\textbf{Agent} & \textbf{Model} & \textbf{Training Data} & \textbf{Accuracy} \\
+\midrule
+\rowcolor[RGB]{234, 234, 234} \multicolumn{4}{l}{\textit{SWE-Bench (Verified) \citep{jimenez2024swebench,chowdhury2024swebench}}} \\
+\midrule
+\multirow[t]{8}{*}{%
+  \begin{tabular}[t]{@{}l@{}}SWE-Agent \\ \citep{yang2024swe}\end{tabular}} 
+& \texttt{Qwen-2.5-14B-Coder-Instruct} & -- & 2.0\% \\
+& \texttt{Claude 3.5 Sonnet}\citep{TheC3} & -- & 33.6\% \\
+& \cellcolor{red!15}\texttt{Qwen-2.5-14B-Coder-Instruct} & \cellcolor{red!15}ADP Data & \cellcolor{red!15}34.4\% (+32.4\%) \\
+\midrule
+\multirow[t]{8}{*}{%
+  \begin{tabular}[t]{@{}l@{}}OpenHands CodeActAgent\\ \citep{wang2025openhands}\end{tabular}}
+& \texttt{Qwen-2.5-14B-Coder-Instruct} & -- & 5.8\% \\
+& \texttt{Qwen-2.5-14B-Coder-Instruct} & SWE-Gym \citep{pan2025training} & 16.4\% (+10.6\%) \\
+& \cellcolor{red!15}\texttt{Qwen-2.5-14B-Coder-Instruct} & \cellcolor{red!15}ADP Data & \cellcolor{red!15}{30.6\%} (+24.8\%)\\
+\midrule
+
+\rowcolor[RGB]{234, 234, 234} \multicolumn{4}{l}{\textit{WebArena \citep{zhou2024webarena}}} \\
+\midrule
+\multirow[t]{2}{*}{%
+  \begin{tabular}[t]{@{}l@{}}AgentLab  \citep{workarena2024}\\ \citep{chezelles2025browsergym}\end{tabular}}
+& \texttt{Qwen-2.5-14B-Coder-Instruct}& -- & 5.5\% \\
+& \cellcolor{red!15}\texttt{Qwen-2.5-14B-Coder-Instruct} & \cellcolor{red!15}ADP Data & \cellcolor{red!15}22.2\% (+16.7\%) \\
+\midrule
+\rowcolor[RGB]{234, 234, 234} \multicolumn{4}{l}{\textit{AgentBench OS \citep{liu2024agentbench}}} \\
+\midrule
+\multirow[t]{8}{*}{%
+  \begin{tabular}[t]{@{}l@{}}AgentLM\\ \citep{liu2024agentbench}\end{tabular}}
+& \texttt{Llama-2-chat-13B} & -- & 9.0\% \\
+& \texttt{Llama-2-chat-13B} & AgentInstruct \citep{zeng2023agenttuning} & 18.1\% (+9.1\%) \\
+\midrule
+\multirow[t]{8}{*}{%
+  \begin{tabular}[t]{@{}l@{}}OpenHands CodeActAgent\\ \citep{wang2025openhands}\end{tabular}}
+& \texttt{Qwen-2.5-14B-Coder-Instruct}& -- & 2.8\% \\
+& \cellcolor{red!15}\texttt{Qwen-2.5-14B-Coder-Instruct} & \cellcolor{red!15}ADP Data & \cellcolor{red!15}20.8\% (+18.0\%) \\
+\bottomrule
+\end{tabular}}
+\label{tab:best_results_14b}
+\end{table}

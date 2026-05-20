@@ -1,0 +1,228 @@
+\begin{thebibliography}{10}
+
+\bibitem{wang2022self}
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed~Chi, Sharan Narang, Aakanksha Chowdhery, and Denny Zhou.
+\newblock Self-consistency improves chain of thought reasoning in language models.
+\newblock {\em arXiv preprint arXiv:2203.11171}, 2022.
+
+\bibitem{aggarwal2023let}
+Pranjal Aggarwal, Aman Madaan, Yiming Yang, et~al.
+\newblock Let’s sample step by step: Adaptive-consistency for efficient reasoning and coding with llms.
+\newblock In {\em Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing}, pages 12375--12396, 2023.
+
+\bibitem{li2024escape}
+Yiwei Li, Peiwen Yuan, Shaoxiong Feng, Boyuan Pan, Xinglin Wang, Bin Sun, Heda Wang, and Kan Li.
+\newblock Escape sky-high cost: Early-stopping self-consistency for multi-step reasoning.
+\newblock {\em arXiv preprint arXiv:2401.10480}, 2024.
+
+\bibitem{liu2025answer}
+Xin Liu and Lu~Wang.
+\newblock Answer convergence as a signal for early stopping in reasoning.
+\newblock In {\em Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing}, pages 17907--17918, 2025.
+
+\bibitem{wang2025sampling}
+Yiming Wang, Pei Zhang, Siyuan Huang, Baosong Yang, Zhuosheng Zhang, Fei Huang, and Rui Wang.
+\newblock Sampling-efficient test-time scaling: Self-estimating the best-of-n sampling in early decoding.
+\newblock {\em arXiv preprint arXiv:2503.01422}, 2025.
+
+\bibitem{zheng2026parallel}
+Tong Zheng, Chengsong Huang, Runpeng Dai, Yun He, Rui Liu, Xin Ni, Huiwen Bao, Kaishen Wang, Hongtu Zhu, Jiaxin Huang, et~al.
+\newblock Parallel-probe: Towards efficient parallel thinking via 2d probing.
+\newblock {\em arXiv preprint arXiv:2602.03845}, 2026.
+
+\bibitem{snell2024scaling}
+Charlie Snell, Jaehoon Lee, Kelvin Xu, and Aviral Kumar.
+\newblock Scaling llm test-time compute optimally can be more effective than scaling model parameters.
+\newblock {\em arXiv preprint arXiv:2408.03314}, 2024.
+
+\bibitem{brown2024large}
+Bradley Brown, Jordan Juravsky, Ryan Ehrlich, Ronald Clark, Quoc~V Le, Christopher R{\'e}, and Azalia Mirhoseini.
+\newblock Large language monkeys: Scaling inference compute with repeated sampling.
+\newblock {\em arXiv preprint arXiv:2407.21787}, 2024.
+
+\bibitem{muennighoff2025s1}
+Niklas Muennighoff, Zitong Yang, Weijia Shi, Xiang~Lisa Li, Li~Fei-Fei, Hannaneh Hajishirzi, Luke Zettlemoyer, Percy Liang, Emmanuel Cand{\`e}s, and Tatsunori~B Hashimoto.
+\newblock s1: Simple test-time scaling.
+\newblock In {\em Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing}, pages 20286--20332, 2025.
+
+\bibitem{zhao2025majority}
+Wenting Zhao, Pranjal Aggarwal, Swarnadeep Saha, Asli Celikyilmaz, Jason Weston, and Ilia Kulikov.
+\newblock The majority is not always right: Rl training for solution aggregation.
+\newblock {\em arXiv preprint arXiv:2509.06870}, 2025.
+
+\bibitem{wen2025parathinker}
+Hao Wen, Yifan Su, Feifei Zhang, Yunxin Liu, Yunhao Liu, Ya-Qin Zhang, and Yuanchun Li.
+\newblock Parathinker: Native parallel thinking as a new paradigm to scale llm test-time compute.
+\newblock {\em arXiv preprint arXiv:2509.04475}, 2025.
+
+\bibitem{wang2026not}
+Xinglin Wang, Jiayi Shi, Shaoxiong Feng, Peiwen Yuan, Yiwei Li, Yueqi Zhang, Chuyi Tan, Ji~Zhang, Boyuan Pan, Yao Hu, et~al.
+\newblock Do not waste your rollouts: Recycling search experience for efficient test-time scaling.
+\newblock {\em arXiv preprint arXiv:2601.21684}, 2026.
+
+\bibitem{tu2025deepprune}
+Shangqing Tu, Yaxuan Li, Yushi Bai, Lei Hou, and Juanzi Li.
+\newblock Deepprune: Parallel scaling without inter-trace redundancy.
+\newblock {\em arXiv preprint arXiv:2510.08483}, 2025.
+
+\bibitem{zhang2025alphaone}
+Junyu Zhang, Runpei Dong, Han Wang, Xuying Ning, Haoran Geng, Peihao Li, Xialin He, Yutong Bai, Jitendra Malik, Saurabh Gupta, et~al.
+\newblock Alphaone: Reasoning models thinking slow and fast at test time.
+\newblock In {\em Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing}, pages 11340--11365, 2025.
+
+\bibitem{fu2025deep}
+Yichao Fu, Xuewei Wang, Yuandong Tian, and Jiawei Zhao.
+\newblock Deep think with confidence.
+\newblock {\em arXiv preprint arXiv:2508.15260}, 2025.
+
+\bibitem{yao2023tree}
+Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Tom Griffiths, Yuan Cao, and Karthik Narasimhan.
+\newblock Tree of thoughts: Deliberate problem solving with large language models.
+\newblock {\em Advances in neural information processing systems}, 36:11809--11822, 2023.
+
+\bibitem{inoue2025wider}
+Yuichi Inoue, Kou Misaki, Yuki Imajuku, So~Kuroki, Taishi Nakamura, and Takuya Akiba.
+\newblock Wider or deeper? scaling llm inference-time compute with adaptive branching tree search.
+\newblock {\em arXiv preprint arXiv:2503.04412}, 2025.
+
+\bibitem{wang2024math}
+Peiyi Wang, Lei Li, Zhihong Shao, Runxin Xu, Damai Dai, Yifei Li, Deli Chen, Yu~Wu, and Zhifang Sui.
+\newblock Math-shepherd: Verify and reinforce llms step-by-step without human annotations.
+\newblock In {\em Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 9426--9439, 2024.
+
+\bibitem{luo2024improve}
+Liangchen Luo, Yinxiao Liu, Rosanne Liu, Samrat Phatale, Meiqi Guo, Harsh Lara, Yunxuan Li, Lei Shu, Yun Zhu, Lei Meng, et~al.
+\newblock Improve mathematical reasoning in language models by automated process supervision.
+\newblock {\em arXiv preprint arXiv:2406.06592}, 2024.
+
+\bibitem{lee2026meta}
+Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab, and Chelsea Finn.
+\newblock Meta-harness: End-to-end optimization of model harnesses.
+\newblock {\em arXiv preprint arXiv:2603.28052}, 2026.
+
+\bibitem{yang2025qwen3}
+An~Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et~al.
+\newblock Qwen3 technical report.
+\newblock {\em arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem{guo2025deepseek}
+Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Peiyi Wang, Qihao Zhu, Runxin Xu, Ruoyu Zhang, Shirong Ma, Xiao Bi, et~al.
+\newblock Deepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning.
+\newblock {\em arXiv preprint arXiv:2501.12948}, 2025.
+
+\bibitem{rein2023gpqa}
+David Rein, Betty~Li Hou, Asa~Cooper Stickland, Jackson Petty, Richard~Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel~R Bowman.
+\newblock Gpqa: A graduate-level google-proof q\&a benchmark.
+\newblock {\em arXiv preprint arXiv:2311.12022}, 2023.
+
+\bibitem{wang2025make}
+Xinglin Wang, Shaoxiong Feng, Yiwei Li, Peiwen Yuan, Yueqi Zhang, Chuyi Tan, Boyuan Pan, Yao Hu, and Kan Li.
+\newblock Make every penny count: Difficulty-adaptive self-consistency for cost-efficient reasoning.
+\newblock In {\em Findings of the Association for Computational Linguistics: NAACL 2025}, pages 6904--6917, 2025.
+
+\bibitem{huang2025efficient}
+Chengsong Huang, Langlin Huang, Jixuan Leng, Jiacheng Liu, and Jiaxin Huang.
+\newblock Efficient test-time scaling via self-calibration.
+\newblock {\em arXiv preprint arXiv:2503.00031}, 2025.
+
+\bibitem{Taubenfeld2025ConfidenceIS}
+Amir Taubenfeld, Tom Sheffer, Eran.~O. Ofek, Amir Feder, Ariel Goldstein, Zorik Gekhman, and G.~Yona.
+\newblock Confidence improves self-consistency in llms.
+\newblock In {\em Annual Meeting of the Association for Computational Linguistics}, 2025.
+
+\bibitem{Fu2025DeepTW}
+Yichao Fu, Xuewei Wang, Yuandong Tian, and Jiawei Zhao.
+\newblock Deep think with confidence.
+\newblock {\em ArXiv}, abs/2508.15260, 2025.
+
+\bibitem{wan2025reasoning}
+Guangya Wan, Yuqi Wu, Jie Chen, and Sheng Li.
+\newblock Reasoning aware self-consistency: Leveraging reasoning paths for efficient llm sampling.
+\newblock In {\em Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)}, pages 3613--3635, 2025.
+
+\bibitem{liang2026hidden}
+Zhixiang Liang, Beichen Huang, Zheng Wang, and Minjia Zhang.
+\newblock Hidden states as early signals: Step-level trace evaluation and pruning for efficient test-time scaling.
+\newblock {\em arXiv preprint arXiv:2601.09093}, 2026.
+
+\bibitem{hong2025slim}
+Colin Hong, Xu~Guo, Anand~Chaanan Singh, Esha Choukse, and Dmitrii Ustiugov.
+\newblock Slim-sc: Thought pruning for efficient scaling with self-consistency.
+\newblock In {\em Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing}, pages 34488--34505, 2025.
+
+\bibitem{wang2025entropy}
+Xi~Wang, James McInerney, Lequn Wang, and Nathan Kallus.
+\newblock Entropy after </think> for reasoning model early exiting.
+\newblock {\em arXiv preprint arXiv:2509.26522}, 2025.
+
+\bibitem{sharma2025think}
+Aman Sharma and Paras Chopra.
+\newblock Think just enough: Sequence-level entropy as a confidence signal for llm reasoning.
+\newblock {\em arXiv preprint arXiv:2510.08146}, 2025.
+
+\bibitem{yong2025think}
+Xixian Yong, Xiao Zhou, Yingying Zhang, Jinlin Li, Yefeng Zheng, and Xian Wu.
+\newblock Think or not? exploring thinking efficiency in large reasoning models via an information-theoretic lens.
+\newblock {\em arXiv preprint arXiv:2505.18237}, 2025.
+
+\bibitem{Mao2025EarlySC}
+Minjia Mao, Bowen Yin, Yu~Zhu, and Xiao Fang.
+\newblock Early stopping chain-of-thoughts in large language models.
+\newblock {\em ArXiv}, abs/2509.14004, 2025.
+
+\bibitem{fu2025reasoning}
+Yichao Fu, Junda Chen, Yonghao Zhuang, Zheyu Fu, Ion Stoica, and Hao Zhang.
+\newblock Reasoning without self-doubt: More efficient chain-of-thought through certainty probing.
+\newblock In {\em ICLR 2025 Workshop on Foundation Models in the Wild}, 2025.
+
+\bibitem{zhang2025reasoning}
+Anqi Zhang, Yulin Chen, Jane Pan, Chen Zhao, Aurojit Panda, Jinyang Li, and He~He.
+\newblock Reasoning models know when they're right: Probing hidden states for self-verification.
+\newblock {\em arXiv preprint arXiv:2504.05419}, 2025.
+
+\bibitem{Yang2025DynamicEE}
+Chenxu Yang, Qingyi Si, Yongjie Duan, Zheliang Zhu, Chenyu Zhu, Zheng Lin, Li~Cao, and Weiping Wang.
+\newblock Dynamic early exit in reasoning models.
+\newblock {\em ArXiv}, abs/2504.15895, 2025.
+
+\bibitem{zoph2016neural}
+Barret Zoph and Quoc~V Le.
+\newblock Neural architecture search with reinforcement learning.
+\newblock {\em arXiv preprint arXiv:1611.01578}, 2016.
+
+\bibitem{elsken2019neural}
+Thomas Elsken, Jan~Hendrik Metzen, and Frank Hutter.
+\newblock Neural architecture search: A survey.
+\newblock {\em Journal of Machine Learning Research}, 20(55):1--21, 2019.
+
+\bibitem{romera2024mathematical}
+Bernardino Romera-Paredes, Mohammadamin Barekatain, Alexander Novikov, Matej Balog, M~Pawan Kumar, Emilien Dupont, Francisco~JR Ruiz, Jordan~S Ellenberg, Pengming Wang, Omar Fawzi, et~al.
+\newblock Mathematical discoveries from program search with large language models.
+\newblock {\em Nature}, 625(7995):468--475, 2024.
+
+\bibitem{liu2024evolution}
+Fei Liu, Xialiang Tong, Mingxuan Yuan, Xi~Lin, Fu~Luo, Zhenkun Wang, Zhichao Lu, and Qingfu Zhang.
+\newblock Evolution of heuristics: Towards efficient automatic algorithm design using large language model.
+\newblock {\em arXiv preprint arXiv:2401.02051}, 2024.
+
+\bibitem{novikov2025alphaevolve}
+Alexander Novikov, Ng{\^a}n V{\~u}, Marvin Eisenberger, Emilien Dupont, Po-Sen Huang, Adam~Zsolt Wagner, Sergey Shirobokov, Borislav Kozlovskii, Francisco~JR Ruiz, Abbas Mehrabian, et~al.
+\newblock Alphaevolve: A coding agent for scientific and algorithmic discovery.
+\newblock {\em arXiv preprint arXiv:2506.13131}, 2025.
+
+\bibitem{hu2024automated}
+Shengran Hu, Cong Lu, and Jeff Clune.
+\newblock Automated design of agentic systems.
+\newblock {\em arXiv preprint arXiv:2408.08435}, 2024.
+
+\bibitem{yuksekgonul2026learning}
+Mert Yuksekgonul, Daniel Koceja, Xinhao Li, Federico Bianchi, Jed McCaleb, Xiaolong Wang, Jan Kautz, Yejin Choi, James Zou, Carlos Guestrin, et~al.
+\newblock Learning to discover at test time.
+\newblock {\em arXiv preprint arXiv:2601.16175}, 2026.
+
+\bibitem{wang2025thetaevolve}
+Yiping Wang, Shao-Rong Su, Zhiyuan Zeng, Eva Xu, Liliang Ren, Xinyu Yang, Zeyi Huang, Xuehai He, Luyao Ma, Baolin Peng, et~al.
+\newblock Thetaevolve: Test-time learning on open problems.
+\newblock {\em arXiv preprint arXiv:2511.23473}, 2025.
+
+\end{thebibliography}

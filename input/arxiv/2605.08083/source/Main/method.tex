@@ -1,0 +1,63 @@
+
+
+\section{AutoTTS: Environment-Driven Discovery}
+\label{sec:method}
+
+We instantiate \textsc{AutoTTS} as a concrete discovery pipeline for the objective in Section~\ref{sec:problem_setup}.
+The key challenge is making the search over code-defined policies $\pi(\cdot \mid s, \beta)$ tractable:
+evaluating a candidate policy online requires generating token interval $z_{i,k}$ and probing answer $\omega_{i,k}$ on demand,
+which is prohibitively expensive at search time.
+We address this challenge through three complementary design choices:
+an \textbf{offline replay environment} that eliminates repeated LLM calls during evaluation (Section~\ref{sec:method:env}),
+\textbf{beta parameterization} that prevents overfitting to the search set (Section~\ref{sec:method:beta}),
+and \textbf{execution trace feedback} that enables the agent to diagnose failure modes
+rather than relying on scalar outcomes alone (Section~\ref{sec:method:loop}).
+
+% -----------------------------------------------------------------
+\subsection{Replay Environment Construction}
+\label{sec:method:env}
+The central challenge in evaluating candidate controllers online is that each evaluation requires invoking the base LLM to generate reasoning trajectories on demand, which is prohibitively expensive at search time. To address this, we construct an offline replay environment that moves all LLM calls prior to the discovery process, making controller evaluation deterministic and cheap.
+
+\paragraph{Offline data collection.}Following the data collection protocol of Parallel-Probe~\cite{zheng2026parallel}, for each question $q\in\mathcal{Q}$, we pre-collect $N$ independent reasoning trajectories from the base LLM, each segmented into fixed-length intervals of $\Delta$ tokens. This directly instantiates the branch prefixes $z_{i,1}, z_{i,2}, \ldots$ and probe signals $\omega_{i,1}, \omega_{i,2}, \ldots$ introduced in Section~\ref{sec:problem_setup}, with all data stored offline before any discovery begins. Each controller decision is then executed against this pre-collected data rather than invoking the LLM, making repeated controller evaluation affordable.
+
+\paragraph{Evaluation via offline replay.}  To evaluate each controller for a given $\beta$, we run it on 
+each question in $\mathcal{Q}_{\mathrm{search}}$: at each state $s_t$ it 
+selects an action from $\mathcal{A}(s_t)$ and advances until 
+\textsc{Answer} action is taken. Because all branch prefixes and probe signals 
+are pre-collected offline, each action reads deterministically from 
+this stored data rather than invoking the LLM---for instance, a 
+\textsc{Probe} action on branch $i$ at depth $k$ simply retrieves the 
+pre-collected signal $\omega_{i,k}$ at zero generation cost. This makes 
+the entire $\beta$ sweep affordable without any additional LLM calls.
+
+
+% -----------------------------------------------------------------
+\subsection{Discovery Loop}
+\label{sec:method:loop}
+
+We partition $\mathcal{Q}$ into a search set $\mathcal{Q}_{\mathrm{search}}$ and a held-out evaluation set $\mathcal{Q}_{\mathrm{eval}}$. \textsc{AutoTTS} discovers an effective controller through a multi-round loop: each round, an explorer LLM (Claude Code) reads the accumulated history $\mathcal{H}$ and proposes an improved controller by directly editing the code; the controller is then evaluated on $\mathcal{Q}_{\mathrm{search}}$ and the results are appended to $\mathcal{H}$.
+
+\paragraph{Agent-driven proposal.} The explorer reads $\mathcal{H}$---which stores all previously proposed controller implementations, their accuracy--cost outcomes, and execution traces---and is prompted to analyse what went wrong in prior proposals, and propose a new controller that improves accuracy while reducing token usage (full prompt in Appendix~\ref{app:prompt}).
+
+\paragraph{History Design.} While scalar outcomes such as accuracy and token usage provide a coarse signal of whether a proposed controller is good enough, they reveal little about \textit{why} a controller fails. To address this limitation, we augment the history with the full decision-making trajectories that the controller executed during the replay environment. For each round, we sweep across multiple betas and record the resulting scaling curve as the scalar component; the trajectory component then supplies fine-grained behavioral evidence, enabling the agent to diagnose failure modes and propose a more targeted controller in the next round. This design is consistent with the finding in~\cite{lee2026meta} that fine-grained execution feedback improves agentic discovery for harness engineering.
+
+\paragraph{Controller selection.} After $R$ rounds, we select the 
+controller and $\beta$ value that achieves the highest accuracy on 
+$\mathcal{Q}_{\mathrm{search}}$.
+
+
+
+% -----------------------------------------------------------------
+\subsection{Beta Parameterization for Tractable Search}
+\label{sec:method:beta}
+
+In our preliminary experiments, we empirically find that agents tend to propose 
+TTS controllers with a large number of hyperparameters, up to 10. With only five discovery rounds, navigating this high-dimensional space causes the agent to collapse onto extreme solutions—such as overly aggressive pruning thresholds—that happen to minimize token cost on the search set but fail to represent robust allocation strategies.
+
+To mitigate this, we propose \textbf{beta parameterization}: each controller must 
+expose only a single hyperparameter $\beta$ and implement a map function from 
+$\beta$ to all internal hyperparameters. We further require this map to be monotone, 
+such that larger $\beta$ corresponds to larger token budget. This collapses the 
+search space to a one-dimensional sweep and prevents the agent from discovering 
+sharp, search-set-specific thresholds. Notably, the map function is produced directly by the coding agent.
+

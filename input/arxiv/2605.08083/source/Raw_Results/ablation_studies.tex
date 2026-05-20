@@ -1,0 +1,67 @@
+\begin{table}[t!]
+\caption{
+Ablation study of the discovery framework. 
+We compare the final discovered controller with variants that remove beta parameterization or execution traces. 
+For each benchmark, accuracy and total inference tokens are averaged over four models; search cost reports the one-time cost of discovering each strategy.
+}
+\label{tab:ablation}
+\vskip 0.1in
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{lcc cc cc cc c}
+\toprule
+\multirow{2}{*}{\textbf{Method}}
+& \multicolumn{2}{c}{\textbf{AIME24}}
+& \multicolumn{2}{c}{\textbf{AIME25}}
+& \multicolumn{2}{c}{\textbf{HMMT25}}
+& \multicolumn{2}{c}{\textbf{Avg.}}
+& \multirow{2}{*}{\textbf{Search Cost (\$) $\downarrow$}} \\
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+\cmidrule(lr){6-7}
+\cmidrule(lr){8-9}
+& \textbf{Acc. $\uparrow$}
+& \textbf{Tokens $\downarrow$}
+& \textbf{Acc. $\uparrow$}
+& \textbf{Tokens $\downarrow$}
+& \textbf{Acc. $\uparrow$}
+& \textbf{Tokens $\downarrow$}
+& \textbf{Acc. $\uparrow$}
+& \textbf{Tokens $\downarrow$}
+& \\
+
+\midrule
+\rowcolor{gray!8}
+Ours
+& \textbf{65.2} & 483.4K
+& \textbf{57.6} & 592.5K
+& \textbf{36.5} & 650.7K
+& \textbf{53.1} & 575.5K
+& 39.9 \\
+
+\midrule
+\multicolumn{10}{l}{\textit{Ablation on beta-controlled search space}} \\
+
+w/o Beta Parameterization
+& 60.7 & \bf 81.2K
+& 54.4 & \bf 93.9K
+& 31.9 & \bf 104.7K
+& 49.0 & \bf 93.3K
+& 46.4 \\
+
+\midrule
+\multicolumn{10}{l}{\textit{Ablation on history design}} \\
+
+w/o Execution Traces
+& 64.0 & 703.1K
+& 56.7 & 823.7K
+& 34.1 & 946.1K
+& 51.6 & 824.3K
+& \bf 30.9 \\
+
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

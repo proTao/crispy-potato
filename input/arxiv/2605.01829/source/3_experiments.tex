@@ -1,0 +1,150 @@
+%%=====================================================================
+%% 4. EXPERIMENTS
+%% =====================================================================
+\section{Experiments}
+
+\subsection{Dataset and Setup}
+\label{sec:setup}
+
+\noindent\textbf{Datasets.} For training and primary evaluation, we use T1-weighted MRI from the Alzheimer's Disease Neuroimaging Initiative (ADNI) dataset~\cite{jack2008alzheimer}, consisting of 13{,}218 scans across 1{,}974 participants (34.6\% cognitively normal (CN), 53.1\% MCI, 12.4\% AD; mean age 74.6$\pm$7.4; 46.9\% female). We also use the Australian Imaging Biomarkers and Lifestyle Study of Ageing (AIBL) dataset~\cite{ellis2009australian}, which includes 1{,}266 scans across 690 participants (67.9\% CN (including 7.6\% subjective memory complaints), 13.5\% MCI, 11.0\% AD; mean age 73.7$\pm$6.7; 53.1\% female), for external validation. We preprocessed all volumes~\cite{abbasi2025smri} with skull-stripping, bias-correction, registration to MNI space, and trilinear resampling to $96^3$. Within ADNI, we derive MCI-to-AD conversion labels from longitudinal diagnostic records (926 MCI subjects: 343 converters, 583 stable); AIBL is used for feature annotation replication only, as its MCI converter count ($n{=}11$) is insufficient for conversion evaluation. Clinical covariates include $M{=}5$ comorbidity indicators in ADNI (hypertension, hyperlipidemia, depression, type~2 diabetes, cardiovascular disease) and $M{=}4$ in AIBL (hypertension unavailable). ADNI additionally provides 31 secondary variables spanning demographics, vitals, psychiatric history, cardiovascular indicators, metabolic markers, lifestyle factors, medications, and scanner metadata.
+
+\noindent\textbf{Evaluation tasks.} We validate the annotated features through three tasks. \textit{(1)~Enrichment testing} (ADNI): we test each category against the 31 secondary variables using per-variable FDR correction. AD-related features should be enriched for AD-adjacent variables (e.g.\ cognitive scores, AD medications); we characterize features with no clinical association by activation frequency and image-quality statistics to assess whether they encode data-quality artifacts. \textit{(2)~Selective prediction} (ADNI): we evaluate category-restricted feature subsets for MCI-to-AD conversion prediction via logistic regression (5-fold stratified CV). The key test is that AD-related features should predict conversion comparably to all features, while comorbidity features should not. \textit{(3)~Cross-cohort replication} (AIBL): we apply the ADNI-trained SAE to AIBL without retraining and recompute all clinical correlations. We quantify replicability by annotation agreement (Pearson $r$ between feature-level correlations across cohorts) and activation consistency (Spearman $r$ between per-feature activation magnitudes).
+
+\noindent\textbf{Implementation.} The FM is BrainIAC~\cite{tak2026generalizable}, a 12-layer ViT ($L{=}12$, $d{=}768$). For cross-layer analysis, we train $L$ \paper models ($\lambda{=}0.1$, $k_\text{NN}{=}15$, one per layer) with $E{=}2$, $k{=}16$ ($d_\text{SAE}{=}1{,}536$). At the peak layer (layer~9), we also train a standard SAE ($\lambda{=}0$) for comparison: it produces 23 alive features versus 161 for \paper ($7{\times}$). We train all SAEs for 100 epochs with Adam (lr $10^{-3}$, batch 256) on a 90/10 subject-level split, achieving $>$99\% explained variance. For external validation, we apply the same layer-9 \paper to AIBL without retraining. For single-scan prediction, we use the latest available scan per subject to ensure one observation per subject. All conversion experiments use 5-fold stratified cross-validation with subject-level splits (all scans from a subject appear in the same fold) to prevent data leakage from longitudinal scans.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{fig_cross_layer.pdf}
+    \caption{Cross-layer analysis of \paper across 12 BrainIAC layers. (a)~Stacked bars show alive features by clinical category; the line shows clinical annotation rate. Features consolidate with depth while clinical specificity increases. (b)~Conversion AUC peaks at layer~9, then declines as scanner features dominate.}
+    \label{fig:crosslayer}
+    \end{figure}
+
+\subsection{Cross-Layer Decomposition}
+\label{sec:results_derive}
+
+\noindent\textbf{Geometric prior results.}
+Geometric prior analysis of the BrainIAC representations identifies angular-dominant structure ($\eta^2{=}0.002$), homogeneous dimensionality, uniform sparsity, and significant negative activations (48.8\%); four of five geometric properties favor TopK, and the analysis rules out simplex-based methods. These properties are consistent across all 12 layers, so we use TopK as the activation function for all \paper models.
+
+\noindent\textbf{Layer-wise trends.}
+Training \paper independently at each of the 12 transformer layers reveals two trends (Fig.~\ref{fig:crosslayer}). First, alive features peak in early layers (447 at layer~2) and consolidate with depth (147 at layer~10), a pattern that mirrors the FM's progressive abstraction from low-level texture to high-level semantic content. Second, conversion AUC increases with depth and peaks at layer~9 (0.731$\pm$0.011), then declines as scanner-related features dominate layers~10--12.
+
+\noindent\textbf{Clinical annotation across layers.}
+Clinical annotation rates range from 14\% to 29\% across layers. At layer~9, the top-16 features by activation frequency achieve 100\% annotation (Fig.~\ref{fig:heatmap}): 5 AD-related, 6 sex-related, and 5 genetic features, with zero non-specific. Non-specific features dominate early layers (80\% at layer~1), while AD, sex, and genetic features account for 87\% at layer~9. This progressive specialization indicates that deeper layers encode increasingly clinical, rather than low-level, information.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_geosae_heatmap.pdf}
+\caption{\paper annotation (layer~9).
+$|\rho_{jc \cdot a}|$ for 3 strongest per category (\textcolor{adred}{AD}, \textcolor{sexblue}{Sex}, \textcolor{geneteal}{Genetic});
+values where FDR $p{<}0.05$.}
+\label{fig:heatmap}
+\end{figure}
+
+\subsection{Selective Prediction}
+\label{sec:results_prediction}
+
+\noindent\textbf{Feature characterization.}
+At layer~9, \paper training ($\lambda{=}0.1$) produces 161 alive features ($7{\times}$ more than standard) with $17{\times}$ lower inter-feature redundancy (mean pairwise $|r|{=}0.009$ vs.\ $0.156$). The top-16 features by activation frequency achieve 100\% clinical annotation (5~AD, 6~sex, 5~genetic; zero non-specific) and AUC 0.746.
+
+\noindent\textbf{Single-scan prediction.}
+Table~\ref{tab:main} presents single-scan MCI-to-AD conversion results. \paper (16 features) achieves the highest AUC (0.746), surpassing both a supervised 3D ResNet-18~\cite{he2016deep} baseline (MONAI~\cite{cardoso2022monai}) trained from scratch on the same MRI volumes (0.729) and the raw 768-dim FM embedding (0.687), while using only 16 dimensions ($48{\times}$ fewer than the raw embedding), the same reduction as PCA and $\beta$-VAE but with fully interpretable, cross-cohort-stable features ($r{=}0.97$ vs.\ $0.77$; Sec.~\ref{sec:results_cross}). We also include \paper-rand, a control that samples 16 alive \paper features uniformly at random rather than selecting the top-16 by activation frequency; its near-chance performance (0.574) shows that the gain does not come from arbitrary feature subsampling. PCA and $\beta$-VAE~\cite{Higgins2016betaVAELB} at the same dimensionality ($d{=}16$) achieve 0.734 and 0.740 respectively, but the $\beta$-VAE shows substantially lower cross-cohort replicability ($r{=}0.77$ vs.\ $0.98$; Sec.~\ref{sec:results_cross}). The standard SAE (23 alive features, no manifold regularization) achieves 0.737; \paper surpasses it with fewer features, which demonstrates the benefit of manifold-guided feature selection. All imaging methods outperform non-imaging covariates (0.643), which confirms that the FM encodes conversion-relevant structure beyond age, sex, and APOE4.
+
+\begin{table}[t]
+\centering
+\caption{Single-scan MCI-to-AD conversion prediction (5-fold stratified CV, 926 MCI subjects: 343 converters, 583 stable). $d$: input dimensionality. Sens/Spec at threshold 0.5. \textbf{Bold}: best; \underline{underline}: second best.}
+\label{tab:main}
+\footnotesize
+\begin{tabular}{@{}l@{\hskip 4pt}c@{\hskip 4pt}c@{\hskip 4pt}c@{\hskip 4pt}r@{}}
+\toprule
+\textbf{Model} & \textbf{$d$} & \textbf{AUC} & \textbf{Sens (\%)} & \textbf{Spec (\%)} \\
+\midrule
+Non-imaging (covariates) & 3 & .643\,$\pm$\,.003 & 24.1\,$\pm$\,0.4 & \underline{85.8}\,$\pm$\,0.5 \\
+3D ResNet-18~\cite{he2016deep} & $96^3$ & .729\,$\pm$\,.035 & \textbf{66.0}\,$\pm$\,20.0 & 61.4\,$\pm$\,18.4 \\
+Raw FM~\cite{tak2026generalizable} & 768 & .687\,$\pm$\,.009 & \underline{54.0}\,$\pm$\,2.3 & 71.6\,$\pm$\,0.7 \\
+PCA~\cite{joliffe1992principal} & 16 & .734\,$\pm$\,.004 & 47.0\,$\pm$\,1.1 & 82.9\,$\pm$\,0.6 \\
+$\beta$-VAE~\cite{Higgins2016betaVAELB} & 16 & \underline{.740}\,$\pm$\,.002 & 48.8\,$\pm$\,0.9 & 83.7\,$\pm$\,0.6 \\
+\midrule
+ReLU SAE~\cite{bricken2023toward} & 16 & .728\,$\pm$\,.003 & 45.9\,$\pm$\,1.3 & 81.9\,$\pm$\,0.7 \\
+TopK SAE~\cite{makhzani2013k} & 16 & .737\,$\pm$\,.003 & 47.9\,$\pm$\,0.8 & 83.9\,$\pm$\,0.6 \\
+\midrule
+\paper-rand & 16 & .574\,$\pm$\,.064 & 11.0\,$\pm$\,12.8 & \textbf{94.1}\,$\pm$\,6.1 \\
+\paper (ours) & 16 & \textbf{.746}\,$\pm$\,.002 & \underline{49.2}\,$\pm$\,0.6 & 82.1\,$\pm$\,0.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation Studies}
+\label{sec:ablation}
+
+\noindent\textbf{Component ablations.}
+Table~\ref{tab:ablation} ablates GeoSAE's key components. Removing manifold regularization ($\lambda{=}0$) reduces alive features from 161 to 23 and annotation from 100\% to 87\%, while over-regularization ($\lambda{=}10$) degrades AUC. AUC is stable across $\lambda \in [0, 5]$ ($\Delta$AUC $< 0.002$ except $\lambda{=}0.5$) and similarly robust to the manifold graph neighborhood size ($k_\text{NN} \in \{5, 10, 15, 20, 30\}$, $\Delta$AUC $< 0.006$). Sweeping dictionary size and sparsity ($E \in \{2,4,8\}$, $k \in \{8,16,32\}$) confirms that $E{=}2$, $k{=}16$ is optimal; larger dictionaries fragment features and reduce AUC. Without age deconfounding, zero features are assigned to AD-related because $|\rho_\text{age}|{>}|\rho_\text{diagnosis}|$ for every feature.
+
+\noindent\textbf{Category ablation.}
+Category-level feature removal tests whether annotations reflect genuine predictive contributions. Dropping AD-related features causes the largest AUC decrease ($-$0.017), while dropping comorbidity features has negligible effect ($-$0.003), confirming that AD features are both sufficient (0.720 alone) and \emph{necessary} for conversion prediction. Dropping the 122 non-specific features \emph{improves} AUC to 0.749, which indicates they add noise.
+
+\begin{table}[t]
+\centering
+\caption{Ablation study. Each row modifies one component of \paper ($E{=}2$, $k{=}16$, $\lambda{=}0.1$). Alive: features with $>$0 activation. \textbf{Bold}/\underline{underline}: best/second-best among ablation variants; category-only rows are negative controls, not competing methods.}
+\label{tab:ablation}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Variant} & \textbf{Alive} & \textbf{$d$} & \textbf{AUC} & \textbf{Sens (\%)} & \textbf{Spec (\%)} \\
+\midrule
+\paper (ours) & 161 & 16 & \textbf{.746} & \textbf{49.2} & 82.1 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Manifold regularization ($\lambda$)}} \\[2pt]
+\quad w/o manifold ($\lambda{=}0$) & 23 & 16 & .737 & 47.9 & \textbf{83.9} \\
+\quad $\lambda{=}1.0$ & 121 & 16 & .740 & 47.3 & \underline{83.7} \\
+\quad $\lambda{=}10.0$ & 14 & 16 & .722 & 44.9 & 82.4 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Architecture ($E$, $k$)}} \\[2pt]
+\quad $E{=}2$, $k{=}8$ & 156 & 8 & \underline{.743} & 45.7 & 82.3 \\
+\quad $E{=}2$, $k{=}32$ & 86 & 32 & .729 & \underline{48.5} & 81.1 \\
+\quad $E{=}4$, $k{=}16$ & 383 & 16 & .734 & 46.3 & 82.9 \\
+\quad $E{=}8$, $k{=}16$ & 1404 & 16 & .735 & 45.9 & 82.8 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Category-only features}} \\[2pt]
+\quad AD-related only & 7 & 7 & .720 & 43.8 & 81.2 \\
+\quad Comorbidity only & 13 & 13 & .507 & 0.4 & 99.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_brain_2row_slices.pdf}
+\caption{Brain region localization of the top-4 conversion-predictive \paper features (F3, F11, F15, F16: top-4 SAE features ranked by individual MCI-to-AD conversion AUC) via attention rollout (layers 1--9) mapped to the Harvard-Oxford atlas. Left: axial (top) and coronal (bottom) slices; color intensity indicates z-scored region importance. Right: chord diagram showing top-3 regions per feature. PHG: parahippocampal gyrus; SPL: superior parietal lobule; L/R Hipp: hippocampus; L Thal/Pall/Vent: thalamus, pallidum, lateral ventricle.}
+\label{fig:brainmaps}
+\end{figure*}
+
+\subsection{Brain Region Localization}
+\label{sec:results_brain}
+
+\noindent\textbf{Attention rollout.}
+Clinical annotation identifies \emph{what} each SAE feature encodes; we next ask \emph{where} in the brain it attends. We compute attention rollout through the first 9 ViT layers, aggregate over the 50 maximally activating samples per feature, and map results to the Harvard-Oxford atlas~\cite{jenkinson2012fsl}.
+
+\noindent\textbf{Anatomical sub-patterns.}
+The top-4 features ranked by individual MCI-to-AD conversion AUC localize to anatomically distinct sub-patterns (Fig.~\ref{fig:brainmaps}). Features F1 and F2 attend primarily to medial temporal lobe structures (hippocampus, parahippocampal gyrus), consistent with early Braak stages where tau pathology first appears~\cite{therriault2022biomarker}. Feature F3 targets subcortical nuclei (thalamus, pallidum, ventricles), which reflect global atrophy and ventricular enlargement characteristic of advancing neurodegeneration~\cite{planche2022structural}. Feature F4 activates a temporo-parietal network (superior parietal lobule, amygdala, fusiform cortex), consistent with later Braak stages where pathology spreads to association cortices~\cite{therriault2022biomarker}.
+
+\noindent\textbf{Visualization.}
+Fig.~\ref{fig:brainmaps} shows axial and coronal slices with z-scored region importance overlaid on a template brain. The spatial patterns are visually distinct across features: F1--F2 highlight bilateral medial temporal regions, F3 shows a midline subcortical pattern, and F4 produces a distributed lateral pattern. The chord diagram (right panel) confirms that the top-3 regions per feature do not overlap, which indicates that \paper decomposes the FM's conversion prediction into neuroanatomically separable components.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.75\linewidth]{fig_cross_cohort_scatter.pdf}
+    \caption{Cross-cohort replication of \paper feature annotations. Each point is an SAE feature alive in both ADNI and AIBL, colored by clinical category. Age-partial diagnosis correlations replicate strongly ($r{=}0.89$, $p{<}10^{-10}$) despite different cohort variables.}
+    \label{fig:scatter}
+\end{figure}
+
+\subsection{Cross-Cohort Replication and Enrichment}
+\label{sec:results_cross}
+
+\noindent\textbf{Annotation agreement.}
+When we apply the ADNI-trained layer-9 \paper to AIBL without retraining, it shows strong annotation agreement (Fig.~\ref{fig:scatter}): $r{=}0.89$ for age-partial diagnosis correlations and $r{=}0.84$ for age, with consistent category distributions (7 vs.\ 6 AD-related) despite AIBL's different demographics (75\% CN vs.\ 35\% in ADNI, higher cardiovascular disease and type~2 diabetes prevalence).
+
+\noindent\textbf{Activation consistency.}
+The top-16 features achieve activation magnitude $r{=}0.97$ and diagnosis-specific pattern $r{=}0.98$ (CN) / $0.99$ (AD) between ADNI and AIBL. The standard SAE achieves $r{=}0.74$ / $0.75$ / $0.97$ on the same metrics, a 32\% lower cross-cohort reproducibility. All 16 \paper features replicate in AIBL (100\% replication rate). This strong transfer without retraining demonstrates that the manifold-regularized features capture stable biological signal rather than cohort-specific artifacts.
+
+\noindent\textbf{Enrichment testing.}
+Enrichment testing against 31 secondary variables identifies AD medication use as the most prominently encoded secondary signal: memantine (26 of 161 features), donepezil (17), and the composite AD-medication indicator (20). This is consistent with known cholinesterase-inhibitor effects on brain structure~\cite{diaz2023differential}, where medicated patients show different atrophy patterns than unmedicated patients. Scanner manufacturer is associated with 11--29 features per layer, which confirms that acquisition confounds are encoded in the FM's representations. Scanner features concentrate in layers~10--12, which further supports the selection of layer~9 as optimal.

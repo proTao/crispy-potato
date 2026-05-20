@@ -1,0 +1,31 @@
+\section{Experimental Setup}
+\label{sec:experiments}
+\subsection{Training Setup}
+To evaluate ADP's effectiveness in training across diverse data sources, we utilize a comprehensive collection of \numdatasets agent training datasets, spanning coding, SWE, API/tool user, and browsing, as documented in \autoref{tab:datasets}. These datasets represent a broad spectrum of heterogeneity challenges that ADP addresses, including varied data creation methodologies (synthetic generation, manual curation, agent rollouts), different complexity (from simple to complex multi-step workflows), and diverse environments (command-line interfaces, web GUIs, Jupyter Notebooks, API calls).
+
+The selected datasets collectively contain over \numtrajectories instances, ranging from smaller ones like Mind2Web to larger-scale ones like Orca AgentInstruct. To ensure balanced representation across domains and prevent any single large dataset from dominating the training process, we subsample from larger datasets while using smaller datasets in their entirety. Full details of our data sampling and mixture weights are in Appendix~\ref{app:data-sampling}.
+
+
+We use Qwen2.5-Coder-Instruct model family \citep{qwen2.5,hui2024qwencoder} as the base models, with \numagents agent frameworks for comprehensive evaluation across multiple benchmarks. We fine-tuned all models using the same SFT pipeline from LLaMA-Factory \citep{zheng2024llamafactory}. 
+These experiments focus on each framework's specialized domain to demonstrate targeted effectiveness. Each agent has unique architectures, tool interfaces, and interaction environments. This diversity allows us to validate that ADP-standardized data can be readily and easily converted to different agent formats, demonstrating the protocol's utility across various agent implementations. 
+
+\textbf{OpenHands} \citep{wang2025openhands} is an open platform for building generalist AI agents that operate like software developers: writing code, using command lines, and browsing the web. It provides sandboxed execution environments, tool coordination, and benchmark evaluation.
+
+\textbf{AgentLab} \citep{workarena2024,chezelles2025browsergym} is an open‑source framework for developing, testing, and benchmarking web agents across diverse tasks, emphasizing scalability and reproducibility. It supports a suite of evaluation benchmarks like WebArena and WorkArena.
+
+\textbf{SWE-Agent} \citep{yang2024swe} introduces a custom Agent‑Computer Interface (ACI) that enables language model agents to autonomously perform software engineering tasks by navigating codebases, editing and running code, viewing files, and executing tests. 
+
+% \textbf{OWL Agent} 
+% \citep{hu2025owl} is a multi‑agent framework that supports collaboration among specialized agents to automate real‑world tasks. It emphasizes dynamic coordination, workflow parallelism, and tool support for diverse domains.
+
+\subsection{Evaluation Benchmarks}
+
+We evaluated these agents across 4 benchmarks (based on the availability of benchmark evaluation code and specialization of agents) that span different domains. This comprehensive evaluation demonstrates ADP's expressiveness in preserving critical information across diverse tasks.
+
+\textbf{SWE-Bench} \citep{jimenez2024swebench} evaluates agents on real‑world software engineering tasks. Given a Github codebase and a bug report, agents must generate patches that satisfy existing unit tests. We used the SWE-Bench Verified subset for evaluation \citep{chowdhury2024swebench}.
+
+\textbf{WebArena} \citep{zhou2024webarena} provides a realistic, self‑hosted web environment composed of fully functional websites in domains like e‑commerce, forums, and map navigation, requiring agents to interpret high‑level natural language commands and perform concrete web interactions.
+
+\textbf{AgentBench} \citep{liu2024agentbench} evaluates agents across different environments, such as operating systems, databases, and web browsing. It emphasizes multi‐turn reasoning, decision making, and adaptability across domains.
+
+\textbf{GAIA} \citep{mialon2023gaia} is a benchmark for general AI assistants featuring human‑annotated tasks that combine reasoning, tool use, and multi‑step problem solving, often with multimodal input. Tasks vary in difficulty by number of steps and required tools.

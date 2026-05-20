@@ -1,0 +1,11 @@
+\begin{figure*}
+    \centering
+    \includegraphics[width=\linewidth]{Fig/self_evolving_curves/python_zoom_turn_trajectory.pdf}
+    \caption{
+The trajectory illustrates how the proposer iteratively corrects the accuracy--cost trade-off.
+The initially proposed controller over-optimizes for token efficiency, which leads to a substantial accuracy drop.
+After observing this degradation, the proposer increases the budget in the next turn to recover performance.
+Subsequent turns continue this feedback loop, alternating between efficiency-oriented adjustments and performance recovery, gradually moving toward a better accuracy--cost allocation.
+}
+    \label{fig:self_evolving}
+\end{figure*}
